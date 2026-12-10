@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کلاس آنلاین | فضای کلاس</title>
+<style>
+:root{--navy:#14263b;--navy2:#1d344d;--blue:#2878d0;--blue2:#e8f1fb;--ink:#243447;--muted:#738194;--line:#dce3ea;--paper:#fbfcfd;--bg:#edf1f5;--white:#fff;--shadow:0 14px 40px #152a401f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.app{height:100dvh;min-height:520px;display:flex;flex-direction:column;max-width:1500px;margin:auto;background:#f6f8fa;box-shadow:0 0 40px #172b4214}
+.top{height:62px;flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:0 18px}
+.iconbtn{width:38px;height:38px;border-radius:12px;background:#ffffff12;color:#fff;display:grid;place-items:center;font-size:19px;border:1px solid #ffffff20}
+.brand{font-weight:700;font-size:14px;margin-inline:4px auto;white-space:nowrap}.room{font-size:12px;color:#d6e0eb;background:#ffffff10;padding:8px 12px;border-radius:20px;border:1px solid #ffffff25}
+.status{font-size:11px;color:#b9d4ed;display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#55c99a}
+.workspace{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 14px 8px;gap:8px}
+.board-wrap{flex:1;min-height:150px;background:var(--white);border:1px solid #dfe5eb;border-radius:13px;box-shadow:0 2px 8px #14263b0a;position:relative;overflow:hidden}
+.board-head{height:36px;border-bottom:1px solid #edf0f3;display:flex;align-items:center;padding:0 12px;color:#788596;font-size:11px;gap:9px}
+.board{position:absolute;inset:37px 0 0;background-color:#fff;background-image:linear-gradient(#f5f7f9 1px,transparent 1px),linear-gradient(90deg,#f5f7f9 1px,transparent 1px);background-size:26px 26px;touch-action:none}
+.board-tools{height:48px;flex:none;background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px;box-shadow:0 2px 7px #14263b0b;overflow-x:auto}
+.tool{min-width:36px;height:34px;border-radius:9px;background:transparent;color:#657487;font-size:15px}.tool:hover{background:#eef3f8}.tool.active{background:var(--blue);color:white}.tool-sep{height:24px;width:1px;background:var(--line);margin:0 4px}
+.pagebar{height:39px;flex:none;display:flex;align-items:center;justify-content:center;gap:18px;color:#728092;font-size:12px}
+.pagebar button{background:transparent;color:#66778a;font-size:18px}.page-num{background:#fff;border:1px solid var(--line);padding:6px 13px;border-radius:8px}
+.bottom{height:66px;flex:none;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px}
+.controls{display:flex;align-items:center;gap:9px}.control{height:42px;min-width:42px;border-radius:14px;background:#ffffff12;color:#eaf1f8;border:1px solid #ffffff1c;font-size:17px}.control.primary{background:var(--blue);color:white}.control.on{background:#e8f1fb;color:#1d5fa8}.control.end{background:#c94b4b;color:#fff;padding:0 14px;font-size:12px}
+.bottom-label{color:#c3cfdb;font-size:11px}
+.scrim{position:fixed;inset:0;background:#101d2b35;backdrop-filter:blur(2px);display:none;z-index:10}.scrim.show{display:block}
+.drawer{position:absolute;top:74px;right:18px;width:min(360px,calc(100vw - 28px));max-height:calc(100dvh - 100px);overflow:auto;border:1px solid #ffffffa6;border-radius:18px;background:#f9fbfdea;backdrop-filter:blur(22px) saturate(145%);box-shadow:0 24px 70px #0d203b40;padding:15px;animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.drawer-head strong{font-size:14px}.close{width:30px;height:30px;border-radius:9px;background:#e9eef4;color:#526276}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.menu-item{min-height:72px;text-align:right;padding:12px;border-radius:12px;background:#fff;border:1px solid #e1e7ed;color:#304256}.menu-item b{display:block;font-size:12px;margin-bottom:6px}.menu-item small{color:#7b8998;font-size:10px}.menu-item:hover{border-color:#a8c9eb;background:#f5f9fe}
+.panel{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:1px solid #e1e7ed}.panel.show{display:block}.panel h3{font-size:13px;margin:0 0 10px}.muted{font-size:11px;color:var(--muted)}
+.person,.chatline,.fileline{padding:9px 0;border-bottom:1px solid #edf0f3;font-size:12px;display:flex;justify-content:space-between;align-items:center}.avatar{width:28px;height:28px;border-radius:10px;background:#e7f0fa;color:#2869a9;display:inline-grid;place-items:center;margin-left:8px}
+.chatbox{display:flex;gap:6px;margin-top:10px}.chatbox input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:11px}.send{background:var(--blue);color:white;border-radius:9px;padding:0 12px}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#20354b;color:white;border-radius:10px;padding:9px 14px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1}
+@media(max-width:600px){.top{height:56px;padding:0 10px;gap:7px}.brand{font-size:12px}.room{font-size:10px;padding:7px 9px}.status{display:none}.workspace{padding:8px 7px 5px;gap:6px}.board-wrap{border-radius:10px}.board-tools{height:44px;justify-content:flex-start}.pagebar{height:34px;gap:12px}.bottom{height:62px;padding:0 9px}.controls{gap:6px}.control{height:39px;min-width:39px;border-radius:12px}.bottom-label{display:none}.drawer{top:64px;right:9px;width:calc(100vw - 18px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<button class="iconbtn" id="menuBtn" aria-label="منو">☰</button>
+<button class="iconbtn" id="leaveBtn" title="خروج">↪</button>
+<button class="iconbtn" id="signalBtn" title="وضعیت اتصال">▥</button>
+<span class="brand">کلاس آنلاین</span><span class="room">کلاس آزمایشی · test</span>
+<span class="status"><i class="dot"></i> اتصال برقرار است</span>
+<button class="iconbtn" id="profileBtn" title="پروفایل">♙</button>
+</header>
+<main class="workspace">
+<section class="board-wrap">
+<div class="board-head"><span>تخته کلاس</span><span>•</span><span>صفحه ۱</span><span style="margin-right:auto">فضای ارائه</span></div>
+<canvas class="board" id="board"></canvas>
+</section>
+<nav class="board-tools" aria-label="ابزارهای تخته">
+<button class="tool" data-tool="select" title="انتخاب">↖</button><button class="tool" data-tool="pen" title="قلم">✎</button><button class="tool" data-tool="marker" title="ماژیک">▰</button><button class="tool" data-tool="eraser" title="پاک‌کن">⌫</button><span class="tool-sep"></span><button class="tool" id="undo" title="بازگشت">↶</button><button class="tool" id="clear" title="پاک کردن تخته">⌧</button><button class="tool" id="color" title="رنگ قلم">●</button><span class="tool-sep"></span><button class="tool" id="addText" title="افزودن متن">T</button><button class="tool" id="imageBtn" title="افزودن تصویر">▧</button><input type="file" id="imageInput" accept="image/*" hidden>
+</nav>
+<div class="pagebar"><button id="prevPage">‹</button><span>صفحه</span><span class="page-num" id="pageNum">۱</span><button id="nextPage">›</button><span class="tool-sep"></span><button id="zoomOut">−</button><span id="zoom">100%</span><button id="zoomIn">＋</button></div>
+</main>
+<footer class="bottom">
+<div class="controls"><button class="control" id="raise" title="دست بلند کردن">✋</button><button class="control" id="mic" title="میکروفون">♩</button><button class="control" id="camera" title="دوربین">▣</button><button class="control" id="share" title="اشتراک‌گذاری">▱</button></div>
+<span class="bottom-label">ابزارهای کلاس</span>
+<div class="controls"><button class="control" id="fullscreen" title="تمام‌صفحه">⛶</button><button class="control primary" id="moreBtn" title="ابزارهای بیشتر">＋</button></div>
+</footer>
+</div>
+<div class="scrim" id="scrim">
+<aside class="drawer" role="dialog" aria-modal="true" aria-label="منوی کلاس">
+<div class="drawer-head"><strong>منوی کلاس</strong><button class="close" id="closeMenu">✕</button></div>
+<div class="menu-grid">
+<button class="menu-item" data-panel="chat"><b>گفت‌وگو</b><small>پیام‌های کلاس</small></button>
+<button class="menu-item" data-panel="students"><b>دانش‌آموزان</b><small>افراد حاضر در کلاس</small></button>
+<button class="menu-item" data-panel="files"><b>فایل‌های کلاس</b><small>نمایش و دریافت فایل‌ها</small></button>
+<button class="menu-item" data-panel="settings"><b>تنظیمات کلاس</b><small>صدا، تصویر و دسترسی‌ها</small></button>
+<button class="menu-item" data-panel="attendance"><b>گزارش حضور</b><small>فهرست حضور و غیاب</small></button>
+<button class="menu-item" data-panel="help"><b>راهنما</b><small>راهنمای ابزارهای کلاس</small></button>
+</div>
+<section class="panel" id="panel-chat"><h3>گفت‌وگوی کلاس</h3><div id="messages"><div class="chatline"><span>سیستم</span><span class="muted">به کلاس خوش آمدید.</span></div></div><div class="chatbox"><input id="chatInput" placeholder="پیامت را بنویس..."><button class="send" id="sendMsg">ارسال</button></div></section>
+<section class="panel" id="panel-students"><h3>دانش‌آموزان حاضر</h3><div class="person"><span><i class="avatar">م</i>معلم</span><span class="muted">مدیر کلاس</span></div><div class="person"><span><i class="avatar">ش</i>شما</span><span class="muted">آنلاین</span></div></section>
+<section class="panel" id="panel-files"><h3>فایل‌های کلاس</h3><div class="fileline"><span>هنوز فایلی اضافه نشده است</span><span class="muted">—</span></div><label class="send" style="display:inline-block;padding:9px 12px;margin-top:8px;cursor:pointer">انتخاب فایل <input type="file" hidden id="fileInput"></label></section>
+<section class="panel" id="panel-settings"><h3>تنظیمات کلاس</h3><div class="person"><span>صدای ورودی</span><span class="muted">پیش‌فرض</span></div><div class="person"><span>کیفیت تصویر</span><span class="muted">خودکار</span></div><div class="person"><span>نمایش اعلان‌ها</span><span class="muted">روشن</span></div></section>
+<section class="panel" id="panel-attendance"><h3>گزارش حضور</h3><p class="muted">گزارش نمونه محیط نمایشی کلاس</p><button class="send" id="downloadAttendance" style="padding:9px 12px">دریافت گزارش نمونه</button></section>
+<section class="panel" id="panel-help"><h3>راهنمای کلاس</h3><p class="muted">برای نوشتن روی تخته قلم را انتخاب کنید. پنل‌های کلاس از منوی سه‌خط باز می‌شوند.</p></section>
+</aside>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>el.classList.remove('show'),1900)};
+const scrim=$('#scrim');
+function openMenu(){scrim.classList.add('show')}function closeMenu(){scrim.classList.remove('show')}
+$('#menuBtn').onclick=openMenu;$('#moreBtn').onclick=openMenu;$('#closeMenu').onclick=closeMenu;scrim.addEventListener('click',e=>{if(e.target===scrim)closeMenu()});
+document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));$('#panel-'+b.dataset.panel).classList.add('show')});
+const canvas=$('#board'),ctx=canvas.getContext('2d');let drawing=false,tool='pen',color='#243447',last=null,zoom=100;
+function resize(){const r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.max(1,r.width*d);canvas.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height)}
+new ResizeObserver(resize).observe(canvas);resize();
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));toast('ابزار انتخاب شد')});$('[data-tool="pen"]').classList.add('active');
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{if(tool==='select')return;drawing=true;last=point(e);canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=tool==='eraser'?'#fff':color;ctx.lineWidth=tool==='marker'?10:tool==='eraser'?22:2.5;ctx.globalAlpha=tool==='marker'?.35:1;ctx.stroke();ctx.globalAlpha=1;last=p});
+canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+$('#color').onclick=()=>{const c=prompt('کد رنگ دلخواه را وارد کن:',color);if(c&&/^#[0-9a-f]{6}$/i.test(c)){color=c;toast('رنگ قلم تغییر کرد')}};
+$('#clear').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);toast('تخته پاک شد')};$('#undo').onclick=()=>toast('برای بازگشت، از پاک‌کردن کامل استفاده نکنید؛ تاریخچه در نسخه متصل فعال می‌شود');
+$('#addText').onclick=()=>{const t=prompt('متن موردنظر:');if(t){ctx.fillStyle=color;ctx.font='18px Tahoma';ctx.fillText(t,30,45);toast('متن روی تخته اضافه شد')}};
+$('#imageBtn').onclick=()=>$('#imageInput').click();$('#imageInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const r=canvas.getBoundingClientRect(),scale=Math.min((r.width-30)/im.width,(r.height-30)/im.height,1);ctx.drawImage(im,15,15,im.width*scale,im.height*scale);URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+$('#mic').onclick=e=>{e.currentTarget.classList.toggle('on');toast(e.currentTarget.classList.contains('on')?'میکروفون روشن شد (نمایشی)':'میکروفون خاموش شد (نمایشی)')};
+$('#camera').onclick=e=>{e.currentTarget.classList.toggle('on');toast('وضعیت دوربین تغییر کرد (نمایشی)')};$('#raise').onclick=e=>{e.currentTarget.classList.toggle('on');toast('درخواست دست‌بلندکردن ثبت شد (نمایشی)')};
+$('#share').onclick=()=>toast('اشتراک‌گذاری در نسخه متصل فعال می‌شود');$('#fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('#leaveBtn').onclick=()=>toast('خروج از کلاس در نسخه متصل انجام می‌شود');$('#signalBtn').onclick=()=>toast('وضعیت اتصال: نمونه نمایشی');$('#profileBtn').onclick=()=>toast('پروفایل کاربر');
+let page=1;function setPage(){ $('#pageNum').textContent=page.toLocaleString('fa-IR') }$('#nextPage').onclick=()=>{page++;setPage();toast('صفحه جدید (نمایشی)')};$('#prevPage').onclick=()=>{if(page>1)page--;setPage()};$('#zoomIn').onclick=()=>{$('#zoom').textContent=(zoom=Math.min(150,zoom+10))+'%'};$('#zoomOut').onclick=()=>{$('#zoom').textContent=(zoom=Math.max(60,zoom-10))+'%'};
+function send(){const i=$('#chatInput');if(!i.value.trim())return;const d=document.createElement('div');d.className='chatline';const a=document.createElement('b');a.textContent='شما';const m=document.createElement('span');m.textContent=i.value;d.append(a,m);$('#messages').append(d);i.value=''}$('#sendMsg').onclick=send;$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('#fileInput').onchange=e=>{if(e.target.files[0]){$('#panel-files').querySelector('.fileline').firstElementChild.textContent=e.target.files[0].name;toast('فایل انتخاب شد (فقط نمایشی)')}};
+$('#downloadAttendance').onclick=()=>{const blob=new Blob(['گزارش نمونه حضور کلاس\\nمعلم، شما'],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='attendance-sample.txt';a.click();URL.revokeObjectURL(a.href)};
+</script>
+</body></html>
