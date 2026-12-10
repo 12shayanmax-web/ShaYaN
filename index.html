@@ -771,7 +771,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #robotIntro[hidden]{display:none!important}
 #robotIntro .robot-intro-hand{position:absolute;top:-5vh;right:13vw;width:clamp(112px,17vw,218px);height:auto;transform-origin:76% 8%;filter:drop-shadow(0 22px 24px rgba(0,0,0,.32));animation:robotHandSweep 3.85s cubic-bezier(.55,.02,.28,1) both}
 #robotIntro .robot-intro-actions{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;display:flex;gap:8px;pointer-events:auto}
-#robotIntro .robot-intro-actions button{border:1px solid rgba(164,202,235,.35);border-radius:999px;padding:9px 13px;background:rgba(12,25,44,.78);color:#eff7ff;font:700 10px inherit;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}
+#robotIntro .robot-intro-actions button{border:1px solid rgba(164,202,235,.35);border-radius:999px;padding:9px 13px;background:rgba(12,25,44,.78);color:#eff7ff;font-family:inherit;font-size:10px;font-weight:700;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}
 #robotIntro .robot-intro-actions button:hover{background:rgba(38,76,112,.92)}
 @keyframes robotHandSweep{0%{opacity:0;transform:translate3d(0,-110vh,0) rotate(-18deg) scale(.86)}12%{opacity:1}24%{transform:translate3d(0,-2vh,0) rotate(0) scale(1)}40%{transform:translate3d(-5vw,13vh,0) rotate(-19deg) scale(1.02)}52%{transform:translate3d(-1vw,20vh,0) rotate(13deg) scale(.98)}68%{transform:translate3d(7vw,7vh,0) rotate(23deg) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate3d(18vw,-115vh,0) rotate(38deg) scale(.84)}}
 @keyframes robotPartDrop{0%{opacity:0;filter:blur(5px);transform:translate3d(0,-115vh,0) rotateX(42deg) rotateZ(-13deg) scale(.88)}65%{opacity:1;filter:blur(0);transform:translate3d(0,9px,0) rotateX(-7deg) rotateZ(2deg) scale(1.025)}82%{transform:translate3d(0,-4px,0) rotateX(3deg) rotateZ(-.7deg) scale(.995)}100%{opacity:1;filter:none;transform:none}}
@@ -779,9 +779,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #lobby.home-intro-active .demo-top{animation:robotPartDrop .76s cubic-bezier(.18,.86,.24,1.12) .12s both}
 #lobby.home-intro-active .demo-board{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) .36s both}
 #lobby.home-intro-active .demo-side{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) .62s both}
-#lobby.home-intro-active .demo-person:nth-of-type(1){animation:robotToolDrop .56s ease-out .82s both}
-#lobby.home-intro-active .demo-person:nth-of-type(2){animation:robotToolDrop .56s ease-out .91s both}
-#lobby.home-intro-active .demo-person:nth-of-type(3){animation:robotToolDrop .56s ease-out 1s both}
+#lobby.home-intro-active .demo-person:nth-of-type(2){animation:robotToolDrop .56s ease-out .82s both}
+#lobby.home-intro-active .demo-person:nth-of-type(3){animation:robotToolDrop .56s ease-out .91s both}
+#lobby.home-intro-active .demo-person:nth-of-type(4){animation:robotToolDrop .56s ease-out 1s both}
 #lobby.home-intro-active .demo-chat{animation:robotToolDrop .62s ease-out 1.08s both}
 #lobby.home-intro-active .demo-bottom{animation:robotPartDrop .76s cubic-bezier(.18,.86,.24,1.12) 1.24s both}
 #lobby.home-intro-active .floating-note{animation:robotToolDrop .66s ease-out 1.48s both}
@@ -790,6 +790,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #room.room-intro-active .room-head{animation:robotPartDrop .78s cubic-bezier(.18,.86,.24,1.12) .08s both}
 #room.room-intro-active .stage>.stage-head:first-child{animation:robotPartDrop .76s cubic-bezier(.18,.86,.24,1.12) .32s both}
 #room.room-intro-active .presentation{animation:robotPartDrop .86s cubic-bezier(.18,.86,.24,1.12) .54s both}
+#room.room-intro-active .presentation-tools:not([hidden]){animation:robotToolDrop .62s ease-out .82s both}
+#room.room-intro-active .media-player:not([hidden]){animation:robotToolDrop .62s ease-out .96s both}
+#room.room-intro-active .drawer-toggle{animation:robotToolDrop .58s ease-out .58s both}
 #room.room-intro-active #sidePanel{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) .82s both}
 #room.room-intro-active .side-tabs{animation:robotToolDrop .6s ease-out 1.16s both}
 #room.room-intro-active .side-content{animation:robotToolDrop .62s ease-out 1.28s both}
