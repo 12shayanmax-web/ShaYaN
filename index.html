@@ -1089,7 +1089,89 @@ $("micBtn").onclick=async()=>{if(!mediaRoom||!canPublish)return;try{micOn=!micOn
 $("cameraBtn").onclick=async()=>{if(!mediaRoom||!canPublish)return;try{cameraOn=!cameraOn;await mediaRoom.localParticipant.setCameraEnabled(cameraOn);$("cameraBtn").classList.toggle("active",cameraOn);$("cameraBtn").querySelector(".ico").textContent=cameraOn?"📷":"🚫"}catch(e){cameraOn=!cameraOn;toast("دوربین فعال نشد.")}};
 $("screenBtn").onclick=async()=>{if(!mediaRoom||!canPublish)return;try{screenOn=!screenOn;await mediaRoom.localParticipant.setScreenShareEnabled(screenOn,{audio:true});$("screenBtn").classList.toggle("active",screenOn);$("screenBtn").querySelector(".ico").textContent=screenOn?"⏹":"▣"}catch(e){screenOn=!screenOn;toast("اشتراک صفحه شروع نشد.")}};
 async function leaveRoom(){leaving=true;clearTimeout(joinTimer);clearInterval(chatTimer);if(mediaRoom){try{await mediaRoom.disconnect()}catch(e){}mediaRoom=null}if(socket){try{socket.close()}catch(e){}socket=null}if(mediaObjectUrl)URL.revokeObjectURL(mediaObjectUrl);mediaObjectUrl=null;activeFile=null;pdfDoc=null;participants.clear();files.clear();showLobby()}
-$("leaveBtn").onclick=leaveRoom;$("cancelConnect").onclick=()=>{if(socket)socket.close();hideConnect();showLobby()};$("exportAttendance").onclick=async()=>{try{const r=await fetch("/api/attendance/"+encodeURIComponent(roomId)+"/export.csv",{headers:{"X-Session-Key":sessionKey}});if(!r.ok)throw new Error("دریافت گزارش ناموفق بود.");const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="attendance-report.csv";a.click();URL.revokeObjectURL(url)}catch(e){toast(e.message)}};$("printAttendance").onclick=()=>{const box=$("attendanceSummary"),rows=[...box.children].map(x=>"<tr><td>"+x.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</td></tr>").join("");const w=window.open("","_blank");if(!w)return toast("مرورگر اجازه بازکردن پنجره چاپ را نداد.");w.document.write("<html lang='fa' dir='rtl'><meta charset='utf-8'><title>گزارش حضور و غیاب</title><style>body{font-family:Tahoma;padding:24px}h2{font-size:20px}table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid #ddd}</style><h2>گزارش حضور و غیاب کلاس</h2><table>"+rows+"</table></html>");w.document.close();w.focus();w.print()};
+$("leaveBtn").onclick=leaveRoom;$("cancelConnect").onclick=()=>{if(socket)socket.close();hideConnect();showLobby()};$("exportAttendance").onclick=async()=>{try{const r=await fetch("/api/attendance/"+encodeURIComponent(roomId)+"/export.csv",{headers:{"X-Session-Key":sessionKey}});if(!r.ok)throw new Error("دریافت گزارش ناموفق بود.");const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="attendance-report.csv";a.click();URL.revokeObjectURL(url)}catch(e){toast(e.message)}};$("printAttendance").onclick=()=>{const box=$("attendanceSummary"),rows=[...box.children].map(x=>"<tr><td>"+x.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</td></tr>").join("");const w=window.open("","_blank");if(!w)return toast("مرورگر اجازه بازکردن پنجره چاپ را نداد.");w.document.write("<html lang='fa' dir='rtl'><meta charset='utf-8'><title>گزارش حضور و غیاب</title><style>body{font-family:Tahoma;padding:24px}h2{font-size:20px}table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid #ddd}
+/* Robot toss v2: pieces visibly launch from the hand, arc through space, then snap into their real layout slots. */
+#robotIntro .robot-intro-hand{
+ animation:robotHandFlick 3.85s cubic-bezier(.42,0,.2,1) both!important;
+ transform-origin:76% 18%;
+}
+@keyframes robotHandFlick{
+ 0%{opacity:0;transform:translate3d(9vw,-115vh,0) rotate(-24deg) scale(.78)}
+ 10%{opacity:1}
+ 22%{transform:translate3d(0,-5vh,0) rotate(-3deg) scale(1)}
+ 34%{transform:translate3d(-3vw,8vh,0) rotate(-12deg) scale(1.02)}
+ 43%{transform:translate3d(-10vw,15vh,0) rotate(24deg) scale(1.04)}
+ 56%{transform:translate3d(-17vw,2vh,0) rotate(8deg) scale(.98)}
+ 72%{opacity:1;transform:translate3d(-24vw,-13vh,0) rotate(-16deg) scale(.9)}
+ 100%{opacity:0;transform:translate3d(-38vw,-120vh,0) rotate(-28deg) scale(.72)}
+}
+@keyframes robotPartDrop{
+ 0%{opacity:0;filter:blur(4px) brightness(1.35);transform:translate3d(var(--throw-x,22vw),var(--throw-y,-72vh),0) rotate(var(--throw-rotate,-18deg)) scale(.48);box-shadow:0 0 0 rgba(87,190,255,0)}
+ 18%{opacity:1;filter:blur(0) brightness(1.18);transform:translate3d(calc(var(--throw-x,22vw)*.78),calc(var(--throw-y,-72vh)*.78),0) rotate(calc(var(--throw-rotate,-18deg)*.72)) scale(.7);box-shadow:0 18px 42px rgba(65,160,255,.22)}
+ 58%{opacity:1;filter:blur(0) brightness(1.06);transform:translate3d(0,-18px,0) rotate(3deg) scale(1.035);box-shadow:0 14px 32px rgba(65,160,255,.16)}
+ 76%{transform:translate3d(0,7px,0) rotate(-1.5deg) scale(.99)}
+ 88%{transform:translate3d(0,-3px,0) rotate(.6deg) scale(1.008)}
+ 100%{opacity:1;filter:none;transform:translate3d(0,0,0) rotate(0) scale(1);box-shadow:inherit}
+}
+@keyframes robotToolDrop{
+ 0%{opacity:0;filter:blur(3px) brightness(1.4);transform:translate3d(var(--throw-x,25vw),var(--throw-y,-68vh),0) rotate(var(--throw-rotate,34deg)) scale(.28)}
+ 22%{opacity:1;filter:blur(0) brightness(1.2);transform:translate3d(calc(var(--throw-x,25vw)*.72),calc(var(--throw-y,-68vh)*.72),0) rotate(calc(var(--throw-rotate,34deg)*.7)) scale(.58)}
+ 62%{opacity:1;transform:translate3d(0,-13px,0) rotate(-5deg) scale(1.12)}
+ 80%{transform:translate3d(0,6px,0) rotate(2deg) scale(.96)}
+ 92%{transform:translate3d(0,-2px,0) rotate(-.5deg) scale(1.02)}
+ 100%{opacity:1;filter:none;transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+/* Home demo pieces start near the robotic hand at the upper-right, each on a slightly different flight path. */
+#lobby.home-intro-active .demo-top{--throw-x:22vw;--throw-y:-66vh;--throw-rotate:-16deg}
+#lobby.home-intro-active .demo-board{--throw-x:34vw;--throw-y:-62vh;--throw-rotate:13deg}
+#lobby.home-intro-active .demo-side{--throw-x:13vw;--throw-y:-66vh;--throw-rotate:-12deg}
+#lobby.home-intro-active .demo-person:nth-of-type(2){--throw-x:15vw;--throw-y:-56vh;--throw-rotate:38deg}
+#lobby.home-intro-active .demo-person:nth-of-type(3){--throw-x:19vw;--throw-y:-62vh;--throw-rotate:-32deg}
+#lobby.home-intro-active .demo-person:nth-of-type(4){--throw-x:12vw;--throw-y:-52vh;--throw-rotate:28deg}
+#lobby.home-intro-active .demo-chat{--throw-x:16vw;--throw-y:-58vh;--throw-rotate:-24deg}
+#lobby.home-intro-active .demo-bottom{--throw-x:26vw;--throw-y:-70vh;--throw-rotate:8deg}
+#lobby.home-intro-active .floating-note{--throw-x:27vw;--throw-y:-55vh;--throw-rotate:25deg}
+#lobby.home-intro-active .quick-card:nth-child(1){--throw-x:24vw;--throw-y:-60vh;--throw-rotate:-14deg}
+#lobby.home-intro-active .quick-card:nth-child(2){--throw-x:17vw;--throw-y:-65vh;--throw-rotate:18deg}
+/* In-class pieces use shorter throws so the real controls stay visible and in their original positions. */
+#room.room-intro-active .room-head{--throw-x:18vw;--throw-y:-58vh;--throw-rotate:-10deg}
+#room.room-intro-active .stage>.stage-head:first-child{--throw-x:24vw;--throw-y:-56vh;--throw-rotate:12deg}
+#room.room-intro-active .presentation{--throw-x:29vw;--throw-y:-64vh;--throw-rotate:-8deg}
+#room.room-intro-active #sidePanel{--throw-x:12vw;--throw-y:-58vh;--throw-rotate:10deg}
+#room.room-intro-active .toolbar{--throw-x:20vw;--throw-y:-62vh;--throw-rotate:8deg}
+#room.room-intro-active .presentation-tools{--throw-x:16vw;--throw-y:-50vh;--throw-rotate:-24deg}
+#room.room-intro-active .media-player{--throw-x:19vw;--throw-y:-45vh;--throw-rotate:18deg}
+#room.room-intro-active .drawer-toggle{--throw-x:14vw;--throw-y:-50vh;--throw-rotate:-30deg}
+#room.room-intro-active .side-tabs{--throw-x:10vw;--throw-y:-48vh;--throw-rotate:20deg}
+#room.room-intro-active .side-content{--throw-x:13vw;--throw-y:-54vh;--throw-rotate:-12deg}
+#room.room-intro-active .toolbar .control{--throw-x:16vw;--throw-y:-48vh;--throw-rotate:34deg}
+#lobby.home-intro-active .demo-top,#lobby.home-intro-active .demo-board,#lobby.home-intro-active .demo-side,
+#lobby.home-intro-active .demo-person,#lobby.home-intro-active .demo-chat,#lobby.home-intro-active .demo-bottom,
+#lobby.home-intro-active .floating-note,#lobby.home-intro-active .quick-card,
+#room.room-intro-active .room-head,#room.room-intro-active .stage-head,#room.room-intro-active .presentation,
+#room.room-intro-active #sidePanel,#room.room-intro-active .toolbar,#room.room-intro-active .toolbar .control,
+#room.room-intro-active .presentation-tools,#room.room-intro-active .media-player,#room.room-intro-active .drawer-toggle,
+#room.room-intro-active .side-tabs,#room.room-intro-active .side-content{
+ will-change:transform,opacity;transform-origin:center;backface-visibility:hidden;
+}
+@media(max-width:680px){
+ #lobby.home-intro-active .demo-board{--throw-x:18vw;--throw-y:-48vh}
+ #lobby.home-intro-active .demo-side{--throw-x:8vw;--throw-y:-50vh}
+ #room.room-intro-active .presentation{--throw-x:12vw;--throw-y:-48vh}
+ #room.room-intro-active .toolbar{--throw-x:9vw;--throw-y:-48vh}
+}
+@media(prefers-reduced-motion:reduce){
+ #robotIntro .robot-intro-hand{animation:none!important}
+ #lobby.home-intro-active .demo-top,#lobby.home-intro-active .demo-board,#lobby.home-intro-active .demo-side,
+ #lobby.home-intro-active .demo-person,#lobby.home-intro-active .demo-chat,#lobby.home-intro-active .demo-bottom,
+ #lobby.home-intro-active .floating-note,#lobby.home-intro-active .quick-card,
+ #room.room-intro-active .room-head,#room.room-intro-active .stage-head,#room.room-intro-active .presentation,
+ #room.room-intro-active #sidePanel,#room.room-intro-active .toolbar,#room.room-intro-active .toolbar .control,
+ #room.room-intro-active .presentation-tools,#room.room-intro-active .media-player,#room.room-intro-active .drawer-toggle,
+ #room.room-intro-active .side-tabs,#room.room-intro-active .side-content{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
+
+</style><h2>گزارش حضور و غیاب کلاس</h2><table>"+rows+"</table></html>");w.document.close();w.focus();w.print()};
 $("heroEnterClass").onclick=()=>$("openClassAccess").click();$("howStartClass").onclick=()=>$("openClassAccess").click();$("openProfileCreate").onclick=()=>showLobbyPage("profileCreatePage");$("openProfileLogin").onclick=()=>showLobbyPage("profileLoginPage");$("openClassAccess").onclick=()=>showLobbyPage("classAccessPage");document.querySelectorAll(".back-home").forEach(b=>b.onclick=()=>{document.querySelectorAll(".subpage").forEach(p=>p.hidden=true);document.querySelector(".landing-main").hidden=false});$("profileCreateForm").addEventListener("submit",e=>{e.preventDefault();toast("فرم آماده است؛ ساخت واقعی پروفایل پس از اتصال بک‌اند فعال می‌شود.")});$("profileLoginForm").addEventListener("submit",e=>{e.preventDefault();toast("ورود واقعی پس از اتصال بک‌اند فعال می‌شود.")});$("createBtn").onclick=createClass;$("joinBtn").onclick=joinClass;$("roomInput").addEventListener("keydown",e=>{if(e.key==="Enter")joinClass()});$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")createClass()});
 const invite=new URLSearchParams(location.search).get("room");if(invite)$("roomInput").value=invite;
 
