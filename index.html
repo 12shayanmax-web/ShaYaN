@@ -709,6 +709,49 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 @media(max-width:600px){#lobby .topbar-actions{gap:6px}#lobby .theme-switch{padding:8px 9px}#lobby .theme-label{display:none}#lobby .future-class-scene{margin-bottom:45px;padding:19px 13px;border-radius:20px}#lobby .class-illustration{height:235px;transform:scale(.94);transform-origin:center}#lobby .class-room{height:225px}#lobby .room-board{top:17px;height:80px;right:12px}#lobby .teacher-figure{top:112px}#lobby .student{top:143px}#lobby .desk{top:185px}#lobby .scene-laptop{top:160px}#lobby .scene-message{font-size:7px;padding:6px 8px}#lobby .message-b{top:110px}}
 @media(prefers-reduced-motion:reduce){#lobby .reveal-word,#lobby .scroll-reveal{opacity:1;transform:none;filter:none;transition:none}#lobby .class-illustration *{animation:none!important}}
 
+
+/* Review wall and reliable typewriter invitation */
+#lobby .reviews-section{width:min(1160px,92%);margin:0 auto 72px;padding:clamp(22px,4vw,42px);border:1px solid rgba(133,181,231,.2);border-radius:26px;background:linear-gradient(135deg,rgba(20,39,68,.76),rgba(17,30,54,.68));box-shadow:0 24px 70px rgba(0,0,0,.14);backdrop-filter:blur(20px)}
+#lobby .reviews-heading{text-align:center;margin-bottom:26px}
+#lobby .typed-invite{min-height:28px;margin:9px 0 0;color:#83e4dc;font-size:14px;font-weight:800;letter-spacing:.1px}
+#lobby .typed-invite:after{content:"";display:inline-block;width:2px;height:1.05em;margin-right:4px;vertical-align:-.16em;background:currentColor;animation:reviewCaret .8s steps(2,end) infinite}
+@keyframes reviewCaret{50%{opacity:0}}
+#lobby .reviews-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+#lobby .review-form,#lobby .reviews-feed{min-width:0;padding:19px;border:1px solid rgba(143,190,242,.18);border-radius:18px;background:rgba(7,15,29,.3)}
+#lobby .review-form .label{margin-top:12px}
+#lobby .review-form .label span{color:var(--muted);font-size:9px}
+#lobby .review-stars{display:flex;gap:7px;direction:ltr;justify-content:flex-end}
+#lobby .review-stars button{width:37px;height:36px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(255,255,255,.06);color:#8292aa;font-size:22px;transition:transform .18s,color .18s,background .18s}
+#lobby .review-stars button:hover{transform:translateY(-2px)}
+#lobby .review-stars button.active{color:#ffd477;background:rgba(255,202,99,.13);border-color:rgba(255,202,99,.35)}
+#lobby .review-textarea{display:block;min-height:112px;height:112px;resize:vertical;padding:12px;line-height:1.9}
+#lobby .review-form-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+#lobby .review-form-bottom>span{font-size:9px;color:var(--muted)}
+#lobby .review-form-bottom .btn{padding:10px 16px}
+#lobby .review-storage-note{font-size:9px;line-height:1.9;color:var(--muted);margin:12px 0 0}
+#lobby .reviews-feed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+#lobby .reviews-feed-head strong{font-size:13px}
+#lobby .reviews-feed-head span{font-size:10px;color:var(--muted)}
+#lobby .reviews-list{display:flex;flex-direction:column;gap:9px;max-height:360px;overflow:auto;padding:12px 2px 2px}
+#lobby .review-item{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045);animation:reviewPop .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reviewPop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+#lobby .review-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+#lobby .review-author{font-size:10px;font-weight:800;color:#d9e8ff}
+#lobby .review-rating{font-size:11px;letter-spacing:1px;color:#ffd477;white-space:nowrap;direction:ltr}
+#lobby .review-message{font-size:11px;line-height:1.9;color:#b9c9df;overflow-wrap:anywhere;white-space:pre-wrap}
+#lobby .review-date{font-size:8px;color:var(--muted);margin-top:7px}
+#lobby .reviews-empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:11px;line-height:2}
+#lobby[data-theme="light"] .reviews-section{background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(224,239,250,.76));border-color:rgba(255,255,255,.95);box-shadow:0 24px 70px rgba(65,103,143,.12)}
+#lobby[data-theme="light"] .review-form,#lobby[data-theme="light"] .reviews-feed{background:rgba(255,255,255,.5);border-color:rgba(105,151,190,.22)}
+#lobby[data-theme="light"] .typed-invite{color:#168d91}
+#lobby[data-theme="light"] .review-stars button{color:#a1b1c2;background:rgba(255,255,255,.6);border-color:rgba(105,151,190,.2)}
+#lobby[data-theme="light"] .review-stars button.active{color:#d39a2e;background:rgba(255,202,99,.18);border-color:rgba(211,154,46,.35)}
+#lobby[data-theme="light"] .review-author{color:#365875}
+#lobby[data-theme="light"] .review-message{color:#58738d}
+#lobby[data-theme="light"] .review-item{background:rgba(255,255,255,.55);border-color:rgba(105,151,190,.2)}
+@media(max-width:760px){#lobby .reviews-section{padding:22px 15px;margin-bottom:42px;border-radius:20px}#lobby .reviews-layout{grid-template-columns:1fr;gap:12px}#lobby .review-form,#lobby .reviews-feed{padding:14px}#lobby .reviews-list{max-height:300px}}
+@media(prefers-reduced-motion:reduce){#lobby .typed-invite:after{animation:none;opacity:1}#lobby .review-item{animation:none}}
+
 </style>
 </head>
 <body>
@@ -745,6 +788,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 </section>
 <section class="landing-section" id="landing-features"><div class="section-heading"><span class="eyebrow">امکانات کلاس</span><h2>هر چیزی که برای یک کلاس خوب نیاز دارید</h2><p>ابزارهای اصلی تدریس و ارتباط، کنار هم و در دسترس.</p></div><div class="feature-grid"><article class="feature-card"><span>▤</span><h3>تخته و ارائهٔ هوشمند</h3><p>نمایش تصویر و PDF و نوشتن، علامت‌گذاری و توضیح روی محتوا.</p></article><article class="feature-card"><span>◉</span><h3>ارتباط زنده</h3><p>گفت‌وگوی کلاسی و ارتباط صوتی و تصویری در محیط کلاس.</p></article><article class="feature-card"><span>♧</span><h3>مدیریت دانش‌آموزان</h3><p>مشاهدهٔ اعضا، کنترل دسترسی‌ها و پیگیری حضور و غیاب.</p></article><article class="feature-card"><span>▣</span><h3>اشتراک فایل</h3><p>دسترسی به محتوای به‌اشتراک‌گذاشته‌شده در کلاس و دریافت آن.</p></article><article class="feature-card"><span>✋</span><h3>تعامل در لحظه</h3><p>واکنش سریع، سؤال مستقیم و نظرسنجی برای مشارکت بیشتر.</p></article><article class="feature-card"><span>▱</span><h3>برای موبایل و رایانه</h3><p>چیدمان واکنش‌گرا برای استفاده در صفحه‌های مختلف.</p></article></div></section>
  <section class="landing-section how-section" id="landing-how"><div class="section-heading"><span class="eyebrow">شروع آسان</span><h2>در سه قدم وارد کلاس شوید</h2></div><div class="steps-grid"><div><b>۰۱</b><h3>نام خود را وارد کنید</h3><p>برای ورود به کلاس یک نام نمایشی انتخاب کنید.</p></div><div><b>۰۲</b><h3>کلاس را بسازید یا پیدا کنید</h3><p>کلاس جدید بسازید یا کد دعوتی را که دارید وارد کنید.</p></div><div><b>۰۳</b><h3>یادگیری را شروع کنید</h3><p>با معلم و هم‌کلاسی‌ها در فضای کلاس همراه شوید.</p></div></div><div class="center-action"><button class="btn primary" id="howStartClass">ورود به کلاس <span>←</span></button></div></section>
+ <section class="landing-section reviews-section" id="landing-reviews">
+  <div class="section-heading reviews-heading"><span class="eyebrow">صدای شما مهم است</span><h2>تجربه‌ات از کلاس چطور بود؟</h2><p class="typed-invite" id="typedReviewInvite" aria-live="polite"></p></div>
+  <div class="reviews-layout">
+   <form class="review-form" id="reviewForm">
+    <label class="label" for="reviewName">نام نمایشی <span>(اختیاری)</span></label><input class="field" id="reviewName" maxlength="32" placeholder="مثلاً دانش‌آموز">
+    <span class="label">امتیازت به سایت</span><div class="review-stars" id="reviewStars" role="group" aria-label="انتخاب امتیاز">
+     <button type="button" data-rating="1" aria-label="۱ ستاره">★</button><button type="button" data-rating="2" aria-label="۲ ستاره">★</button><button type="button" data-rating="3" aria-label="۳ ستاره">★</button><button type="button" data-rating="4" aria-label="۴ ستاره">★</button><button type="button" data-rating="5" aria-label="۵ ستاره">★</button>
+    </div>
+    <label class="label" for="reviewText">نظرت رو برامون بنویس</label><textarea class="field review-textarea" id="reviewText" maxlength="300" required placeholder="چه چیزی رو دوست داشتی؟ چه چیزی بهتر بشه؟"></textarea>
+    <div class="review-form-bottom"><span id="reviewCharCount">۰ / ۳۰۰</span><button class="btn primary" type="submit">ثبت نظر <span>✦</span></button></div>
+    <p class="review-storage-note">نظرها فعلاً فقط در همین مرورگر ذخیره می‌شوند و برای همهٔ بازدیدکنندگان مشترک نیستند.</p>
+   </form>
+   <div class="reviews-feed"><div class="reviews-feed-head"><strong>نظرهای ثبت‌شده</strong><span id="reviewCount">۰ نظر</span></div><div class="reviews-list" id="reviewsList" aria-live="polite"><div class="reviews-empty">هنوز نظری ثبت نشده؛ اولین نفر باش!</div></div></div>
+  </div>
+ </section>
  <section class="landing-section faq-section" id="landing-faq"><div class="section-heading"><span class="eyebrow">پرسش‌های متداول</span><h2>قبل از شروع، این‌ها را بدانید</h2></div><details><summary>برای ورود به کلاس باید برنامه‌ای نصب کنم؟</summary><p>خیر، محیط کلاس در مرورگر باز می‌شود. برای استفاده از میکروفون و دوربین باید اجازهٔ مرورگر را فعال کنید.</p></details><details><summary>چطور به کلاس معلمم وارد شوم؟</summary><p>از بخش «ساخت کلاس یا ورود» نام نمایشی و کد دعوت کلاس را وارد کنید.</p></details><details><summary>چه فایل‌هایی در کلاس قابل ارائه هستند؟</summary><p>تصویر، فایل PDF و محتوای ویدئوییِ پشتیبانی‌شده در فضای ارائه نمایش داده می‌شوند.</p></details></section>
 <footer class="lobby-footer">مدرسه مجازی · محیط تعاملی تدریس آنلاین</footer>
 </div>
@@ -909,7 +967,7 @@ function drawStroke(ctx,stroke,w,h){if(!stroke.points?.length)return;ctx.save();
 function redrawAnnotations(){const canvas=$("annotationCanvas");if(!canvas)return;const rect=canvas.getBoundingClientRect(),c=canvas.getContext("2d"),dpr=window.devicePixelRatio||1;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,rect.width,rect.height);visibleStrokes().forEach(s=>drawStroke(c,s,rect.width,rect.height))}
 function handleBoardMessage(m){if(m.type==="board_clear"){boardStrokes=[];redrawAnnotations();return}if(m.type==="board_begin"){if(m.stroke){boardStrokes.push(m.stroke);redrawAnnotations()}return}if(m.type==="board_point"){const s=boardStrokes.find(x=>x.id===m.id);if(s){s.points.push({x:m.x,y:m.y});redrawAnnotations()}}}
 function setTool(tool){activeTool=tool;["selectTool","penTool","markerTool","eraserTool"].forEach(id=>$(id).classList.toggle("active",id===({select:"selectTool",pen:"penTool",marker:"markerTool",eraser:"eraserTool"}[tool])));const c=$("annotationCanvas");if(c)c.style.pointerEvents=tool==="select"?"none":"auto"}
-$("selectTool").onclick=()=>
+$("selectTool").onclick=()=>setTool("select");
 /* Homepage theme preference and scroll-triggered typography */
 (function(){
  const lobby=document.getElementById("lobby"),toggle=document.getElementById("themeToggle");
@@ -969,6 +1027,37 @@ async function leaveRoom(){leaving=true;clearTimeout(joinTimer);clearInterval(ch
 $("leaveBtn").onclick=leaveRoom;$("cancelConnect").onclick=()=>{if(socket)socket.close();hideConnect();showLobby()};$("exportAttendance").onclick=async()=>{try{const r=await fetch("/api/attendance/"+encodeURIComponent(roomId)+"/export.csv",{headers:{"X-Session-Key":sessionKey}});if(!r.ok)throw new Error("دریافت گزارش ناموفق بود.");const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="attendance-report.csv";a.click();URL.revokeObjectURL(url)}catch(e){toast(e.message)}};$("printAttendance").onclick=()=>{const box=$("attendanceSummary"),rows=[...box.children].map(x=>"<tr><td>"+x.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</td></tr>").join("");const w=window.open("","_blank");if(!w)return toast("مرورگر اجازه بازکردن پنجره چاپ را نداد.");w.document.write("<html lang='fa' dir='rtl'><meta charset='utf-8'><title>گزارش حضور و غیاب</title><style>body{font-family:Tahoma;padding:24px}h2{font-size:20px}table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid #ddd}</style><h2>گزارش حضور و غیاب کلاس</h2><table>"+rows+"</table></html>");w.document.close();w.focus();w.print()};
 $("heroEnterClass").onclick=()=>$("openClassAccess").click();$("howStartClass").onclick=()=>$("openClassAccess").click();$("openProfileCreate").onclick=()=>showLobbyPage("profileCreatePage");$("openProfileLogin").onclick=()=>showLobbyPage("profileLoginPage");$("openClassAccess").onclick=()=>showLobbyPage("classAccessPage");document.querySelectorAll(".back-home").forEach(b=>b.onclick=()=>{document.querySelectorAll(".subpage").forEach(p=>p.hidden=true);document.querySelector(".landing-main").hidden=false});$("profileCreateForm").addEventListener("submit",e=>{e.preventDefault();toast("فرم آماده است؛ ساخت واقعی پروفایل پس از اتصال بک‌اند فعال می‌شود.")});$("profileLoginForm").addEventListener("submit",e=>{e.preventDefault();toast("ورود واقعی پس از اتصال بک‌اند فعال می‌شود.")});$("createBtn").onclick=createClass;$("joinBtn").onclick=joinClass;$("roomInput").addEventListener("keydown",e=>{if(e.key==="Enter")joinClass()});$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")createClass()});
 const invite=new URLSearchParams(location.search).get("room");if(invite)$("roomInput").value=invite;
+
+/* Homepage reviews: safe text rendering, local-only storage, and a real typewriter intro */
+(function(){
+ const root=document.getElementById("lobby"),invite=document.getElementById("typedReviewInvite");
+ if(!root)return;
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const phrase="خوشت اومد؟ نظرت رو هم بنویس!";
+ if(invite){
+  if(reduce){invite.textContent=phrase}
+  else{let pos=0;const typeNext=()=>{if(pos<=phrase.length){invite.textContent=phrase.slice(0,pos++);window.setTimeout(typeNext,58)}};typeNext()}
+ }
+ const form=document.getElementById("reviewForm"),list=document.getElementById("reviewsList");
+ if(!form||!list)return;
+ const nameInput=document.getElementById("reviewName"),textInput=document.getElementById("reviewText"),count=document.getElementById("reviewCharCount"),countLabel=document.getElementById("reviewCount"),stars=document.getElementById("reviewStars");
+ const storageKey="shayan-site-reviews-v1";let rating=5,reviews=[];
+ const toPersian=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+ function load(){try{const raw=localStorage.getItem(storageKey);const parsed=raw?JSON.parse(raw):[];reviews=Array.isArray(parsed)?parsed.filter(x=>x&&typeof x.text==="string"&&typeof x.name==="string"&&Number.isInteger(x.rating)).slice(0,30):[]}catch(e){reviews=[]}}
+ function setRating(value){rating=value;stars.querySelectorAll("button").forEach(btn=>{const active=Number(btn.dataset.rating)<=rating;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(Number(btn.dataset.rating)===rating))})}
+ function render(){list.replaceChildren();countLabel.textContent=toPersian(reviews.length)+" نظر";if(!reviews.length){const empty=document.createElement("div");empty.className="reviews-empty";empty.textContent="هنوز نظری ثبت نشده؛ اولین نفر باش!";list.append(empty);return}
+  reviews.slice().reverse().forEach(item=>{const card=document.createElement("article");card.className="review-item";const head=document.createElement("div");head.className="review-item-head";const author=document.createElement("strong");author.className="review-author";author.textContent=item.name;const score=document.createElement("span");score.className="review-rating";score.textContent="★".repeat(Math.max(1,Math.min(5,item.rating)))+"☆".repeat(5-Math.max(1,Math.min(5,item.rating)));head.append(author,score);const message=document.createElement("p");message.className="review-message";message.textContent=item.text;const date=document.createElement("div");date.className="review-date";date.textContent=item.date||"";card.append(head,message,date);list.append(card)})
+ }
+ stars.addEventListener("click",event=>{const btn=event.target.closest("button[data-rating]");if(btn)setRating(Number(btn.dataset.rating))});
+ textInput.addEventListener("input",()=>{count.textContent=toPersian(textInput.value.length)+" / ۳۰۰"});
+ form.addEventListener("submit",event=>{event.preventDefault();const text=textInput.value.trim();if(text.length<2){textInput.setCustomValidity("لطفاً یک نظر کوتاه بنویسید.");textInput.reportValidity();textInput.setCustomValidity("");return}
+  const name=nameInput.value.trim().slice(0,32)||"مهمان";const now=new Date();const date=now.toLocaleDateString("fa-IR");reviews.push({name,text:text.slice(0,300),rating,date});reviews=reviews.slice(-30);
+  try{localStorage.setItem(storageKey,JSON.stringify(reviews))}catch(e){}
+  textInput.value="";count.textContent="۰ / ۳۰۰";render();const first=list.querySelector(".review-item");if(first)first.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});
+ });
+ load();setRating(5);render();
+})();
+
 setTool("select");
 </script>
 </body>
