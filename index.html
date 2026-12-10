@@ -774,8 +774,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #robotIntro .robot-intro-actions button{border:1px solid rgba(164,202,235,.35);border-radius:999px;padding:9px 13px;background:rgba(12,25,44,.78);color:#eff7ff;font-family:inherit;font-size:10px;font-weight:700;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}
 #robotIntro .robot-intro-actions button:hover{background:rgba(38,76,112,.92)}
 @keyframes robotHandSweep{0%{opacity:0;transform:translate3d(0,-110vh,0) rotate(-18deg) scale(.86)}12%{opacity:1}24%{transform:translate3d(0,-2vh,0) rotate(0) scale(1)}40%{transform:translate3d(-5vw,13vh,0) rotate(-19deg) scale(1.02)}52%{transform:translate3d(-1vw,20vh,0) rotate(13deg) scale(.98)}68%{transform:translate3d(7vw,7vh,0) rotate(23deg) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate3d(18vw,-115vh,0) rotate(38deg) scale(.84)}}
-@keyframes robotPartDrop{0%{opacity:0;filter:blur(5px);transform:translate3d(0,-115vh,0) rotateX(42deg) rotateZ(-13deg) scale(.88)}65%{opacity:1;filter:blur(0);transform:translate3d(0,9px,0) rotateX(-7deg) rotateZ(2deg) scale(1.025)}82%{transform:translate3d(0,-4px,0) rotateX(3deg) rotateZ(-.7deg) scale(.995)}100%{opacity:1;filter:none;transform:none}}
-@keyframes robotToolDrop{0%{opacity:0;transform:translate3d(0,-95vh,0) rotate(-38deg) scale(.7)}70%{opacity:1;transform:translate3d(0,7px,0) rotate(7deg) scale(1.08)}88%{transform:translate3d(0,-3px,0) rotate(-2deg) scale(.98)}100%{opacity:1;transform:none}}
+/* اجزای رابط از سمت دست به شکل قوسی پرتاب می‌شوند و با جهش کوتاه در جای خود می‌نشینند. */
+@keyframes robotPartDrop{
+ 0%{opacity:0;filter:blur(3px);transform:translate3d(48vw,-66vh,0) rotate(38deg) rotateX(34deg) scale(.48)}
+ 24%{opacity:1;filter:blur(0);transform:translate3d(25vw,-43vh,0) rotate(24deg) rotateX(18deg) scale(.72)}
+ 58%{opacity:1;transform:translate3d(-7vw,12vh,0) rotate(-13deg) rotateX(-9deg) scale(1.06)}
+ 76%{transform:translate3d(0,-7px,0) rotate(3deg) scale(.99)}
+ 89%{transform:translate3d(0,3px,0) rotate(-1deg) scale(1.005)}
+ 100%{opacity:1;filter:none;transform:none}
+}
+@keyframes robotToolDrop{
+ 0%{opacity:0;transform:translate3d(54vw,-72vh,0) rotate(62deg) scale(.32)}
+ 26%{opacity:1;transform:translate3d(30vw,-42vh,0) rotate(38deg) scale(.62)}
+ 62%{opacity:1;transform:translate3d(-9vw,13vh,0) rotate(-19deg) scale(1.12)}
+ 82%{transform:translate3d(0,-5px,0) rotate(5deg) scale(.96)}
+ 100%{opacity:1;transform:none}
+}
 #lobby.home-intro-active .demo-top{animation:robotPartDrop .76s cubic-bezier(.18,.86,.24,1.12) .12s both}
 #lobby.home-intro-active .demo-board{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) .36s both}
 #lobby.home-intro-active .demo-side{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) .62s both}
@@ -895,15 +909,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #robotIntro .robot-finger-ring{animation-name:robotRingGrip}
 #robotIntro .robot-finger-thumb{animation-name:robotThumbGrip}
 @keyframes robotHandFlickDetailed{
- 0%{opacity:0;transform:translate3d(13vw,-112vh,0) rotate(-30deg) scale(.72)}
- 9%{opacity:1;transform:translate3d(5vw,-42vh,0) rotate(-16deg) scale(.9)}
- 20%{transform:translate3d(0,-7vh,0) rotate(-5deg) scale(1)}
- 31%{transform:translate3d(-2vw,5vh,0) rotate(-13deg) scale(1.02)}
- 42%{transform:translate3d(-7vw,12vh,0) rotate(8deg) scale(1.04)}
- 51%{transform:translate3d(-11vw,7vh,0) rotate(24deg) scale(1.02)}
- 62%{transform:translate3d(-17vw,-1vh,0) rotate(5deg) scale(.98)}
- 75%{transform:translate3d(-22vw,-12vh,0) rotate(-18deg) scale(.9);opacity:1}
- 100%{transform:translate3d(-40vw,-118vh,0) rotate(-32deg) scale(.7);opacity:0}
+ /* ورود از بالا، جمع‌کردن انگشت‌ها و چرخش کامل دست از محور مچ */
+ 0%{opacity:0;transform:translate3d(16vw,-112vh,0) rotate(-28deg) scale(.72)}
+ 8%{opacity:1;transform:translate3d(8vw,-52vh,0) rotate(-18deg) scale(.88)}
+ 18%{transform:translate3d(2vw,-10vh,0) rotate(-42deg) scale(1)}
+ 29%{transform:translate3d(-1vw,7vh,0) rotate(-82deg) scale(1.04)}
+ /* ضربه و پرتاب: یک دور کامل چرخش */
+ 43%{transform:translate3d(-6vw,12vh,0) rotate(110deg) scale(1.08)}
+ 55%{transform:translate3d(-12vw,4vh,0) rotate(360deg) scale(1.02)}
+ /* ادامه حرکت و دور دوم چرخش برای تأکید روی پرتاب */
+ 69%{transform:translate3d(-19vw,-5vh,0) rotate(520deg) scale(.98)}
+ 83%{transform:translate3d(-27vw,-22vh,0) rotate(680deg) scale(.9);opacity:1}
+ 100%{transform:translate3d(-45vw,-118vh,0) rotate(720deg) scale(.68);opacity:0}
 }
 @keyframes robotIndexGrip{
  0%,18%{transform:rotate(0) translateY(0)}
