@@ -682,6 +682,30 @@ async def classroom_socket(
             # BOARD: BEGIN STROKE
             # --------------------------------------
 
+            elif kind == "class_event":
+                event = message.get("event")
+                if not isinstance(event, dict):
+                    continue
+                event_type = str(event.get("type", ""))
+                allowed_events = {"prompt", "prompt-close", "answer", "poll-vote", "anonymous-question", "reaction", "raise-hand"}
+                if event_type not in allowed_events:
+                    continue
+                if event_type in {"prompt", "prompt-close"} and client["role"] != "teacher":
+                    continue
+                if event_type == "raise-hand" and not client.get("permissions", {}).get("raise_hand", True):
+                    await safe_send(websocket, {"type": "error", "message": "اجازه درخواست صحبت برای شما فعال نیست."})
+                    continue
+                if event_type == "anonymous-question":
+                    now = time.monotonic()
+                    last = client.get("last_anonymous_question", 0)
+                    if now - last < 120:
+                        await safe_send(websocket, {"type": "error", "message": "برای ارسال سؤال ناشناس بعدی باید دو دقیقه صبر کنید."})
+                        continue
+                    client["last_anonymous_question"] = now
+                clean_event = {k: v for k, v in event.items() if k in {"type", "id", "kind", "text", "options", "choice", "reaction"}}
+                clean_event["name"] = "ناشناس" if event_type == "anonymous-question" else client["name"]
+                await broadcast(room, {"type": "class_event", "event": clean_event, "from": client_id, "role": client["role"]})
+
             elif kind == "permission_set":
                 if client["role"] != "teacher":
                     await safe_send(websocket, {"type": "error", "message": "فقط مدرس می‌تواند مجوزها را تغییر دهد."})
