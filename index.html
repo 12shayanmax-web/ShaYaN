@@ -234,6 +234,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
  #room .side.chat-open{right:12px;left:12px;bottom:72px;transform:none;width:auto;height:160px}
 }
 
+
+/* Maximize the teaching board in the available classroom area */
+#room .workspace{padding:4px 6px 5px;gap:0}
+#room .stage{width:100%;height:100%;min-height:0;grid-template-rows:28px minmax(0,1fr);gap:4px}
+#room .stage-head{min-height:0;padding:0 5px}
+#room .presentation{width:100%;height:100%;min-height:0;border-radius:10px}
+#room .viewer-scroll{padding:5px}
+#room .presentation-tools{bottom:5px}
+@media(max-width:680px){
+ #room .workspace{padding:3px}
+ #room .stage{grid-template-rows:25px minmax(0,1fr);gap:3px}
+ #room .stage-head{padding:0 3px}
+ #room .presentation{border-radius:8px}
+ #room .viewer-scroll{padding:3px}
+}
+
 </style>
 </head>
 <body>
