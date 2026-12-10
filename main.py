@@ -480,7 +480,7 @@ async def classroom_socket(
             "name": username,
             "session_key": session_key,
             "role": role,
-            "can_publish": can_publish,
+            "can_publish": (role == "teacher"),
             "permissions": {
                 "microphone": role == "teacher",
                 "camera": role == "teacher",
