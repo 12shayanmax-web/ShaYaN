@@ -1,278 +1,250 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1020">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d19">
 <title>مدرسه مجازی | کلاس زنده</title>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.2/dist/livekit-client.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2d;--panel2:#17233a;--line:#ffffff14;--text:#f4f7ff;--muted:#9ba9c2;--blue:#6c8cff;--cyan:#5de0dc;--green:#57d6a0;--red:#ff6e83;--radius:22px}
+:root{color-scheme:dark;--bg:#080d19;--surface:#101a2b;--surface2:#17243a;--surface3:#202f49;--line:#ffffff16;--muted:#91a1bb;--text:#f4f7ff;--blue:#718cff;--cyan:#62e4dc;--green:#57d6a0;--red:#ff7187;--shadow:0 20px 70px #0007;--r:18px}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#1d3260 0,transparent 36%),radial-gradient(ellipse at 95% 85%,#123b4a 0,transparent 28%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
-button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}[hidden]{display:none!important}
-button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);border-bottom:1px solid var(--line);background:#080d19a8;backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.4px}.brand-mark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--cyan),var(--blue));color:#081321;font-size:21px;box-shadow:0 10px 35px #5de0dc30}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;margin-top:1px}
-.server-status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:8px}.server-status:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 12px currentColor}
-.lobby{width:min(1180px,92%);min-height:calc(100vh - 138px);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(28px,6vw,90px);padding:56px 0}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #6c8cff44;background:#6c8cff12;color:#b9c9ff;padding:9px 14px;border-radius:999px;font-size:12px}
-.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.45;letter-spacing:-2px;margin:20px 0 14px;font-weight:900}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a5baff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:570px;color:var(--muted);line-height:2.2;font-size:15px;margin:0}
-.feature-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}.feature{display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:#ffffff07;color:#dce6fa;font-size:12px}
-.entry{background:linear-gradient(145deg,#17243bdf,#0e1729f2);border:1px solid #ffffff1b;border-radius:28px;padding:clamp(22px,4vw,36px);box-shadow:0 28px 90px #0005;position:relative;overflow:hidden}
-.entry:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#6c8cff17;filter:blur(30px);top:-130px;left:-80px;pointer-events:none}
-.entry h2{font-size:24px;margin:0 0 5px}.entry .sub{font-size:13px;color:var(--muted);margin:0 0 25px}
-.field-label{display:block;font-size:12px;color:#c6d2e8;margin:15px 0 8px}.field{width:100%;height:51px;border-radius:14px;border:1px solid #ffffff1b;background:#090f1d;color:white;padding:0 15px;outline:none}.field::placeholder{color:#71809a}.field:focus{border-color:#6c8cff;box-shadow:0 0 0 3px #6c8cff20}
-.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:700;transition:transform .18s,filter .18s}.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(110deg,#6c8cff,#6b74e8);color:white;box-shadow:0 10px 26px #6c8cff2b}.secondary{background:#ffffff0b;border:1px solid var(--line);color:#eaf0ff}.full{width:100%;margin-top:19px;height:53px}
-.separator{display:flex;align-items:center;gap:13px;color:#8492ac;font-size:11px;margin:21px 0}.separator:before,.separator:after{content:"";height:1px;background:var(--line);flex:1}
-.joinline{display:flex;gap:9px}.joinline .field{min-width:0}.joinline .btn{min-width:94px}
-.notice{font-size:11px;line-height:1.9;color:#91a1bb;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:20px}
-.lobby-footer{text-align:center;color:#71809a;font-size:11px;padding:15px;border-top:1px solid var(--line)}
-#meeting{min-height:100vh;display:flex;flex-direction:column}
-.meeting-header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,40px);border-bottom:1px solid var(--line);background:#080d19b8;backdrop-filter:blur(16px);gap:12px}
-.room-heading{display:flex;align-items:center;gap:12px;min-width:0}.room-title{font-weight:800;font-size:15px}.room-subtitle{font-size:11px;color:var(--muted);margin-top:2px}.header-actions{display:flex;align-items:center;gap:9px}.room-code{font-family:monospace;direction:ltr;color:#cbd8f3;background:#ffffff0b;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12px}
-.class-layout{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:18px clamp(12px,2.4vw,32px) 12px}
-.stage{min-width:0;display:flex;flex-direction:column;gap:14px}.stage-top{display:flex;align-items:center;justify-content:space-between;padding:0 4px}.stage-label{font-size:13px;font-weight:700}.stage-count{font-size:11px;color:var(--muted);background:#ffffff0a;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:13px;align-content:start}
-.person-tile{position:relative;min-height:190px;aspect-ratio:16/10;background:linear-gradient(145deg,#1b2b47,#101a2d);border:1px solid var(--line);border-radius:19px;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:border-color .2s,box-shadow .2s}
-.person-media{position:absolute;inset:0}.person-media video{width:100%;height:100%;object-fit:cover}.person-avatar{width:70px;height:70px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#6c8cff,#5de0dc);color:#07111d;font-size:28px;font-weight:900}.person-info{position:absolute;bottom:10px;right:10px;left:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#07101bd9;backdrop-filter:blur(8px);padding:8px 11px;border-radius:11px;font-size:11px}.person-name{font-weight:700}.role-mark{color:#b6c8ee;font-size:10px}
-.sidebar{min-height:400px;max-height:calc(100vh - 175px);display:flex;flex-direction:column;background:#111b2de8;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:all .2s}.sidebar.closed{display:none}.side-heading{padding:16px 17px;border-bottom:1px solid var(--line);font-size:13px;font-weight:800}
-.chat-messages{flex:1;min-height:130px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.chat-message{max-width:94%;align-self:flex-start;background:#ffffff0a;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px}.chat-message.mine{align-self:flex-end;background:#536fd52b;border-color:#6c8cff40;border-radius:14px 14px 4px 14px}.chat-user{font-size:10px;color:#a9c1ff;margin-bottom:4px;font-weight:700}.chat-text{font-size:12px;line-height:1.8;overflow-wrap:anywhere}.chat-time{font-size:9px;color:#8392ab;margin-top:5px}
-.chat-form{display:flex;gap:7px;padding:11px;border-top:1px solid var(--line)}.chat-form input{flex:1;min-width:0;background:#091222;border:1px solid var(--line);border-radius:11px;padding:10px;color:white;font-size:12px}.chat-form button,.board-tools button{border:1px solid var(--line);background:#ffffff0d;color:white;border-radius:10px;padding:9px 12px;font-size:11px}.cooldown-note{padding:0 13px 10px;color:#8392ab;font-size:10px}
-.file-section{border-top:1px solid var(--line);padding:13px}.file-heading{font-size:11px;font-weight:800;margin-bottom:8px}.file-list{display:flex;flex-direction:column;gap:7px;max-height:140px;overflow:auto}.file-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:8px}.file-name{font-size:10px;overflow-wrap:anywhere}.file-download{border:0;background:#6c8cff25;color:#c7d4ff;border-radius:8px;padding:6px 9px;font-size:10px}
-.toolbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 16px 18px}.control{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#142139;color:#e8efff;border-radius:14px;padding:12px 15px;font-size:12px;min-height:45px}.control.active{background:#4262bd;border-color:#829cff}.control.danger{background:#542432;border-color:#a94c62}.control-label{white-space:nowrap}
-.board-panel{background:#f7f9ff;color:#1b2940;border-radius:18px;padding:13px;border:1px solid #dfe7f5}.board-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.board-tools{display:flex;gap:7px;flex-wrap:wrap}.board-tools button{background:#e8eef9;color:#263957;border-color:#d6e0ef}.board-tools button.selected{background:#d7e4ff;border-color:#7c9df1}.board-area{height:min(42vh,360px);min-height:180px;margin-top:12px;border:1px solid #dbe3f0;border-radius:12px;overflow:hidden;background:white;touch-action:none}.board-area canvas{display:block;width:100%;height:100%;touch-action:none}.board-foot{font-size:10px;color:#64748b;margin-top:9px}
-.audio-bin{position:absolute;width:0;height:0;overflow:hidden}.audio-bin audio{display:none}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;background:#1a2942;border:1px solid #ffffff25;color:#fff;padding:12px 18px;border-radius:13px;box-shadow:0 14px 40px #0008;font-size:12px;max-width:min(90vw,520px);text-align:center}
-@media(max-width:900px){.lobby{grid-template-columns:1fr;max-width:650px;padding:42px 0}.hero{text-align:center}.hero p{margin:auto}.feature-list{justify-content:center}.class-layout{grid-template-columns:1fr}.sidebar{max-height:360px;min-height:260px}.sidebar.closed{display:none}.video-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
-@media(max-width:560px){.topbar{height:66px;padding:0 15px}.brand-mark{width:39px;height:39px}.server-status{font-size:10px}.lobby{width:90%;padding:32px 0}.hero h1{font-size:39px;letter-spacing:-1px}.hero p{font-size:13px}.entry{border-radius:22px;padding:20px}.meeting-header{height:65px;padding:0 11px}.meeting-header .brand-mark{width:36px;height:36px}.room-title{font-size:12px}.room-subtitle{font-size:9px}.header-actions{gap:5px}.header-actions .btn{padding:9px 10px;font-size:10px}.room-code{font-size:10px;padding:8px}.class-layout{padding:12px 10px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.person-tile{min-height:130px;border-radius:14px}.person-avatar{width:52px;height:52px;border-radius:18px}.person-info{font-size:9px;bottom:6px;right:6px;left:6px;padding:6px 7px}.toolbar{gap:7px;padding:10px 8px 16px}.control{padding:10px 11px;font-size:11px;min-height:42px}.control-label{font-size:10px}.sidebar{min-height:250px}.board-area{height:260px}}
-
-/* Modern landing experience */
-:root{--landing-ink:#243451;--landing-muted:#71809a;--landing-blue:#6686d9;--landing-teal:#68c8c0;--landing-lilac:#a7a5e8}
-body{background:radial-gradient(ellipse at 12% 18%,#e0f0f3 0,transparent 36%),radial-gradient(ellipse at 88% 12%,#e9e9fb 0,transparent 35%),linear-gradient(135deg,#f7fafc,#f0f5fa 55%,#f7f5fb);color:var(--landing-ink)}
-.topbar{height:76px;background:#ffffffa8;border-bottom:1px solid #dfe8ef;backdrop-filter:blur(20px);padding-inline:clamp(18px,6vw,92px)}
-.brand{color:#273b58}.brand-mark{background:linear-gradient(145deg,#8bd8d0,#91a8e9);color:#18314a;box-shadow:0 10px 28px #79bfc033}
-.brand small{color:#7b8ba2}.server-status{color:#399b8c}
-.lobby{width:min(1200px,90%);min-height:calc(100vh - 142px);display:flex;flex-direction:column;justify-content:center;gap:40px;padding:58px 0 42px}
-.landing-hero{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(28px,6vw,86px)}
-.landing-copy{position:relative;z-index:2}
-.landing-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border:1px solid #d6e7e9;background:#ffffffa8;border-radius:999px;color:#527c82;font-size:12px;font-weight:700;box-shadow:0 5px 20px #587f8b0b}
-.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#65bcb1;box-shadow:0 0 0 5px #65bcb122}
-.landing-copy h1{font-size:clamp(44px,6.1vw,76px);line-height:1.35;letter-spacing:-2.3px;font-weight:900;color:#273b58;margin:23px 0 15px}
-.landing-copy h1 span{background:linear-gradient(95deg,#4f91a0,#7187d2 60%,#9694d7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.landing-description{max-width:570px;color:#71809a;font-size:15px;line-height:2.35;margin:0}
-.landing-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:31px}
-.landing-action{min-width:205px;display:flex;align-items:center;gap:12px;text-align:right;padding:13px 15px;border-radius:18px;border:1px solid #dce6ee;background:#ffffffc9;color:#2d4260;box-shadow:0 9px 26px #4c68800d;transition:transform .28s,box-shadow .28s,border-color .28s;animation:softRise .7s both}
-.landing-action:nth-child(2){animation-delay:.12s}
-.landing-action:hover{transform:translateY(-4px);box-shadow:0 16px 34px #4c68801b;border-color:#a9c8d0}
-.action-create{background:linear-gradient(120deg,#e1f4f1,#e8edfb);border-color:#cfe6e5}
-.action-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffffb8;color:#4f8e91;font-size:23px}
-.landing-action strong,.landing-action small{display:block}.landing-action strong{font-size:14px}.landing-action small{font-size:10px;color:#8290a5;margin-top:3px;font-weight:500}.action-arrow{margin-right:auto;color:#8da2b6;font-size:18px}
-.landing-trust{margin-top:22px;color:#8795a8;font-size:11px}.landing-trust span{color:#6ebbb2;margin-left:5px}
-.landing-art{min-height:390px;position:relative;display:grid;place-items:center;isolation:isolate}
-.art-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#b8e3df9c 0,#cdd8f29c 42%,#e9eaf7 66%,transparent 72%);filter:blur(7px);animation:breathe 6s ease-in-out infinite}
-.orbit{position:absolute;border:1px solid #9bb9cb80;border-radius:50%;transform:rotate(-25deg);animation:orbitDrift 18s linear infinite}
-.orbit-one{width:350px;height:190px}.orbit-two{width:270px;height:360px;transform:rotate(48deg);border-color:#b1b2dc80;animation-direction:reverse}
-.art-core{position:relative;width:158px;height:158px;border-radius:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#ffffffed,#e9f4f5);border:1px solid #ffffff;box-shadow:0 28px 75px #6689a32b, inset 0 1px 0 #fff;transform:rotate(-5deg);animation:floatSoft 5s ease-in-out infinite}
-.core-symbol{width:67px;height:67px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(145deg,#9bd9d0,#9baee8);color:#24445a;font-size:34px;font-weight:900;box-shadow:0 10px 26px #7caeb633}
-.core-caption{font-size:8px;letter-spacing:2px;color:#8b9caf;margin-top:13px;direction:ltr}
-.float-card{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #ffffff;background:#ffffffc9;border-radius:16px;box-shadow:0 13px 36px #607b941b;backdrop-filter:blur(12px);animation:floatSoft 5.5s ease-in-out infinite}
-.float-card b,.float-card small{display:block}.float-card b{font-size:11px;color:#405572}.float-card small{font-size:9px;color:#91a0b2;margin-top:3px}.float-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:#e4f3f0;color:#5a9e99;font-size:17px}
-.float-card-top{top:48px;right:2px}.float-card-bottom{bottom:42px;left:0;animation-delay:-2.5s}.art-spark{position:absolute;color:#83b9b8;animation:sparkle 3s ease-in-out infinite}.spark-one{top:38px;left:24%}.spark-two{right:12%;bottom:55px;animation-delay:1s}.spark-three{left:16%;top:45%;font-size:34px;color:#a6a6d9}
-.landing-features{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid #dce6ed}
-.landing-feature{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #e0e9ef;border-radius:999px;background:#ffffff75;color:#77879b;font-size:11px}.landing-feature span{color:#6ba9a6;font-size:15px}
-.lobby-footer{background:#ffffff80;border-top:1px solid #e0e8ee;color:#8b99aa;font-size:11px;padding:17px}.lobby-footer span{color:#9bc5c1;margin:0 5px}
-.entry-overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:#1d304b55;backdrop-filter:blur(12px);animation:fadeIn .2s ease}
-.entry-overlay[hidden]{display:none!important}
-.entry-dialog{width:min(440px,100%);position:relative;background:linear-gradient(145deg,#ffffff,#f3f8fa);border:1px solid #ffffff;border-radius:27px;padding:32px;box-shadow:0 28px 90px #273c5b35;color:#2b405e;animation:dialogIn .3s cubic-bezier(.2,.8,.2,1)}
-.entry-dialog:before{content:none}.entry-dialog h2{color:#2c4260;font-size:23px;margin:12px 0 4px}.entry-dialog .sub{color:#8190a4;font-size:12px;line-height:1.9;margin:0 0 20px}
-.dialog-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#b6e4dd,#b9c5ed);color:#35536b;font-size:23px;font-weight:900}
-.entry-close{position:absolute;left:17px;top:16px;width:34px;height:34px;border:1px solid #e2eaf0;border-radius:11px;background:#f7fafc;color:#71839a;font-size:23px;line-height:1}
-.entry-dialog .field-label{color:#536b86}.entry-dialog .field{background:#f8fbfc;border-color:#dce7ec;color:#2b405e}.entry-dialog .field::placeholder{color:#a1afbd}.entry-dialog .field:focus{border-color:#83b9bd;box-shadow:0 0 0 3px #83b9bd24}
-.entry-dialog .primary{background:linear-gradient(105deg,#70bdb5,#8197d8);box-shadow:0 10px 25px #77aeb42e;color:#fff}.entry-dialog .secondary{background:#eef4f7;border-color:#dce6ed;color:#48617c}.entry-dialog .notice{background:#f0f6f7;border-color:#e0eaed;color:#8092a4}
-@keyframes softRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes breathe{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
-@keyframes floatSoft{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes orbitDrift{from{rotate:0deg}to{rotate:360deg}}
-@keyframes sparkle{0%,100%{opacity:.35;scale:.8}50%{opacity:1;scale:1.2}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes dialogIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:850px){.landing-hero{grid-template-columns:1fr;gap:15px}.landing-copy{text-align:center}.landing-description{margin-inline:auto}.landing-actions{justify-content:center}.landing-trust{text-align:center}.landing-art{min-height:310px;order:-1}.art-glow{width:240px;height:240px}.art-core{width:132px;height:132px;border-radius:40px}.core-symbol{width:58px;height:58px}.orbit-one{width:290px;height:155px}.orbit-two{width:220px;height:300px}.float-card-top{top:22px;right:5%}.float-card-bottom{bottom:20px;left:5%}}
-@media(max-width:560px){.topbar{height:66px;padding:0 16px}.lobby{width:91%;padding:28px 0 25px;gap:25px}.landing-art{min-height:250px}.art-glow{width:205px;height:205px}.art-core{width:112px;height:112px;border-radius:34px}.core-symbol{width:49px;height:49px;border-radius:17px;font-size:27px}.core-caption{font-size:7px;margin-top:9px}.orbit-one{width:245px;height:130px}.orbit-two{width:190px;height:250px}.float-card{padding:9px 11px}.float-card-top{top:12px;right:0}.float-card-bottom{bottom:10px;left:0}.landing-copy h1{font-size:43px;letter-spacing:-1.3px;margin:17px 0 10px}.landing-description{font-size:12px;line-height:2.2}.landing-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.landing-action{min-width:0;padding:10px 9px;gap:7px;border-radius:15px}.action-icon{width:34px;height:34px;border-radius:11px;font-size:19px}.landing-action strong{font-size:12px}.landing-action small{font-size:9px}.action-arrow{font-size:14px}.landing-features{gap:7px;padding-top:14px}.landing-feature{font-size:9px;padding:7px 9px}.entry-dialog{padding:25px 20px;border-radius:22px}.entry-dialog h2{font-size:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--text);background:radial-gradient(ellipse at 14% 0%,#1b2c55 0,transparent 34%),radial-gradient(ellipse at 100% 90%,#123c45 0,transparent 27%),var(--bg)}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}[hidden]{display:none!important}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#lobby{height:100dvh;overflow:auto;display:flex;flex-direction:column}
+.topbar{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,72px);border-bottom:1px solid var(--line);background:#080d19b8;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900}.brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;color:#061321;background:linear-gradient(140deg,var(--cyan),var(--blue));font-size:21px;box-shadow:0 8px 30px #62e4dc25}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500}
+.status{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--green)}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.lobby-main{width:min(1160px,92%);margin:auto;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,6vw,88px);align-items:center;padding:48px 0}
+.hero .tag{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border:1px solid #718cff55;background:#718cff12;color:#c2ceff;border-radius:99px;font-size:11px}
+.hero h1{font-size:clamp(38px,5.3vw,66px);line-height:1.4;letter-spacing:-1.8px;margin:18px 0 12px;font-weight:900}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a9baff);color:transparent;background-clip:text}
+.hero p{max-width:550px;color:var(--muted);font-size:14px;line-height:2.2;margin:0}
+.features{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.feature{border:1px solid var(--line);background:#ffffff08;padding:9px 12px;border-radius:12px;font-size:11px;color:#dbe5f8}
+.entry{position:relative;overflow:hidden;padding:clamp(22px,4vw,34px);border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,#192740ee,#0e1728f5);box-shadow:var(--shadow)}
+.entry:before{content:"";position:absolute;width:220px;height:220px;top:-150px;left:-80px;border-radius:50%;background:#718cff22;filter:blur(24px);pointer-events:none}
+.entry h2{font-size:23px;margin:0 0 4px}.entry .sub{font-size:12px;color:var(--muted);margin:0 0 22px}
+.label{display:block;font-size:11px;color:#c9d5e9;margin:14px 0 7px}
+.field{width:100%;height:49px;border-radius:13px;border:1px solid var(--line);background:#080f1d;color:white;padding:0 14px;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #718cff20}.field::placeholder{color:#71809a}
+.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:700;transition:.18s}.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}.primary{background:linear-gradient(110deg,#718cff,#626fe1);color:white;box-shadow:0 8px 25px #718cff30}.secondary{background:#ffffff0c;border:1px solid var(--line);color:#eef3ff}.full{width:100%;height:51px;margin-top:17px}
+.separator{display:flex;align-items:center;gap:12px;color:#8492aa;font-size:10px;margin:19px 0}.separator:before,.separator:after{content:"";height:1px;background:var(--line);flex:1}
+.join-row{display:flex;gap:8px}.join-row .field{min-width:0}.join-row .btn{min-width:90px}
+.notice{font-size:10px;line-height:1.9;color:#9aa9c0;padding:11px 13px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);margin-top:18px}
+.lobby-footer{padding:14px;text-align:center;color:#71809a;font-size:10px;border-top:1px solid var(--line)}
+#room{height:100dvh;display:grid;grid-template-rows:62px minmax(0,1fr) 66px;overflow:hidden}
+.room-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);background:#090f1de8;backdrop-filter:blur(16px);min-width:0}
+.room-ident{display:flex;align-items:center;gap:10px;min-width:0}.room-ident .brand-mark{width:36px;height:36px;border-radius:11px;font-size:17px}
+.room-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.room-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.head-actions{display:flex;align-items:center;gap:7px}.room-code{font:11px ui-monospace,monospace;direction:ltr;color:#d2ddf5;border:1px solid var(--line);background:#ffffff08;border-radius:10px;padding:8px 10px}
+.small-btn{border:1px solid var(--line);background:#ffffff0a;color:#e8efff;border-radius:10px;padding:8px 11px;font-size:10px}
+.workspace{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:12px;padding:12px;overflow:hidden}
+.stage{min-width:0;min-height:0;display:grid;grid-template-rows:43px minmax(0,1fr) 52px;gap:8px}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:0 7px}
+.stage-title{font-size:12px;font-weight:800;display:flex;align-items:center;gap:8px}.live-pill{font-size:9px;color:var(--green);border:1px solid #57d6a044;background:#57d6a010;padding:5px 8px;border-radius:99px}
+.stage-actions{display:flex;align-items:center;gap:6px}.tool-btn{border:1px solid var(--line);background:#ffffff09;color:#e8efff;border-radius:9px;padding:7px 10px;font-size:10px}.tool-btn.selected{background:#718cff2b;border-color:#718cff88}
+.presentation{position:relative;min-height:0;overflow:hidden;border:1px solid #ffffff1b;border-radius:17px;background:radial-gradient(ellipse at 50% 35%,#1d2c47,#0a1120 72%);display:flex;align-items:center;justify-content:center}
+.presentation-empty{text-align:center;padding:22px;color:#a8b5cb}.empty-icon{width:64px;height:64px;border-radius:20px;margin:0 auto 13px;display:grid;place-items:center;background:#718cff19;border:1px solid #718cff35;font-size:27px}.presentation-empty strong{display:block;font-size:14px;color:#e9efff}.presentation-empty span{display:block;font-size:10px;line-height:1.9;margin-top:6px;color:#8999b4}
+.viewer-scroll{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:15px}
+.doc-wrap{position:relative;flex:none;max-width:100%;max-height:100%;box-shadow:0 12px 45px #0008;background:white;overflow:hidden}
+.doc-wrap img,.doc-wrap canvas.pdf-page{display:block;width:100%;height:100%;object-fit:contain}
+.doc-wrap video{display:block;max-width:100%;max-height:100%;background:#000}
+#annotationCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.presentation-placeholder{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:20px}
+.presentation-placeholder.active{display:flex}
+.presentation-placeholder .empty-icon{width:58px;height:58px}
+.media-player{position:absolute;bottom:13px;left:14px;right:14px;display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:13px;background:#07101ddd;border:1px solid #ffffff25;backdrop-filter:blur(12px)}
+.media-player button{border:0;border-radius:9px;background:#ffffff13;color:white;padding:7px 10px;font-size:11px}
+.media-player input[type=range]{flex:1;min-width:30px;accent-color:var(--cyan)}.media-time{font:10px ui-monospace,monospace;color:#c5d0e5;direction:ltr;white-space:nowrap}
+.presentation-tools{position:absolute;top:12px;right:12px;left:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:7px;pointer-events:none}
+.presentation-tools>*{pointer-events:auto}.tools-group{display:flex;align-items:center;gap:5px;padding:5px;border-radius:12px;background:#091321e8;border:1px solid #ffffff24;backdrop-filter:blur(10px)}
+.tools-group button,.tools-group select{border:0;background:#ffffff0d;color:#eaf0ff;border-radius:8px;padding:7px 9px;font-size:10px}.tools-group button.active{background:#718cff55}.tools-group button:disabled{opacity:.35}
+.tools-group select{max-width:105px}
+.side{min-height:0;min-width:0;display:grid;grid-template-rows:155px 42px minmax(0,1fr);border:1px solid var(--line);border-radius:16px;background:#101a2beF;overflow:hidden}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px;overflow:auto;border-bottom:1px solid var(--line);align-content:start}
+.person{position:relative;min-height:65px;aspect-ratio:1.45;background:linear-gradient(145deg,#263957,#111b2e);border:1px solid #ffffff17;border-radius:11px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.person video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.person-avatar{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--cyan),var(--blue));color:#071321;font-size:14px;font-weight:900}
+.person-label{position:absolute;bottom:4px;right:5px;left:5px;padding:4px 6px;background:#07101bdc;border-radius:6px;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.side-tabs button{flex:1;border:0;border-bottom:2px solid transparent;background:transparent;color:#9aabc5;font-size:10px}
+.side-tabs button.active{color:white;border-bottom-color:var(--cyan);background:#ffffff06}
+.side-content{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.panel{display:none;min-height:0;flex:1;flex-direction:column}.panel.active{display:flex}
+.panel-head{padding:10px 12px;border-bottom:1px solid var(--line);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+.chat-list{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.chat-msg{max-width:95%;align-self:flex-start;border:1px solid var(--line);background:#ffffff09;border-radius:12px 12px 12px 4px;padding:8px 10px}.chat-msg.mine{align-self:flex-end;background:#718cff23;border-color:#718cff40;border-radius:12px 12px 4px 12px}
+.chat-author{font-size:9px;color:#a9c2ff;font-weight:700;margin-bottom:3px}.chat-text{font-size:10px;line-height:1.8;overflow-wrap:anywhere}.chat-stamp{font-size:8px;color:#8291a9;margin-top:3px}
+.chat-form{display:flex;gap:6px;padding:9px;border-top:1px solid var(--line)}.chat-form input{min-width:0;flex:1;background:#080f1d;border:1px solid var(--line);border-radius:9px;padding:9px;color:white;font-size:10px}.chat-form button{border:0;border-radius:9px;background:#718cff;color:white;padding:0 12px;font-size:10px}
+.panel-note{font-size:8px;color:#7f8fa8;padding:0 10px 8px}
+.file-list,.people-list{flex:1;min-height:0;overflow:auto;padding:9px;display:flex;flex-direction:column;gap:7px}
+.file-row,.person-row{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);background:#ffffff07;border-radius:10px}
+.file-icon{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#718cff20;font-size:13px;flex:none}
+.file-info{flex:1;min-width:0}.file-title{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-meta{font-size:8px;color:var(--muted);margin-top:2px}
+.file-actions{display:flex;gap:4px}.file-actions button{border:1px solid var(--line);background:#ffffff0b;color:#eaf0ff;border-radius:7px;padding:6px 7px;font-size:8px}
+.person-row .person-avatar{width:29px;height:29px;border-radius:9px;flex:none}.person-row .file-title{font-size:10px}
+.toolbar{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#080e1beF}
+.control{min-width:48px;min-height:43px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#17243a;color:#eaf0ff;font-size:11px}
+.control.active{background:#526fc3;border-color:#91a8ff}.control.danger{background:#592839;border-color:#a84f67}.control .txt{font-size:9px;white-space:nowrap}
+.control .ico{font-size:15px}
+#fileInput{display:none}
+.drawer-toggle{display:none}
+.toast{position:fixed;z-index:99;bottom:80px;left:50%;transform:translateX(-50%);max-width:min(92vw,480px);padding:11px 16px;background:#1b2b46;border:1px solid #ffffff2b;border-radius:12px;box-shadow:var(--shadow);font-size:11px;text-align:center}
+#connectOverlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#070c18dd;backdrop-filter:blur(9px);padding:20px}
+.connect-card{width:min(420px,100%);padding:25px;border:1px solid var(--line);border-radius:20px;background:#142139;text-align:center}.spinner{width:30px;height:30px;border:3px solid #ffffff20;border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 13px}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.lobby-main{grid-template-columns:1fr;max-width:650px}.hero{text-align:center}.hero p{margin:auto}.features{justify-content:center}.workspace{grid-template-columns:minmax(0,1fr) 270px}}
+@media(max-width:680px){
+ #room{grid-template-rows:56px minmax(0,1fr) 62px}
+ .room-head{padding:0 10px}.room-ident .brand-mark{width:32px;height:32px}.room-name{font-size:11px}.room-meta{font-size:8px}.room-code{font-size:9px;padding:7px}.head-actions .small-btn{font-size:9px;padding:7px}
+ .workspace{display:block;position:relative;padding:7px;overflow:hidden}
+ .stage{height:100%;grid-template-rows:35px minmax(0,1fr) 40px;gap:5px}
+ .stage-head{padding:0 3px}.stage-title{font-size:10px}.live-pill{font-size:8px;padding:4px 6px}
+ .presentation{border-radius:12px}.viewer-scroll{padding:6px}.presentation-tools{top:6px;right:6px;left:6px;flex-wrap:wrap}.tools-group{padding:3px}.tools-group button,.tools-group select{padding:6px;font-size:9px}
+ .side{position:absolute;z-index:12;left:7px;right:7px;bottom:5px;height:min(67%,470px);display:none;grid-template-rows:105px 38px minmax(0,1fr);box-shadow:0 12px 50px #000b}
+ .side.mobile-open{display:grid}.gallery{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px}.person{min-height:45px}
+ .toolbar{gap:5px;padding:6px 5px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+ .control{min-width:39px;min-height:40px;padding:7px 8px;border-radius:10px}.control .txt{display:none}.control .ico{font-size:16px}
+ .drawer-toggle{display:flex}
+ .media-player{bottom:7px;left:7px;right:7px;padding:6px}.media-player button{padding:6px 8px}
+ .toast{bottom:72px}
+}
+@media(max-width:420px){.hero h1{font-size:37px}.entry{padding:20px}.features{gap:6px}.feature{font-size:9px;padding:8px}.head-actions{gap:4px}.room-code{max-width:86px;overflow:hidden}.stage-actions .tool-btn{padding:6px 7px;font-size:9px}}
 </style>
 </head>
 <body>
-<header class="topbar" id="topbar">
- <div class="brand"><div class="brand-mark">م</div><div>مدرسه مجازی<small>کلاس زنده و تعاملی</small></div></div>
- <div class="server-status" id="serverStatus">آمادهٔ ورود</div>
-</header>
-<main class="lobby" id="lobby">
- <section class="landing-hero">
-  <div class="landing-copy">
-   <div class="landing-eyebrow"><span class="eyebrow-dot"></span> فضای یادگیری زنده و تعاملی</div>
-   <h1>یادگیری،<br><span>با هم، بدون مرز.</span></h1>
-   <p class="landing-description">اینجا کلاس فقط یک تماس تصویری نیست؛ فضایی برای گفت‌وگو، همکاری و یادگیری کنار هم. کلاس خودت را بساز یا با یک کد ساده به جمع دوستانت بپیوند.</p>
-   <div class="landing-actions">
-    <button class="landing-action action-create" id="openCreateForm" type="button"><span class="action-icon">＋</span><span><strong>ساخت کلاس</strong><small>میزبان یک کلاس تازه باش</small></span><span class="action-arrow">←</span></button>
-    <button class="landing-action action-join" id="openJoinForm" type="button"><span class="action-icon">↗</span><span><strong>ورود به کلاس</strong><small>با کد دعوت وارد شو</small></span><span class="action-arrow">←</span></button>
-   </div>
-   <div class="landing-trust"><span>✦</span> ساده، روان و در دسترس از هر دستگاه</div>
-  </div>
-  <div class="landing-art" aria-hidden="true">
-   <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-   <div class="art-core"><div class="core-symbol">م</div><div class="core-caption">LEARN TOGETHER</div></div>
-   <div class="float-card float-card-top"><span class="float-icon">✦</span><span><b>کلاس زنده</b><small>همیشه نزدیک به هم</small></span></div>
-   <div class="float-card float-card-bottom"><span class="float-icon">⌁</span><span><b>تعامل واقعی</b><small>یادگیری در لحظه</small></span></div>
-   <div class="art-spark spark-one">✧</div><div class="art-spark spark-two">✦</div><div class="art-spark spark-three">·</div>
-  </div>
- </section>
- <section class="landing-features" aria-label="امکانات کلاس">
-  <div class="landing-feature"><span>◉</span> گفت‌وگوی صوتی و تصویری</div>
-  <div class="landing-feature"><span>✎</span> تختهٔ تعاملی</div>
-  <div class="landing-feature"><span>▧</span> اشتراک صفحه و فایل</div>
- </section>
-</main>
-<div class="entry-overlay" id="entryOverlay" hidden>
- <section class="entry entry-dialog" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
-  <button class="entry-close" id="closeEntryForm" type="button" aria-label="بستن">×</button>
-  <div class="dialog-mark">م</div>
-  <h2 id="entryTitle">ساخت کلاس جدید</h2><p class="sub" id="entryDescription">نام نمایشی خود را وارد کنید تا کلاس شما آماده شود.</p>
-  <label class="field-label" for="nameInput">نام شما</label>
-  <input class="field" id="nameInput" maxlength="30" autocomplete="name" placeholder="مثلاً شایان">
-  <div id="createFields"><button class="btn primary full" id="createBtn" type="button">＋ ساخت کلاس جدید</button></div>
-  <div id="joinFields" hidden>
-   <label class="field-label" for="roomInput">کد دعوت کلاس</label>
-   <div class="joinline"><input class="field" id="roomInput" maxlength="40" placeholder="کد کلاس را وارد کنید"><button class="btn primary" id="joinBtn" type="button">ورود</button></div>
-  </div>
-  <div class="notice">با ورود به کلاس، امکان استفاده از صدا، تصویر، گفت‌وگو و تختهٔ تعاملی فراهم می‌شود.</div>
- </section>
+<div id="lobby">
+ <header class="topbar"><div class="brand"><div class="brand-mark">م</div><div>مدرسه مجازی<small>کلاس زنده · نسل جدید آموزش</small></div></div><div class="status" id="lobbyStatus">آمادهٔ شروع</div></header>
+ <main class="lobby-main">
+  <section class="hero"><span class="tag">✦ فضای یادگیری هوشمند و زنده</span><h1>آموزش،<br><span>بدون مرز و محدودیت</span></h1><p>کلاس بسازید، محتوای آموزشی را با همه به اشتراک بگذارید و روی تصویرها و جزوه‌ها همان‌جا تدریس کنید؛ همه‌چیز در یک فضای منظم و ساده.</p><div class="features"><span class="feature">🎥 تماس زنده</span><span class="feature">📄 ارائه PDF</span><span class="feature">✍️ نوشتن روی محتوا</span><span class="feature">▶️ پخش ویدئو</span><span class="feature">💬 گفت‌وگوی زنده</span><span class="feature">📎 اشتراک فایل</span></div></section>
+  <section class="entry"><h2>ورود به کلاس</h2><p class="sub">برای ساخت کلاس یا ورود به کلاس دیگر، نام نمایشی خود را وارد کنید.</p><label class="label" for="nameInput">نام نمایشی</label><input class="field" id="nameInput" maxlength="30" placeholder="نام شما" autocomplete="name"><button class="btn primary full" id="createBtn">＋ ساخت کلاس جدید</button><div class="separator">یا با کد دعوت وارد شوید</div><label class="label" for="roomInput">کد کلاس</label><div class="join-row"><input class="field" id="roomInput" maxlength="40" placeholder="کد دعوت کلاس"><button class="btn secondary" id="joinBtn">ورود</button></div><div class="notice">اولین نفری که وارد کلاس شود، مدیر آن خواهد بود. فایل‌های تصویری و PDF را می‌توان در فضای ارائه باز کرد و روی آن‌ها نوشت.</div></section>
+ </main><footer class="lobby-footer">مدرسه مجازی · محیط تعاملی تدریس آنلاین</footer>
 </div>
-<footer class="lobby-footer" id="lobbyFooter">مدرسه مجازی <span>·</span> فضایی برای یادگیری کنار هم</footer>
-<section id="meeting" hidden>
- <header class="meeting-header">
-  <div class="room-heading"><div class="brand-mark">م</div><div><div class="room-title" id="roomTitle">کلاس آنلاین</div><div class="room-subtitle" id="roleLabel">در حال اتصال...</div></div></div>
-  <div class="header-actions"><button class="btn secondary" id="copyInviteBtn">🔗 دعوت</button><div class="room-code" id="roomCode">---</div></div>
- </header>
- <div class="class-layout">
+<div id="room" hidden>
+ <header class="room-head"><div class="room-ident"><div class="brand-mark">م</div><div style="min-width:0"><div class="room-name" id="roomTitle">کلاس آنلاین</div><div class="room-meta" id="roleLabel">در حال اتصال...</div></div></div><div class="head-actions"><span class="room-code" id="roomCode">---</span><button class="small-btn" id="copyInvite">🔗 دعوت</button><button class="small-btn drawer-toggle" id="mobilePanelToggle">پنل‌ها</button></div></header>
+ <div class="workspace">
   <main class="stage">
-   <div class="stage-top"><div class="stage-label">فضای کلاس</div><div class="stage-count" id="participantCount">۰ / ۵۰ نفر</div></div>
-   <section class="board-panel" id="boardPanel" hidden>
-    <div class="board-head"><strong>✏️ تختهٔ کلاس</strong><div class="board-tools" id="boardTools"><button id="penBtn" class="selected">✏️ قلم</button><button id="eraserBtn">🧽 پاک‌کن</button><button id="clearBoardBtn">پاک‌کردن</button></div></div>
-    <div class="board-area"><canvas id="whiteboard"></canvas></div>
-    <div class="board-foot" id="boardInfo">تخته با همهٔ افراد کلاس همگام می‌شود.</div>
+   <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><div class="stage-actions"><button class="tool-btn" id="openFiles">＋ افزودن محتوا</button><button class="tool-btn" id="fullScreenBtn">⛶</button></div></div>
+   <section class="presentation" id="presentation">
+    <div class="presentation-placeholder active" id="emptyState"><div><div class="empty-icon">▣</div><strong>فضای ارائه آماده است</strong><span>یک عکس، PDF یا ویدئو انتخاب کنید تا در همین قسمت برای همه نمایش داده شود.<br>می‌توانید روی عکس و صفحات PDF یادداشت بنویسید.</span></div></div>
+    <div class="viewer-scroll" id="viewerScroll" hidden><div class="doc-wrap" id="docWrap"></div></div>
+    <div class="presentation-tools" id="presentationTools" hidden>
+     <div class="tools-group"><button id="selectTool" class="active" title="انتخاب و جابه‌جایی">↖</button><button id="penTool" title="قلم">✎</button><button id="markerTool" title="هایلایتر">▰</button><button id="eraserTool" title="پاک‌کن">⌫</button><button id="clearMarks" title="پاک‌کردن همه یادداشت‌ها">پاک‌کردن</button></div>
+     <div class="tools-group"><button id="prevPage">‹</button><span id="pageLabel" style="font-size:9px;min-width:38px;text-align:center">— / —</span><button id="nextPage">›</button><button id="zoomOut">−</button><button id="zoomIn">＋</button></div>
+    </div>
+    <div class="media-player" id="mediaPlayer" hidden><button id="playPause">▶</button><span class="media-time" id="currentTime">00:00</span><input id="seekBar" type="range" min="0" max="1000" value="0"><span class="media-time" id="duration">00:00</span><button id="muteVideo">🔊</button></div>
    </section>
-   <div class="video-grid" id="videoGrid"></div>
+   <div class="stage-head"><div class="stage-title" id="contentTitle">هنوز محتوایی انتخاب نشده</div><div class="stage-actions"><span class="room-meta" id="contentHint">محتوای کلاس در این قسمت نمایش داده می‌شود</span></div></div>
   </main>
-  <aside class="sidebar closed" id="sidebar">
-   <div class="side-heading">💬 گفت‌وگوی کلاس</div><div class="chat-messages" id="chatMessages"></div>
-   <form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" placeholder="پیام خود را بنویسید..." autocomplete="off"><button id="chatSendBtn" type="submit">ارسال</button></form>
-   <div class="cooldown-note" id="cooldownNote">فاصلهٔ ارسال پیام: ۵ ثانیه</div>
-   <section class="file-section"><div class="file-heading">📁 فایل‌های کلاس</div><div class="file-list" id="fileList"></div></section>
+  <aside class="side" id="sidePanel">
+   <section class="gallery" id="gallery"></section>
+   <nav class="side-tabs"><button class="active" data-tab="chatPanel">گفت‌وگو</button><button data-tab="peoplePanel">افراد</button><button data-tab="filesPanel">فایل‌ها</button></nav>
+   <div class="side-content">
+    <section class="panel active" id="chatPanel"><div class="panel-head">گفت‌وگوی زنده <span id="chatState" style="color:var(--green)">متصل</span></div><div class="chat-list" id="chatList"></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" placeholder="پیام خود را بنویسید..." autocomplete="off"><button type="submit" id="chatSend">ارسال</button></form><div class="panel-note" id="chatNote">ارسال پیام با فاصلهٔ زمانی کوتاه انجام می‌شود.</div></section>
+    <section class="panel" id="peoplePanel"><div class="panel-head">شرکت‌کنندگان کلاس <span id="peopleCount">۰ نفر</span></div><div class="people-list" id="peopleList"></div></section>
+    <section class="panel" id="filesPanel"><div class="panel-head">محتوای اشتراکی <button class="tool-btn" id="uploadFromPanel">＋ افزودن</button></div><div class="file-list" id="fileList"></div><div class="panel-note">فایل‌های PDF، تصویر، ویدئو و صوت قابل بازکردن هستند.</div></section>
+   </div>
   </aside>
  </div>
  <footer class="toolbar">
-  <button class="control" id="micBtn" disabled>🎙 <span class="control-label">میکروفون</span></button>
-  <button class="control" id="cameraBtn" disabled>📷 <span class="control-label">دوربین</span></button>
-  <button class="control" id="screenBtn" disabled>🖥 <span class="control-label">اشتراک صفحه</span></button>
-  <button class="control" id="boardBtn">✏️ <span class="control-label">تخته</span></button>
-  <button class="control" id="fileBtn">📎 <span class="control-label">ارسال فایل</span></button>
-  <button class="control" id="chatBtn">💬 <span class="control-label">چت</span></button>
-  <button class="control danger" id="leaveBtn">☎ <span class="control-label">خروج</span></button>
-  <input type="file" id="fileInput" hidden>
+  <button class="control" id="micBtn" disabled title="میکروفون"><span class="ico">🎙</span><span class="txt">میکروفون</span></button>
+  <button class="control" id="cameraBtn" disabled title="دوربین"><span class="ico">📷</span><span class="txt">دوربین</span></button>
+  <button class="control" id="screenBtn" disabled title="اشتراک صفحه"><span class="ico">▣</span><span class="txt">اشتراک صفحه</span></button>
+  <button class="control" id="chatToggle" title="گفت‌وگو"><span class="ico">💬</span><span class="txt">گفت‌وگو</span></button>
+  <button class="control" id="uploadBtn" title="ارسال فایل"><span class="ico">📎</span><span class="txt">فایل</span></button>
+  <button class="control danger" id="leaveBtn" title="خروج"><span class="ico">☎</span><span class="txt">خروج</span></button>
+  <input type="file" id="fileInput" accept="image/*,application/pdf,video/*,audio/*,.pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,.mov,.mp3,.wav" multiple>
  </footer>
-</section>
-<div class="audio-bin" id="audioBin"></div><div class="toast" id="toast" hidden></div>
+</div>
+<div id="connectOverlay" hidden><div class="connect-card"><div class="spinner" id="connectSpinner"></div><strong id="connectTitle">در حال اتصال به کلاس...</strong><p id="connectMessage" style="font-size:11px;line-height:1.9;color:var(--muted)">لطفاً چند لحظه صبر کنید.</p><button class="btn secondary" id="cancelConnect" hidden>بازگشت</button></div></div>
+<div class="toast" id="toast" hidden></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const rtc=window.LivekitClient;
-let socket=null,mediaRoom=null,roomId="",myId="",sessionKey="",myName="";
-let isTeacher=false,canPublish=false,micOn=false,cameraOn=false,screenOn=false,leaving=false,reconnectingMedia=false;
-let cooldownUntil=0,cooldownTimer=null,pingTimer=null,toastTimer=null;
-const participantTiles=new Map(),fileRecords=new Map(),boardStrokes=[],boardStrokeMap=new Map();
-function toast(message){const box=$("toast");box.textContent=message;box.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.hidden=true,3500)}
-function showClass(){$("lobby").hidden=true;$("lobbyFooter").hidden=true;$("meeting").hidden=false;$("topbar").hidden=true}
-function showLobby(){$("meeting").hidden=true;$("lobby").hidden=false;$("lobbyFooter").hidden=false;$("topbar").hidden=false;$("serverStatus").textContent="آمادهٔ ورود"}
-function sendSocket(data){if(socket&&socket.readyState===WebSocket.OPEN){socket.send(JSON.stringify(data));return true}return false}
-function formatSize(bytes){if(bytes<1024)return bytes+" B";if(bytes<1048576)return(bytes/1024).toFixed(1)+" KB";return(bytes/1048576).toFixed(1)+" MB"}
-async function createClass(){const button=$("createBtn");myName=$("nameInput").value.trim();if(!myName){toast("ابتدا نام خود را وارد کنید.");$("nameInput").focus();return}button.disabled=true;button.textContent="در حال ساخت کلاس...";try{const response=await fetch("/api/rooms",{method:"POST"});const data=await response.json();if(!response.ok)throw new Error(data.detail||"ساخت کلاس ناموفق بود.");await enterClass(data.room_id)}catch(error){toast(error.message||"خطا در ساخت کلاس.")}finally{button.disabled=false;button.textContent="＋ ساخت کلاس جدید"}}
-async function joinClass(){myName=$("nameInput").value.trim();const code=$("roomInput").value.trim();if(!myName){toast("ابتدا نام خود را وارد کنید.");$("nameInput").focus();return}if(!code||code.length<4){toast("کد کلاس معتبر نیست.");return}await enterClass(code)}
-async function enterClass(code){roomId=code;leaving=false;myId="";sessionKey="";canPublish=false;isTeacher=false;showClass();$("roomCode").textContent=roomId;$("roomTitle").textContent="کلاس "+roomId;$("participantCount").textContent="در حال اتصال...";history.replaceState(null,"","/?room="+encodeURIComponent(roomId));$("videoGrid").replaceChildren();$("chatMessages").replaceChildren();$("fileList").replaceChildren();$("audioBin").replaceChildren();participantTiles.clear();fileRecords.clear();boardStrokes.length=0;boardStrokeMap.clear();$("serverStatus").textContent="در حال اتصال";const protocol=location.protocol==="https:"?"wss:":"ws:";const url=protocol+"//"+location.host+"/ws/"+encodeURIComponent(roomId)+"?name="+encodeURIComponent(myName);socket=new WebSocket(url);socket.onopen=()=>{ $("roleLabel").textContent="در حال ورود به کلاس...";pingTimer=setInterval(()=>sendSocket({type:"ping"}),20000)};socket.onmessage=async event=>{try{await handleSocketMessage(JSON.parse(event.data))}catch(error){console.error(error)}};socket.onerror=()=>toast("خطا در اتصال کلاس.");socket.onclose=()=>{clearInterval(pingTimer);if(!leaving){$("roleLabel").textContent="ارتباط با سرور قطع شد";toast("ارتباط کلاس قطع شده است.")}}}
-async function handleSocketMessage(m){switch(m.type){case"joined":myId=m.client_id;sessionKey=m.session_key;isTeacher=m.role==="teacher";canPublish=!!m.can_publish;$("roleLabel").textContent=isTeacher?"مدیر کلاس / مدرس":canPublish?"شرکت‌کننده دارای جایگاه انتشار":"شرکت‌کننده / بیننده";$("participantCount").textContent=m.participants.length+" / ۵۰ نفر";(m.participants||[]).forEach(addParticipant);if(Array.isArray(m.board))loadBoard(m.board);if(Array.isArray(m.chat_history))m.chat_history.forEach(showChat);if(Array.isArray(m.files))m.files.forEach(addFile);updateControls();await connectMedia();$("serverStatus").textContent="متصل به کلاس";toast(isTeacher?"شما مدیر این کلاس هستید.":"با موفقیت وارد کلاس شدید.");break;
-case"peer_joined":addParticipant(m);updateParticipantCount();toast((m.name||"یک کاربر")+" وارد کلاس شد.");break;
-case"peer_left":removeParticipant(m.id);updateParticipantCount();toast("یک نفر از کلاس خارج شد.");break;
-case"role_changed":if(m.id===myId){isTeacher=true;$("roleLabel").textContent="مدیر کلاس / مدرس";updateControls();toast("مدیریت کلاس به شما منتقل شد.")}else updateParticipantRole(m.id,"student");break;
-case"media_slot_granted":if(m.id===myId||!m.id){canPublish=true;updateControls();toast("امکان انتشار صدا و تصویر فعال شد.");await reconnectMedia()}break;
-case"chat":showChat(m);break;
-case"error":toast(m.message||"خطایی رخ داد.");if(m.code==="CHAT_COOLDOWN")startChatCooldown(m.retry_after||5);break;
-case"board_snapshot":loadBoard(m.board||[]);break;
-case"board_begin":case"board_point":case"board_end":case"board_clear":handleBoardEvent(m);break;
-case"file_shared":addFile(m.file);toast("فایل جدید به اشتراک گذاشته شد.");break;
-case"pong":break}}
-function addParticipant(p){if(!p||!p.id)return;let item=participantTiles.get(p.id);if(!item){const tile=document.createElement("article");tile.className="person-tile";const media=document.createElement("div");media.className="person-media";const avatar=document.createElement("div");avatar.className="person-avatar";avatar.textContent="م";const info=document.createElement("div");info.className="person-info";const name=document.createElement("span");name.className="person-name";const role=document.createElement("span");role.className="role-mark";info.append(name,role);tile.append(media,avatar,info);$("videoGrid").appendChild(tile);item={tile,media,avatar,name,role};participantTiles.set(p.id,item)}item.name.textContent=p.name||"کاربر";item.role.textContent=p.role==="teacher"?"مدرس":p.can_publish?"ارائه‌دهنده":"بیننده";if(p.role==="teacher")item.name.textContent+=" ♛"}
-function removeParticipant(id){const item=participantTiles.get(id);if(item){item.tile.remove();participantTiles.delete(id)}}
-function updateParticipantRole(id,role){const item=participantTiles.get(id);if(item)item.role.textContent=role==="teacher"?"مدرس":"شرکت‌کننده"}
-function updateParticipantCount(){$("participantCount").textContent=participantTiles.size+" / ۵۰ نفر"}
-function updateControls(){$("micBtn").disabled=!canPublish;$("cameraBtn").disabled=!canPublish;$("screenBtn").disabled=!canPublish;$("boardTools").hidden=!isTeacher;$("boardInfo").textContent=isTeacher?"مدرس می‌تواند روی تخته بنویسد؛ سایر افراد تغییرات را زنده می‌بینند.":"تخته در حالت مشاهده است؛ فقط مدیر کلاس اجازهٔ نوشتن دارد.";$("micBtn").classList.toggle("active",micOn);$("cameraBtn").classList.toggle("active",cameraOn);$("screenBtn").classList.toggle("active",screenOn)}
-async function connectMedia(){if(!rtc){toast("کتابخانهٔ تماس بارگذاری نشد.");return}if(!sessionKey||!myId)return;try{const response=await fetch("/api/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room_id:roomId,client_id:myId,session_key:sessionKey})});const data=await response.json();if(!response.ok)throw new Error(data.detail||"ساخت توکن تماس ناموفق بود.");mediaRoom=new rtc.Room({adaptiveStream:true,dynacast:true,videoCaptureDefaults:{resolution:rtc.VideoPresets.h720.resolution,frameRate:24},audioCaptureDefaults:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});mediaRoom.on(rtc.RoomEvent.TrackSubscribed,onTrackSubscribed).on(rtc.RoomEvent.TrackUnsubscribed,onTrackUnsubscribed).on(rtc.RoomEvent.ParticipantConnected,onMediaParticipantConnected).on(rtc.RoomEvent.ParticipantDisconnected,onMediaParticipantDisconnected).on(rtc.RoomEvent.LocalTrackPublished,onLocalTrackPublished).on(rtc.RoomEvent.LocalTrackUnpublished,onLocalTrackUnpublished).on(rtc.RoomEvent.ActiveSpeakersChanged,onActiveSpeakersChanged).on(rtc.RoomEvent.Disconnected,()=>{if(!leaving&&!reconnectingMedia)toast("ارتباط تصویری قطع شد.")});await mediaRoom.connect(data.url,data.token);for(const participant of mediaRoom.remoteParticipants.values()){addParticipant({id:participant.identity,name:participant.name||participant.identity,role:"student"});for(const publication of participant.trackPublications.values())if(publication.track)onTrackSubscribed(publication.track,publication,participant)}addParticipant({id:myId,name:myName,role:isTeacher?"teacher":"student",can_publish:canPublish});$("serverStatus").textContent="رسانه متصل"}catch(error){console.error("LiveKit:",error);toast("ارتباط رسانه‌ای برقرار نشد: "+error.message);$("serverStatus").textContent="خطای رسانه"}}
-async function reconnectMedia(){if(reconnectingMedia||leaving)return;reconnectingMedia=true;try{if(mediaRoom){await mediaRoom.disconnect();mediaRoom=null}await connectMedia()}finally{reconnectingMedia=false}}
-function onTrackSubscribed(track,publication,participant){if(track.kind===rtc.Track.Kind.Audio){const audio=track.attach();audio.autoplay=true;audio.playsInline=true;$("audioBin").appendChild(audio);return}const item=ensureMediaTile(participant);const video=track.attach();video.autoplay=true;video.playsInline=true;video.className=publication.source===rtc.Track.Source.ScreenShare?"screen-video":"camera-video";item.media.appendChild(video);item.avatar.hidden=true}
-function ensureMediaTile(participant){const id=participant.identity;addParticipant({id,name:participant.name||id,role:id===myId&&isTeacher?"teacher":"student",can_publish:id===myId?canPublish:false});return participantTiles.get(id)}
-function onTrackUnsubscribed(track){track.detach().forEach(element=>element.remove())}
-function onMediaParticipantConnected(p){addParticipant({id:p.identity,name:p.name||p.identity,role:"student"})}
-function onMediaParticipantDisconnected(p){removeParticipant(p.identity);updateParticipantCount()}
-function onLocalTrackPublished(publication){if(publication.track&&publication.track.kind===rtc.Track.Kind.Video)onTrackSubscribed(publication.track,publication,mediaRoom.localParticipant)}
-function onLocalTrackUnpublished(publication){if(publication.track)onTrackUnsubscribed(publication.track)}
-function onActiveSpeakersChanged(speakers){participantTiles.forEach(item=>{item.tile.style.borderColor="var(--line)"});speakers.forEach(s=>{const item=participantTiles.get(s.identity);if(item)item.tile.style.borderColor="var(--green)"})}
-$("micBtn").addEventListener("click",async()=>{if(!canPublish||!mediaRoom)return;try{micOn=!micOn;await mediaRoom.localParticipant.setMicrophoneEnabled(micOn,{echoCancellation:true,noiseSuppression:true,autoGainControl:true});$("micBtn").innerHTML=(micOn?"🎙":"🔇")+' <span class="control-label">'+(micOn?"میکروفون روشن":"میکروفون خاموش")+"</span>";updateControls()}catch(error){micOn=!micOn;toast("میکروفون فعال نشد: "+error.message)}});
-$("cameraBtn").addEventListener("click",async()=>{if(!canPublish||!mediaRoom)return;try{cameraOn=!cameraOn;await mediaRoom.localParticipant.setCameraEnabled(cameraOn,{resolution:rtc.VideoPresets.h720.resolution,frameRate:24});$("cameraBtn").innerHTML=(cameraOn?"📷":"🚫")+' <span class="control-label">'+(cameraOn?"دوربین روشن":"دوربین خاموش")+"</span>";updateControls()}catch(error){cameraOn=!cameraOn;toast("دوربین فعال نشد: "+error.message)}});
-$("screenBtn").addEventListener("click",async()=>{if(!canPublish||!mediaRoom)return;try{screenOn=!screenOn;await mediaRoom.localParticipant.setScreenShareEnabled(screenOn,{audio:false,resolution:rtc.VideoPresets.h1080.resolution});$("screenBtn").innerHTML=(screenOn?"⏹":"🖥")+' <span class="control-label">'+(screenOn?"توقف اشتراک":"اشتراک صفحه")+"</span>";updateControls()}catch(error){screenOn=!screenOn;toast("اشتراک صفحه شروع نشد: "+error.message)}});
-function startChatCooldown(seconds){cooldownUntil=Date.now()+seconds*1000;clearInterval(cooldownTimer);const button=$("chatSendBtn");button.disabled=true;function tick(){const remaining=Math.max(0,Math.ceil((cooldownUntil-Date.now())/1000));if(remaining<=0){clearInterval(cooldownTimer);button.disabled=false;button.textContent="ارسال";$("cooldownNote").textContent="امکان ارسال پیام فعال است.";return}button.textContent=remaining+" ثانیه";$("cooldownNote").textContent="برای ارسال پیام بعدی "+remaining+" ثانیه صبر کنید."}tick();cooldownTimer=setInterval(tick,200)}
-$("chatForm").addEventListener("submit",event=>{event.preventDefault();const input=$("chatInput"),text=input.value.trim();if(!text)return;if(Date.now()<cooldownUntil){toast("برای پیام بعدی باید صبر کنید.");return}if(!sendSocket({type:"chat",text})){toast("اتصال گفت‌وگو برقرار نیست.");return}input.value="";startChatCooldown(5)});
-function showChat(m){const box=$("chatMessages"),message=document.createElement("div");message.className="chat-message"+(m.from===myId?" mine":"");const user=document.createElement("div");user.className="chat-user";user.textContent=m.name||"کاربر";const text=document.createElement("div");text.className="chat-text";text.textContent=m.text||"";const time=document.createElement("div");time.className="chat-time";time.textContent=m.timestamp?new Date(m.timestamp*1000).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}):"اکنون";message.append(user,text,time);box.appendChild(message);while(box.children.length>120)box.removeChild(box.firstChild);box.scrollTop=box.scrollHeight}
-const canvas=$("whiteboard"),ctx=canvas.getContext("2d");let drawing=false,currentStroke=null,erasing=false,penColor="#273b61";
-function boardPoint(event){const rect=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height))}}
-function setCanvasSize(){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=window.devicePixelRatio||1;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);redrawBoard()}
-function drawSegment(stroke,from,to){const rect=canvas.getBoundingClientRect();ctx.save();ctx.globalCompositeOperation=stroke.erase?"destination-out":"source-over";ctx.strokeStyle=stroke.color||"#273b61";ctx.lineWidth=stroke.width||4;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(from.x*rect.width,from.y*rect.height);ctx.lineTo(to.x*rect.width,to.y*rect.height);ctx.stroke();ctx.restore()}
-function redrawBoard(){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;ctx.clearRect(0,0,rect.width,rect.height);boardStrokes.forEach(stroke=>{for(let i=1;i<stroke.points.length;i++)drawSegment(stroke,stroke.points[i-1],stroke.points[i]);if(stroke.points.length===1)drawSegment(stroke,stroke.points[0],stroke.points[0])})}
-function loadBoard(strokes){boardStrokes.length=0;boardStrokeMap.clear();(strokes||[]).forEach(stroke=>{boardStrokes.push(stroke);boardStrokeMap.set(stroke.id,stroke)});redrawBoard()}
-function handleBoardEvent(m){if(m.type==="board_clear"){boardStrokes.length=0;boardStrokeMap.clear();redrawBoard();return}if(m.type==="board_begin"){const stroke=m.stroke;if(!stroke)return;boardStrokes.push(stroke);boardStrokeMap.set(stroke.id,stroke);redrawBoard();return}if(m.type==="board_point"){const stroke=boardStrokeMap.get(m.id);if(!stroke)return;const prev=stroke.points[stroke.points.length-1],next={x:m.x,y:m.y};stroke.points.push(next);drawSegment(stroke,prev,next);return}if(m.type==="board_end")return}
-function canDraw(){return isTeacher&&socket&&socket.readyState===WebSocket.OPEN}
-function finishDrawing(){if(!drawing||!currentStroke)return;drawing=false;sendSocket({type:"board_end",id:currentStroke.id});currentStroke=null}
-canvas.addEventListener("pointerdown",event=>{if(!canDraw())return;event.preventDefault();drawing=true;const point=boardPoint(event);currentStroke={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),color:penColor,width:erasing?18:4,erase:erasing,points:[point]};boardStrokes.push(currentStroke);boardStrokeMap.set(currentStroke.id,currentStroke);sendSocket({type:"board_begin",stroke:currentStroke});drawSegment(currentStroke,point,point);canvas.setPointerCapture(event.pointerId)});
-canvas.addEventListener("pointermove",event=>{if(!drawing||!currentStroke)return;const point=boardPoint(event),prev=currentStroke.points[currentStroke.points.length-1];currentStroke.points.push(point);drawSegment(currentStroke,prev,point);sendSocket({type:"board_point",id:currentStroke.id,x:point.x,y:point.y})});
-canvas.addEventListener("pointerup",finishDrawing);canvas.addEventListener("pointercancel",finishDrawing);canvas.addEventListener("pointerleave",finishDrawing);
-$("penBtn").addEventListener("click",()=>{erasing=false;$("penBtn").classList.add("selected");$("eraserBtn").classList.remove("selected")});
-$("eraserBtn").addEventListener("click",()=>{erasing=true;$("eraserBtn").classList.add("selected");$("penBtn").classList.remove("selected")});
-$("clearBoardBtn").addEventListener("click",()=>{if(!isTeacher)return;sendSocket({type:"board_clear"})});
-$("boardBtn").addEventListener("click",()=>{const panel=$("boardPanel");panel.hidden=!panel.hidden;if(!panel.hidden)setTimeout(setCanvasSize,40)});
-window.addEventListener("resize",()=>{if(!$("boardPanel").hidden)setCanvasSize()});
-function addFile(file){if(!file||!file.file_id||fileRecords.has(file.file_id))return;fileRecords.set(file.file_id,file);const item=document.createElement("div");item.className="file-item";const details=document.createElement("div");details.className="file-name";details.textContent="📄 "+file.name+" · "+formatSize(file.size||0);const download=document.createElement("button");download.className="file-download";download.textContent="دریافت";download.addEventListener("click",()=>downloadFile(file));item.append(details,download);$("fileList").appendChild(item)}
-async function downloadFile(file){try{const response=await fetch("/api/files/"+encodeURIComponent(roomId)+"/"+encodeURIComponent(file.file_id),{headers:{"X-Session-Key":sessionKey}});if(!response.ok)throw new Error("دریافت فایل ناموفق بود.");const blob=await response.blob(),url=URL.createObjectURL(blob),anchor=document.createElement("a");anchor.href=url;anchor.download=file.name||"class-file";document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}catch(error){toast(error.message)}}
-$("fileBtn").addEventListener("click",()=>$("fileInput").click());
-$("fileInput").addEventListener("change",async()=>{const file=$("fileInput").files[0];if(!file)return;if(file.size>25*1024*1024){toast("حداکثر حجم هر فایل ۲۵ مگابایت است.");$("fileInput").value="";return}const button=$("fileBtn");button.disabled=true;try{const form=new FormData();form.append("file",file);const response=await fetch("/api/files/"+encodeURIComponent(roomId),{method:"POST",headers:{"X-Session-Key":sessionKey},body:form});const data=await response.json();if(!response.ok)throw new Error(data.detail||"ارسال فایل ناموفق بود.");addFile(data.file);toast("فایل با موفقیت ارسال شد.")}catch(error){toast(error.message)}finally{button.disabled=false;$("fileInput").value=""}});
-$("chatBtn").addEventListener("click",()=>{$("sidebar").classList.toggle("closed");if(!$("sidebar").classList.contains("closed"))$("chatInput").focus()});
-$("copyInviteBtn").addEventListener("click",async()=>{const link=location.origin+"/?room="+encodeURIComponent(roomId);try{await navigator.clipboard.writeText(link);toast("لینک دعوت کلاس کپی شد.")}catch(error){toast("لینک کلاس: "+link)}});
-async function leaveClass(){leaving=true;clearInterval(pingTimer);clearInterval(cooldownTimer);if(mediaRoom){try{await mediaRoom.disconnect()}catch(error){console.warn(error)}mediaRoom=null}if(socket){try{socket.close()}catch(error){console.warn(error)}socket=null}participantTiles.clear();fileRecords.clear();$("videoGrid").replaceChildren();$("fileList").replaceChildren();$("chatMessages").replaceChildren();$("audioBin").replaceChildren();$("boardPanel").hidden=true;micOn=false;cameraOn=false;screenOn=false;showLobby();history.replaceState(null,"","/")}
-$("leaveBtn").addEventListener("click",leaveClass);
-
-let activeEntryMode="create";
-function openEntry(mode){activeEntryMode=mode;const isCreate=mode==="create";$("entryTitle").textContent=isCreate?"ساخت کلاس جدید":"ورود به کلاس";$("entryDescription").textContent=isCreate?"نام نمایشی خود را وارد کنید تا کلاس شما آماده شود.":"نام نمایشی و کد دعوت کلاس را وارد کنید."; $("createFields").hidden=!isCreate;$("joinFields").hidden=isCreate;$("entryOverlay").hidden=false;setTimeout(()=>(isCreate?$("nameInput"):$("roomInput")).focus(),80)}
-function closeEntry(){$("entryOverlay").hidden=true}
-$("openCreateForm").addEventListener("click",()=>openEntry("create"));
-$("openJoinForm").addEventListener("click",()=>openEntry("join"));
-$("closeEntryForm").addEventListener("click",closeEntry);
-$("entryOverlay").addEventListener("click",event=>{if(event.target===$("entryOverlay"))closeEntry()});
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("entryOverlay").hidden)closeEntry()});
-$("createBtn").addEventListener("click",createClass);$("joinBtn").addEventListener("click",joinClass);
-$("roomInput").addEventListener("keydown",event=>{if(event.key==="Enter")joinClass()});
-$("nameInput").addEventListener("keydown",event=>{if(event.key==="Enter"){if(activeEntryMode==="join")joinClass();else createClass()}});
-const invite=new URLSearchParams(location.search).get("room");if(invite){$("roomInput").value=invite;openEntry("join");}
-updateControls();
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+let socket=null,mediaRoom=null,roomId="",myId="",sessionKey="",myName="",isTeacher=false,canPublish=false,leaving=false;
+let micOn=false,cameraOn=false,screenOn=false,chatCooldown=0,chatTimer=null,toastTimer=null,joinTimer=null;
+let participants=new Map(),files=new Map(),activeFile=null,pdfDoc=null,pdfPage=1,zoom=1,activeTool="select",drawing=false,currentStroke=null,mediaObjectUrl=null,videoSyncLock=false;
+const enc=new TextEncoder(),dec=new TextDecoder();
+function toast(message){const el=$("toast");el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3600)}
+function setConnect(title,message,showCancel=false){$("connectTitle").textContent=title;$("connectMessage").textContent=message;$("connectSpinner").hidden=showCancel;$("cancelConnect").hidden=!showCancel;$("connectOverlay").hidden=false}
+function hideConnect(){$("connectOverlay").hidden=true}
+function showRoom(){ $("lobby").hidden=true;$("room").hidden=false; }
+function showLobby(){ $("room").hidden=true;$("lobby").hidden=false;$("lobbyStatus").textContent="آمادهٔ شروع";hideConnect();history.replaceState(null,"","/")}
+function socketSend(payload){if(socket&&socket.readyState===WebSocket.OPEN){socket.send(JSON.stringify(payload));return true}return false}
+function liveSend(payload){if(!isTeacher||!mediaRoom||!rtc||mediaRoom.state!==rtc.ConnectionState.Connected)return;try{mediaRoom.localParticipant.publishData(enc.encode(JSON.stringify({classroomSync:true,...payload})),{reliable:true})}catch(e){console.warn("sync",e)}}
+function formatBytes(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
+function formatTime(n){if(!Number.isFinite(n))return"00:00";return Math.floor(n/60).toString().padStart(2,"0")+":"+Math.floor(n%60).toString().padStart(2,"0")}
+function cleanText(s){return String(s||"").replace(/[<>]/g,"")}
+async function createClass(){myName=$("nameInput").value.trim();if(!myName){toast("اول نام نمایشی خود را وارد کنید.");$("nameInput").focus();return}const b=$("createBtn");b.disabled=true;b.textContent="در حال ساخت...";$("lobbyStatus").textContent="در حال ساخت کلاس";try{const r=await fetch("/api/rooms",{method:"POST",headers:{"Accept":"application/json"}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||"سرور ساخت کلاس را نپذیرفت.");if(!data.room_id)throw new Error("پاسخ سرور شناسهٔ کلاس نداشت؛ مسیر /api/rooms را بررسی کنید.");await enterRoom(data.room_id)}catch(e){$("lobbyStatus").textContent="آمادهٔ شروع";toast(e.message||"ساخت کلاس انجام نشد.");console.error(e)}finally{b.disabled=false;b.textContent="＋ ساخت کلاس جدید"}}
+async function joinClass(){myName=$("nameInput").value.trim();const code=$("roomInput").value.trim();if(!myName){toast("اول نام نمایشی خود را وارد کنید.");$("nameInput").focus();return}if(!code){toast("کد کلاس را وارد کنید.");return}await enterRoom(code)}
+function enterRoom(code){return new Promise((resolve,reject)=>{if(socket){try{socket.close()}catch(e){}}roomId=String(code);leaving=false;myId="";sessionKey="";isTeacher=false;canPublish=false;setConnect("در حال ورود به کلاس...","در حال برقراری ارتباط با سرور کلاس.");$("roomTitle").textContent="کلاس "+roomId;$("roomCode").textContent=roomId;history.replaceState(null,"","/?room="+encodeURIComponent(roomId));const proto=location.protocol==="https:"?"wss:":"ws:";const url=proto+"//"+location.host+"/ws/"+encodeURIComponent(roomId)+"?name="+encodeURIComponent(myName);let settled=false;const fail=err=>{if(settled)return;settled=true;clearTimeout(joinTimer);hideConnect();reject(err)};joinTimer=setTimeout(()=>{fail(new Error("سرور کلاس در زمان مناسب پاسخ نداد. مطمئن شو این صفحه روی همان سروری اجرا می‌شود که main.py سجاد روی آن فعال است."))},12000);socket=new WebSocket(url);socket.onopen=()=>{$("connectMessage").textContent="اتصال برقرار شد؛ در انتظار تأیید ورود..."};socket.onmessage=async ev=>{let msg;try{msg=JSON.parse(ev.data)}catch(e){return}if(msg.type==="error"){fail(new Error(msg.message||"ورود به کلاس ناموفق بود."));return}if(msg.type==="joined"&&!settled){settled=true;clearTimeout(joinTimer);try{await onJoined(msg);hideConnect();resolve(true)}catch(e){hideConnect();reject(e)}return}try{await handleSocketMessage(msg)}catch(e){console.error(e)}};socket.onerror=()=>fail(new Error("اتصال WebSocket برقرار نشد. آدرس سرور و مسیر /ws را بررسی کنید."));socket.onclose=()=>{clearTimeout(joinTimer);if(!settled){fail(new Error("ارتباط پیش از ورود به کلاس قطع شد."))}else if(!leaving){$("roleLabel").textContent="ارتباط با سرور قطع شد";$("chatState").textContent="قطع";toast("ارتباط کلاس قطع شده است.")}}})}
+async function onJoined(m){myId=m.client_id;sessionKey=m.session_key;isTeacher=m.role==="teacher";canPublish=!!m.can_publish;showRoom();$("roleLabel").textContent=isTeacher?"مدیر کلاس":canPublish?"شرکت‌کننده":"شرکت‌کننده · فقط مشاهده";$("gallery").replaceChildren();$("peopleList").replaceChildren();$("chatList").replaceChildren();$("fileList").replaceChildren();participants.clear();files.clear();(m.participants||[]).forEach(addParticipant);(m.chat_history||[]).forEach(renderChat);(m.files||[]).forEach(addFile);if(Array.isArray(m.board))loadStrokes(m.board);updateCounts();updatePermissionUI();await connectMedia();$("chatState").textContent="متصل";toast(isTeacher?"کلاس ساخته شد؛ شما مدیر کلاس هستید.":"به کلاس خوش آمدید.")}
+async function handleSocketMessage(m){switch(m.type){case"peer_joined":addParticipant(m);updateCounts();toast((m.name||"یک نفر")+" وارد کلاس شد.");break;case"peer_left":removeParticipant(m.id);updateCounts();break;case"role_changed":if(m.id===myId){isTeacher=true;$("roleLabel").textContent="مدیر کلاس";updatePermissionUI();toast("مدیریت کلاس به شما منتقل شد.")}else{const p=participants.get(m.id);if(p){p.role="teacher";renderPeople()}}break;case"media_slot_granted":if(m.id===myId||!m.id){canPublish=true;updatePermissionUI();toast("امکان ارسال صدا و تصویر فعال شد.");await reconnectMedia()}break;case"chat":renderChat(m);break;case"error":toast(m.message||"خطای کلاس");if(m.code==="CHAT_COOLDOWN")startCooldown(m.retry_after||5);break;case"board_begin":case"board_point":case"board_end":case"board_clear":handleBoardMessage(m);break;case"file_shared":addFile(m.file);toast("فایل جدیدی به کلاس اضافه شد.");break;case"board_snapshot":loadStrokes(m.board||[]);break}}
+function addParticipant(p){if(!p||!p.id)return;participants.set(p.id,{...participants.get(p.id),...p});renderPeople();renderGallery()}
+function removeParticipant(id){participants.delete(id);const tile=document.querySelector('[data-person="'+CSS.escape(id)+'"]');if(tile)tile.remove();renderPeople();renderGallery()}
+function renderPeople(){const list=$("peopleList");list.replaceChildren();participants.forEach(p=>{const row=document.createElement("div");row.className="person-row";const av=document.createElement("div");av.className="person-avatar";av.textContent=(p.name||"م").slice(0,1);const info=document.createElement("div");info.className="file-info";const name=document.createElement("div");name.className="file-title";name.textContent=(p.name||"کاربر")+(p.id===myId?" (شما)":"");const role=document.createElement("div");role.className="file-meta";role.textContent=p.role==="teacher"?"مدرس":p.can_publish?"امکان ارسال صدا و تصویر":"شرکت‌کننده";info.append(name,role);row.append(av,info);list.append(row)})}
+function renderGallery(){const g=$("gallery");g.replaceChildren();const arr=[...participants.values()].slice(0,8);arr.forEach(p=>{const tile=document.createElement("div");tile.className="person";tile.dataset.person=p.id;const av=document.createElement("div");av.className="person-avatar";av.textContent=(p.name||"م").slice(0,1);const label=document.createElement("div");label.className="person-label";label.textContent=(p.name||"کاربر")+(p.role==="teacher"?" · مدرس":"");tile.append(av,label);g.append(tile);p.tile=tile;p.avatar=av})}
+function updateCounts(){const n=participants.size;$("participantCount").textContent=n+" / ۵۰ نفر";$("peopleCount").textContent=n+" نفر";renderPeople()}
+function updatePermissionUI(){$("micBtn").disabled=!canPublish;$("cameraBtn").disabled=!canPublish;$("screenBtn").disabled=!canPublish;$("presentationTools").hidden=!isTeacher||!activeFile||!["image","pdf"].includes(activeFile.kind);$("clearMarks").disabled=!isTeacher}
+async function connectMedia(){if(!rtc||!myId||!sessionKey)return;try{const r=await fetch("/api/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room_id:roomId,client_id:myId,session_key:sessionKey})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||"توکن تماس دریافت نشد.");mediaRoom=new rtc.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},videoCaptureDefaults:{resolution:rtc.VideoPresets.h720.resolution,frameRate:24}});mediaRoom.on(rtc.RoomEvent.TrackSubscribed,onTrackSubscribed).on(rtc.RoomEvent.TrackUnsubscribed,onTrackUnsubscribed).on(rtc.RoomEvent.ParticipantConnected,p=>addParticipant({id:p.identity,name:p.name||p.identity})).on(rtc.RoomEvent.ParticipantDisconnected,p=>removeParticipant(p.identity)).on(rtc.RoomEvent.DataReceived,onDataReceived).on(rtc.RoomEvent.ActiveSpeakersChanged,onSpeakers);await mediaRoom.connect(data.url,data.token);mediaRoom.remoteParticipants.forEach(p=>{addParticipant({id:p.identity,name:p.name||p.identity});p.trackPublications.forEach(pub=>{if(pub.track)onTrackSubscribed(pub.track,pub,p)})});addParticipant({id:myId,name:myName,role:isTeacher?"teacher":"student",can_publish:canPublish});updateCounts()}catch(e){console.warn("LiveKit connection:",e);toast("کلاس و چت فعال‌اند، اما سرویس تماس صوتی/تصویری در دسترس نیست.")}}
+async function reconnectMedia(){if(mediaRoom){try{await mediaRoom.disconnect()}catch(e){}mediaRoom=null}await connectMedia()}
+function mediaTile(participant){let p=participants.get(participant.identity);if(!p){addParticipant({id:participant.identity,name:participant.name||participant.identity});p=participants.get(participant.identity)}return p}
+function onTrackSubscribed(track,publication,participant){const p=mediaTile(participant);if(!p||!p.tile)return;const el=track.attach();el.autoplay=true;el.playsInline=true;el.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover";if(track.kind==="video"){p.tile.insertBefore(el,p.tile.firstChild);p.avatar.hidden=true}else{el.style.display="none";$("room").append(el)}}
+function onTrackUnsubscribed(track){track.detach().forEach(el=>el.remove())}
+function onSpeakers(list){participants.forEach(p=>{if(p.tile)p.tile.style.borderColor="var(--line)"});list.forEach(s=>{const p=participants.get(s.identity);if(p&&p.tile)p.tile.style.borderColor="var(--green)"})}
+function onDataReceived(payload,participant){try{const m=JSON.parse(dec.decode(payload));if(!m.classroomSync||participant?.identity===myId)return;handleLiveSync(m)}catch(e){console.warn("sync packet",e)}}
+async function handleLiveSync(m){if(m.type==="show-file"){await openFile(m.file_id,false,m.page||1);return}if(m.type==="page"&&activeFile?.kind==="pdf"){await renderPdfPage(m.page,false);return}if(m.type==="video"&&activeFile?.kind==="video"){const v=$("sharedVideo");if(!v)return;videoSyncLock=true;if(Number.isFinite(m.time))try{v.currentTime=m.time}catch(e){}if(m.action==="play")await v.play().catch(()=>{});else if(m.action==="pause")v.pause();videoSyncLock=false;return}}
+function sendVideoSync(action){if(!isTeacher||videoSyncLock)return;const v=$("sharedVideo");if(v)liveSend({type:"video",action,time:v.currentTime})}
+function startCooldown(sec){chatCooldown=Date.now()+sec*1000;clearInterval(chatTimer);const tick=()=>{const left=Math.max(0,Math.ceil((chatCooldown-Date.now())/1000));$("chatSend").disabled=left>0;$("chatSend").textContent=left?left+"ث":"ارسال";$("chatNote").textContent=left?"برای پیام بعدی "+left+" ثانیه صبر کنید.":"پیام‌رسانی فعال است."};tick();chatTimer=setInterval(()=>{tick();if(Date.now()>=chatCooldown)clearInterval(chatTimer)},200)}
+$("chatForm").addEventListener("submit",e=>{e.preventDefault();const input=$("chatInput"),text=input.value.trim();if(!text)return;if(Date.now()<chatCooldown){toast("چند لحظه برای پیام بعدی صبر کنید.");return}if(!socketSend({type:"chat",text})){toast("ارتباط چت برقرار نیست.");return}input.value="";startCooldown(5)});
+function renderChat(m){const box=$("chatList"),el=document.createElement("div");el.className="chat-msg"+(m.from===myId?" mine":"");const author=document.createElement("div");author.className="chat-author";author.textContent=m.name||"کاربر";const text=document.createElement("div");text.className="chat-text";text.textContent=m.text||"";const stamp=document.createElement("div");stamp.className="chat-stamp";stamp.textContent=m.timestamp?new Date(m.timestamp*1000).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}):"اکنون";el.append(author,text,stamp);box.append(el);while(box.children.length>120)box.firstChild.remove();box.scrollTop=box.scrollHeight}
+function addFile(file){if(!file||!file.file_id||files.has(file.file_id))return;files.set(file.file_id,file);renderFiles()}
+function kindOf(file){const ext=(file.name||"").split(".").pop().toLowerCase();const type=(file.type||"").toLowerCase();if(type.startsWith("image/")||["png","jpg","jpeg","webp","gif"].includes(ext))return"image";if(type==="application/pdf"||ext==="pdf")return"pdf";if(type.startsWith("video/")||["mp4","webm","mov","m4v"].includes(ext))return"video";if(type.startsWith("audio/")||["mp3","wav","ogg","m4a"].includes(ext))return"audio";return"other"}
+function renderFiles(){const box=$("fileList");box.replaceChildren();files.forEach(f=>{const row=document.createElement("div");row.className="file-row";const icon=document.createElement("div");icon.className="file-icon";const k=kindOf(f);icon.textContent=k==="pdf"?"PDF":k==="image"?"▧":k==="video"?"▶":k==="audio"?"♫":"FILE";const info=document.createElement("div");info.className="file-info";const name=document.createElement("div");name.className="file-title";name.textContent=f.name;const meta=document.createElement("div");meta.className="file-meta";meta.textContent=formatBytes(f.size||0)+" · "+(f.uploader||"عضو کلاس");info.append(name,meta);const actions=document.createElement("div");actions.className="file-actions";if(k!=="other"){const open=document.createElement("button");open.textContent=k==="video"||k==="audio"?"پخش":"نمایش";open.addEventListener("click",()=>openFile(f.file_id,true));actions.append(open)}const down=document.createElement("button");down.textContent="↓";down.title="دریافت";down.addEventListener("click",()=>downloadFile(f));actions.append(down);row.append(icon,info,actions);box.append(row)})}
+async function fetchFileBlob(file){const r=await fetch("/api/files/"+encodeURIComponent(roomId)+"/"+encodeURIComponent(file.file_id),{headers:{"X-Session-Key":sessionKey}});if(!r.ok)throw new Error("دریافت فایل از سرور ناموفق بود.");return await r.blob()}
+async function downloadFile(file){try{const blob=await fetchFileBlob(file),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name||"class-file";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}catch(e){toast(e.message)}}
+async function uploadFiles(fileList){const arr=[...fileList];for(const file of arr){if(file.size>25*1024*1024){toast(file.name+" از سقف ۲۵ مگابایت بیشتر است.");continue}try{toast("در حال بارگذاری "+file.name);const form=new FormData();form.append("file",file);const r=await fetch("/api/files/"+encodeURIComponent(roomId),{method:"POST",headers:{"X-Session-Key":sessionKey},body:form});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||"بارگذاری ناموفق بود.");addFile(data.file);if(isTeacher)await openFile(data.file.file_id,true)}catch(e){toast(e.message)}}}
+$("fileInput").addEventListener("change",()=>{if($("fileInput").files.length)uploadFiles($("fileInput").files);$("fileInput").value=""});
+$("uploadBtn").addEventListener("click",()=>$("fileInput").click());$("uploadFromPanel").addEventListener("click",()=>$("fileInput").click());$("openFiles").addEventListener("click",()=>$("fileInput").click());
+async function openFile(id,broadcast=true,page=1){const file=files.get(id);if(!file)return;try{const blob=await fetchFileBlob(file);if(mediaObjectUrl)URL.revokeObjectURL(mediaObjectUrl);mediaObjectUrl=URL.createObjectURL(blob);activeFile={...file,kind:kindOf(file),url:mediaObjectUrl};pdfDoc=null;pdfPage=page;zoom=1;$("emptyState").classList.remove("active");$("viewerScroll").hidden=false;$("docWrap").replaceChildren();$("mediaPlayer").hidden=true;$("contentTitle").textContent=file.name;$("contentHint").textContent=activeFile.kind==="pdf"?"قلم و هایلایتر روی صفحه فعال است":activeFile.kind==="image"?"می‌توانید روی تصویر بنویسید":activeFile.kind==="video"?"پخش ویدئوی کلاس":"محتوای اشتراکی";$("presentationTools").hidden=!isTeacher||!["image","pdf"].includes(activeFile.kind);if(activeFile.kind==="image"){const img=document.createElement("img");img.src=mediaObjectUrl;img.alt=file.name;img.onload=()=>{const w=Math.min(img.naturalWidth,1100),h=Math.min(img.naturalHeight,700);setDocSize(w,h);setupAnnotationCanvas()};$("docWrap").append(img)}else if(activeFile.kind==="pdf"){if(!window.pdfjsLib)throw new Error("نمایشگر PDF بارگذاری نشد.");const bytes=await blob.arrayBuffer();pdfDoc=await pdfjsLib.getDocument({data:bytes}).promise;await renderPdfPage(page,false)}else if(activeFile.kind==="video"||activeFile.kind==="audio"){const v=document.createElement(activeFile.kind);v.id="sharedVideo";v.src=mediaObjectUrl;v.playsInline=true;v.preload="metadata";if(activeFile.kind==="video"){v.style.maxWidth="100%";v.style.maxHeight="100%";v.style.objectFit="contain"}else{v.style.width="min(600px,90%)"}$("docWrap").style.width="100%";$("docWrap").style.height="100%";$("docWrap").style.background="#000";$("docWrap").append(v);$("mediaPlayer").hidden=false;v.addEventListener("timeupdate",()=>{if(!videoSyncLock){$("seekBar").value=v.duration?Math.round(v.currentTime/v.duration*1000):0;$("currentTime").textContent=formatTime(v.currentTime)}});v.addEventListener("loadedmetadata",()=>{$("duration").textContent=formatTime(v.duration);if(broadcast&&isTeacher)sendVideoSync("pause")});v.addEventListener("play",()=>sendVideoSync("play"));v.addEventListener("pause",()=>sendVideoSync("pause"));$("playPause").onclick=()=>{if(!isTeacher)return toast("کنترل پخش با مدرس است.");v.paused?v.play():v.pause()};$("muteVideo").onclick=()=>{v.muted=!v.muted;$("muteVideo").textContent=v.muted?"🔇":"🔊"};$("seekBar").oninput=()=>{if(isTeacher&&v.duration)v.currentTime=(Number($("seekBar").value)/1000)*v.duration};}else{const msg=document.createElement("div");msg.className="presentation-empty active";msg.innerHTML='<div><div class="empty-icon">⇩</div><strong>این فایل برای دانلود آماده است</strong><span>پیش‌نمایش این نوع فایل در کلاس فعال نیست.</span></div>';$("docWrap").append(msg)}if(broadcast&&isTeacher)liveSend({type:"show-file",file_id:id,page});updatePermissionUI();if(activeFile.kind!=="video"&&activeFile.kind!=="audio")setupAnnotationCanvas()}catch(e){console.error(e);toast(e.message||"بازکردن فایل ناموفق بود.")}}
+function setDocSize(w,h){const wrap=$("docWrap");const ratio=w/h;wrap.style.aspectRatio=ratio;wrap.style.width="min(100%, calc((100dvh - 205px) * "+ratio+"))";wrap.style.height="min(100%, calc((100dvh - 205px) / "+ratio+"))";wrap.style.background="#fff"}
+async function renderPdfPage(page,broadcast=true){if(!pdfDoc)return;pdfPage=Math.max(1,Math.min(pdfDoc.numPages,page));const p=await pdfDoc.getPage(pdfPage);const area=$("presentation").getBoundingClientRect();const base=p.getViewport({scale:1});const scale=Math.min((area.width-50)/base.width,(area.height-50)/base.height,1.8)*zoom;const vp=p.getViewport({scale});const canvas=document.createElement("canvas");canvas.className="pdf-page";canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);const ratio=vp.width/vp.height;const wrap=$("docWrap");wrap.replaceChildren(canvas);wrap.style.aspectRatio=ratio;wrap.style.width="min(100%, calc((100dvh - 205px) * "+ratio+"))";wrap.style.height="min(100%, calc((100dvh - 205px) / "+ratio+"))";wrap.style.background="#fff";await p.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;setupAnnotationCanvas();$("pageLabel").textContent=pdfPage+" / "+pdfDoc.numPages;$("prevPage").disabled=pdfPage<=1;$("nextPage").disabled=pdfPage>=pdfDoc.numPages;if(broadcast&&isTeacher)liveSend({type:"page",page:pdfPage})}
+function setupAnnotationCanvas(){if(!activeFile||!["image","pdf"].includes(activeFile.kind))return;let canvas=$("annotationCanvas");if(!canvas){canvas=document.createElement("canvas");canvas.id="annotationCanvas";$("docWrap").append(canvas)}const rect=$("docWrap").getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=window.devicePixelRatio||1;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);redrawAnnotations()}
+function currentContext(){return(activeFile?.file_id||"board")+"_"+(activeFile?.kind==="pdf"?pdfPage:1)+"_"}
+function visibleStrokes(){return boardStrokes.filter(s=>s.id.startsWith(currentContext()))}
+let boardStrokes=[];
+function loadStrokes(items){boardStrokes=items||[];redrawAnnotations()}
+function drawStroke(ctx,stroke,w,h){if(!stroke.points?.length)return;ctx.save();ctx.globalCompositeOperation=stroke.erase?"destination-out":"source-over";ctx.strokeStyle=stroke.color||"#e44d72";ctx.lineWidth=stroke.width||3;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(stroke.points[0].x*w,stroke.points[0].y*h);for(let i=1;i<stroke.points.length;i++)ctx.lineTo(stroke.points[i].x*w,stroke.points[i].y*h);if(stroke.points.length===1)ctx.lineTo(stroke.points[0].x*w+.1,stroke.points[0].y*h+.1);ctx.stroke();ctx.restore()}
+function redrawAnnotations(){const canvas=$("annotationCanvas");if(!canvas)return;const rect=canvas.getBoundingClientRect(),c=canvas.getContext("2d");c.clearRect(0,0,rect.width,rect.height);visibleStrokes().forEach(s=>drawStroke(c,s,rect.width,rect.height))}
+function handleBoardMessage(m){if(m.type==="board_clear"){boardStrokes=[];redrawAnnotations();return}if(m.type==="board_begin"){if(m.stroke){boardStrokes.push(m.stroke);redrawAnnotations()}return}if(m.type==="board_point"){const s=boardStrokes.find(x=>x.id===m.id);if(s){s.points.push({x:m.x,y:m.y});redrawAnnotations()}}}
+function setTool(tool){activeTool=tool;["selectTool","penTool","markerTool","eraserTool"].forEach(id=>$(id).classList.toggle("active",id===({select:"selectTool",pen:"penTool",marker:"markerTool",eraser:"eraserTool"}[tool])));const c=$("annotationCanvas");if(c)c.style.pointerEvents=tool==="select"?"none":"auto"}
+$("selectTool").onclick=()=>setTool("select");$("penTool").onclick=()=>setTool("pen");$("markerTool").onclick=()=>setTool("marker");$("eraserTool").onclick=()=>setTool("eraser");
+function annotationPoint(e){const r=$("annotationCanvas").getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
+function endStroke(){if(!drawing||!currentStroke)return;drawing=false;socketSend({type:"board_end",id:currentStroke.id});currentStroke=null}
+$("presentation").addEventListener("pointerdown",e=>{if(!isTeacher||activeTool==="select"||!activeFile||!["image","pdf"].includes(activeFile.kind))return;const canvas=$("annotationCanvas");if(!canvas||!canvas.contains(e.target))return;e.preventDefault();drawing=true;const pt=annotationPoint(e),ctx=canvas.getContext("2d"),ctxRect=canvas.getBoundingClientRect();const id=(currentContext()+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).slice(0,60);currentStroke={id,color:activeTool==="marker"?"#f2dc55":"#e64e79",width:activeTool==="marker"?17:activeTool==="eraser"?22:3,erase:activeTool==="eraser",points:[pt]};boardStrokes.push(currentStroke);socketSend({type:"board_begin",stroke:currentStroke});drawStroke(ctx,currentStroke,ctxRect.width,ctxRect.height);$("annotationCanvas").setPointerCapture(e.pointerId)});
+$("presentation").addEventListener("pointermove",e=>{if(!drawing||!currentStroke)return;const p=annotationPoint(e),prev=currentStroke.points[currentStroke.points.length-1];currentStroke.points.push(p);const c=$("annotationCanvas").getContext("2d"),r=$("annotationCanvas").getBoundingClientRect();drawStroke(c,{...currentStroke,points:[prev,p]},r.width,r.height);socketSend({type:"board_point",id:currentStroke.id,x:p.x,y:p.y})});
+$("presentation").addEventListener("pointerup",endStroke);$("presentation").addEventListener("pointercancel",endStroke);
+$("clearMarks").onclick=()=>{if(!isTeacher)return;socketSend({type:"board_clear"});boardStrokes=[];redrawAnnotations();toast("یادداشت‌های همهٔ صفحات پاک شدند.")};
+$("prevPage").onclick=()=>renderPdfPage(pdfPage-1,true);$("nextPage").onclick=()=>renderPdfPage(pdfPage+1,true);$("zoomIn").onclick=()=>{zoom=Math.min(zoom+.15,2.5);if(activeFile?.kind==="pdf")renderPdfPage(pdfPage,true)};$("zoomOut").onclick=()=>{zoom=Math.max(.55,zoom-.15);if(activeFile?.kind==="pdf")renderPdfPage(pdfPage,true)};
+window.addEventListener("resize",()=>{if(activeFile?.kind==="pdf")renderPdfPage(pdfPage,false);else if(activeFile?.kind==="image")setupAnnotationCanvas()});
+$("playPause").onclick=()=>{const v=$("sharedVideo");if(!v)return;if(!isTeacher)return toast("کنترل پخش با مدرس است.");v.paused?v.play():v.pause()};
+$("seekBar").onchange=()=>{const v=$("sharedVideo");if(v&&isTeacher&&v.duration){v.currentTime=(Number($("seekBar").value)/1000)*v.duration;sendVideoSync("pause")}};
+$("muteVideo").onclick=()=>{const v=$("sharedVideo");if(v){v.muted=!v.muted;$("muteVideo").textContent=v.muted?"🔇":"🔊"}};
+$("copyInvite").onclick=async()=>{const link=location.origin+"/?room="+encodeURIComponent(roomId);try{await navigator.clipboard.writeText(link);toast("لینک دعوت کپی شد.")}catch(e){toast(link)}};
+$("fullScreenBtn").onclick=()=>{const el=$("presentation");if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
+document.querySelectorAll(".side-tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".side-tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(innerWidth<=680)$("sidePanel").classList.add("mobile-open")}));
+$("chatToggle").onclick=()=>{if(innerWidth<=680)$("sidePanel").classList.toggle("mobile-open");document.querySelector('[data-tab="chatPanel"]').click()};
+$("mobilePanelToggle").onclick=()=>$("sidePanel").classList.toggle("mobile-open");
+$("micBtn").onclick=async()=>{if(!mediaRoom||!canPublish)return;try{micOn=!micOn;await mediaRoom.localParticipant.setMicrophoneEnabled(micOn);$("micBtn").classList.toggle("active",micOn);$("micBtn").querySelector(".ico").textContent=micOn?"🎙":"🔇"}catch(e){micOn=!micOn;toast("میکروفون فعال نشد.")}};
+$("cameraBtn").onclick=async()=>{if(!mediaRoom||!canPublish)return;try{cameraOn=!cameraOn;await mediaRoom.localParticipant.setCameraEnabled(cameraOn);$("cameraBtn").classList.toggle("active",cameraOn);$("cameraBtn").querySelector(".ico").textContent=cameraOn?"📷":"🚫"}catch(e){cameraOn=!cameraOn;toast("دوربین فعال نشد.")}};
+$("screenBtn").onclick=async()=>{if(!mediaRoom||!canPublish)return;try{screenOn=!screenOn;await mediaRoom.localParticipant.setScreenShareEnabled(screenOn,{audio:true});$("screenBtn").classList.toggle("active",screenOn);$("screenBtn").querySelector(".ico").textContent=screenOn?"⏹":"▣"}catch(e){screenOn=!screenOn;toast("اشتراک صفحه شروع نشد.")}};
+async function leaveRoom(){leaving=true;clearTimeout(joinTimer);clearInterval(chatTimer);if(mediaRoom){try{await mediaRoom.disconnect()}catch(e){}mediaRoom=null}if(socket){try{socket.close()}catch(e){}socket=null}if(mediaObjectUrl)URL.revokeObjectURL(mediaObjectUrl);mediaObjectUrl=null;activeFile=null;pdfDoc=null;participants.clear();files.clear();showLobby()}
+$("leaveBtn").onclick=leaveRoom;$("cancelConnect").onclick=()=>{if(socket)socket.close();hideConnect();showLobby()};
+$("createBtn").onclick=createClass;$("joinBtn").onclick=joinClass;$("roomInput").addEventListener("keydown",e=>{if(e.key==="Enter")joinClass()});$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")createClass()});
+const invite=new URLSearchParams(location.search).get("room");if(invite)$("roomInput").value=invite;
+setTool("select");
 </script>
 </body>
 </html>
