@@ -560,7 +560,8 @@ async def classroom_socket(
             "id": client_id,
             "name": username,
             "role": role,
-            "can_publish": can_publish
+            "can_publish": can_publish,
+            "permissions": client.get("permissions", {})
         },
         exclude=client_id
     )
