@@ -74,6 +74,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 .panel{display:none;min-height:0;flex:1;flex-direction:column}.panel.active{display:flex}
 .panel-head{padding:10px 12px;border-bottom:1px solid var(--line);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
 .chat-list{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+#chatPanel .panel-head,#chatPanel .panel-note{display:none!important}
+#chatPanel .chat-list{padding:7px 8px;gap:6px}
+#chatPanel .chat-msg{max-width:100%;padding:8px 10px}
+#chatPanel .chat-text{font-size:12px;line-height:1.75}
+#chatPanel .chat-author{font-size:9px;margin-bottom:2px}
+#chatPanel .chat-stamp{font-size:8px;margin-top:2px}
+#chatPanel .chat-form{padding:7px;gap:7px}
+#chatPanel .chat-form input{font-size:12px;padding:10px 11px;min-height:40px}
+#chatPanel .chat-form button{font-size:11px;min-width:52px}
+
 .chat-msg{max-width:95%;align-self:flex-start;border:1px solid var(--line);background:#ffffff09;border-radius:12px 12px 12px 4px;padding:8px 10px}.chat-msg.mine{align-self:flex-end;background:#718cff23;border-color:#718cff40;border-radius:12px 12px 4px 12px}
 .chat-author{font-size:9px;color:#a9c2ff;font-weight:700;margin-bottom:3px}.chat-text{font-size:10px;line-height:1.8;overflow-wrap:anywhere}.chat-stamp{font-size:8px;color:#8291a9;margin-top:3px}
 .chat-form{display:flex;gap:6px;padding:9px;border-top:1px solid var(--line)}.chat-form input{min-width:0;flex:1;background:#080f1d;border:1px solid var(--line);border-radius:9px;padding:9px;color:white;font-size:10px}.chat-form button{border:0;border-radius:9px;background:#718cff;color:white;padding:0 12px;font-size:10px}
@@ -151,9 +161,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
   </main>
   <aside class="side" id="sidePanel">
    <section class="gallery" id="gallery"><div class="gallery-group"><div class="gallery-caption">در حال صحبت</div><div class="speaking-list" id="speakingList"><span class="speaking-empty">کسی در حال صحبت نیست</span></div></div><div class="gallery-group"><div class="gallery-caption">دوربین‌های روشن</div><div class="camera-grid" id="cameraList"></div></div></section>
-   <nav class="side-tabs"><button class="active" data-tab="chatPanel">گفت‌وگو</button><button data-tab="peoplePanel">حاضرین</button><button data-tab="filesPanel">فایل‌ها</button><button data-tab="interactPanel">تعامل</button></nav>
+   <nav class="side-tabs"><button class="active" data-tab="chatPanel" title="پیام‌ها">چت</button><button data-tab="peoplePanel">حاضرین</button><button data-tab="filesPanel">فایل‌ها</button><button data-tab="interactPanel">تعامل</button></nav>
    <div class="side-content">
-    <section class="panel active" id="chatPanel"><div class="panel-head">گفت‌وگوی زنده <span id="chatState" style="color:var(--green)">متصل</span></div><div class="chat-list" id="chatList"></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" placeholder="پیام خود را بنویسید..." autocomplete="off"><button type="submit" id="chatSend">ارسال</button></form><div class="panel-note" id="chatNote">ارسال پیام با فاصلهٔ زمانی کوتاه انجام می‌شود.</div></section>
+    <section class="panel active" id="chatPanel"><div class="chat-list" id="chatList"></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" placeholder="پیام..." autocomplete="off"><button type="submit" id="chatSend">ارسال</button></form><span id="chatState" hidden></span><span id="chatNote" hidden></span></section>
     <section class="panel" id="peoplePanel"><div class="panel-head">شرکت‌کنندگان کلاس <span id="peopleCount">۰ نفر</span></div><div class="people-list" id="peopleList"></div><div class="panel-note">کنترل مجوزها و حضور و غیاب در کارت هر دانش‌آموز قرار دارد. <button class="tool-btn" id="exportAttendance">خروجی Excel / CSV</button> <button class="tool-btn" id="printAttendance">چاپ / PDF</button></div><div id="attendanceSummary" class="interaction-scroll" style="max-height:120px"></div></section>
     <section class="panel" id="filesPanel"><div class="panel-head">محتوای اشتراکی <button class="tool-btn" id="uploadFromPanel">＋ افزودن</button></div><div class="file-list" id="fileList"></div><div class="panel-note">فایل‌های PDF، تصویر، ویدئو و صوت قابل بازکردن هستند.</div></section>
 <section class="panel" id="interactPanel"><div class="panel-head">تعامل کلاس <span style="color:var(--cyan)">بدون شلوغی چت</span></div><div class="interaction-scroll">
@@ -179,7 +189,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
   <button class="control" id="cameraBtn" disabled title="دوربین"><span class="ico">📷</span><span class="txt">دوربین</span></button>
   <button class="control" id="screenBtn" disabled title="اشتراک صفحه"><span class="ico">▣</span><span class="txt">اشتراک صفحه</span></button>
   <button class="control" id="raiseHandBtn" title="درخواست اجازه صحبت"><span class="ico">✋</span><span class="txt">دست بلند کردن</span></button>
-  <button class="control" id="chatToggle" title="گفت‌وگو"><span class="ico">💬</span><span class="txt">گفت‌وگو</span></button>
+  <button class="control" id="chatToggle" title="پیام‌ها"><span class="ico">💬</span><span class="txt">چت</span></button>
   <button class="control" id="uploadBtn" title="ارسال فایل"><span class="ico">📎</span><span class="txt">فایل</span></button>
   <button class="control danger" id="leaveBtn" title="خروج"><span class="ico">☎</span><span class="txt">خروج</span></button>
   <input type="file" id="fileInput" accept="image/*,application/pdf,video/*,audio/*,.pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,.mov,.mp3,.wav" multiple>
