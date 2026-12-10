@@ -890,9 +890,61 @@ button.magnetic-tap{box-shadow:0 0 0 5px #62e4dc22,0 0 26px #718cff55!important}
 .person-card.fx-raised,.person.fx-raised{border-color:#62e4dc!important;box-shadow:0 0 0 2px #62e4dc2c,0 0 24px #62e4dc35;animation:raisedPulse 1.15s ease-in-out 2}
 @keyframes raisedPulse{50%{filter:brightness(1.35);box-shadow:0 0 0 5px #62e4dc18,0 0 30px #62e4dc55}}
 @media(prefers-reduced-motion:reduce){button.btn,button.tool-btn,button.small-btn,button.side-tabs button,.head-actions button,.tools-group button,.reaction-grid button,.file-actions button,.media-player button{transition:none!important;translate:none!important}.page-scan-overlay,.class-fx,.chat-msg.fx-message,.fx-raised{animation:none!important}}
+
+/* Cinematic school welcome */
+.school-welcome{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1a3560 0,#0b1428 48%,#050914 100%);color:#f5f8ff;isolation:isolate}
+.school-welcome[hidden]{display:none}
+.school-welcome:before,.school-welcome:after{content:"";position:absolute;inset:-40%;pointer-events:none}
+.school-welcome:before{background:repeating-linear-gradient(115deg,transparent 0 90px,#8ab4ff08 91px 92px);transform:rotate(-8deg);animation:welcomeGrid 18s linear infinite}
+.school-welcome:after{background:radial-gradient(circle at 18% 22%,#63e5dc20 0 1px,transparent 2px),radial-gradient(circle at 78% 72%,#8ca7ff25 0 1px,transparent 2px);background-size:95px 95px,130px 130px;animation:welcomeDust 12s linear infinite}
+.welcome-orbit{position:absolute;width:min(78vw,650px);aspect-ratio:1;border:1px solid #9bbdff20;border-radius:50%;box-shadow:0 0 90px #527cff18,inset 0 0 70px #527cff0c;animation:welcomeOrbit 18s linear infinite}
+.welcome-orbit:before,.welcome-orbit:after{content:"";position:absolute;border:1px solid #70e7dc25;border-radius:50%;inset:11%;transform:rotateX(68deg) rotate(-25deg)}
+.welcome-orbit:after{inset:22%;transform:rotateX(68deg) rotate(45deg);border-color:#9bbdff30}
+.welcome-content{position:relative;z-index:2;width:min(92vw,760px);text-align:center;padding:35px 20px;animation:welcomeReveal 1s cubic-bezier(.2,.8,.2,1) both}
+.welcome-symbol{width:74px;height:74px;margin:0 auto 24px;border:1px solid #9eb9ff66;border-radius:23px;display:grid;place-items:center;font-size:30px;font-weight:900;background:linear-gradient(145deg,#8ba8ff30,#56e3d51c);box-shadow:0 0 45px #638dff30;position:relative;animation:symbolFloat 3s ease-in-out infinite}
+.welcome-symbol:after{content:"";position:absolute;inset:-7px;border:1px solid #7fe6df55;border-radius:27px;animation:symbolPulse 2.4s ease-out infinite}
+.welcome-eyebrow{font-size:11px;letter-spacing:4px;color:#8ce8e1;font-weight:800;margin-bottom:16px}
+.welcome-title{font-size:clamp(28px,5vw,52px);font-weight:900;line-height:1.55;margin:0;text-shadow:0 8px 35px #0008}
+.welcome-title span{display:block;background:linear-gradient(90deg,#fff,#9cb5ff,#7ce8df,#fff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:welcomeShimmer 4s linear infinite}
+.welcome-description{font-size:clamp(13px,1.8vw,16px);line-height:2.2;color:#b9c8df;max-width:570px;margin:16px auto 27px}
+.welcome-rule{width:min(300px,60%);height:1px;margin:0 auto 22px;background:linear-gradient(90deg,transparent,#80e9e1,#9bb5ff,transparent);transform-origin:center;animation:welcomeLine 1.2s .3s both}
+.welcome-creators{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 auto 30px}
+.welcome-creators span{font-size:clamp(12px,2vw,15px);font-weight:800;letter-spacing:.5px;padding:10px 16px;border:1px solid #a9c2ff30;border-radius:999px;background:#ffffff09;box-shadow:inset 0 1px #ffffff12;animation:creatorRise .65s both}
+.welcome-creators span:nth-child(1){animation-delay:.45s}.welcome-creators span:nth-child(2){animation-delay:.7s}.welcome-creators span:nth-child(3){animation-delay:.95s}
+.welcome-creators i{font-style:normal;color:#77e6df;font-size:13px}
+.welcome-enter{border:0;border-radius:14px;padding:13px 28px;color:#071321;font-weight:900;background:linear-gradient(110deg,#8cebe2,#a8bdff);box-shadow:0 10px 35px #5fe0d733;transition:transform .2s,box-shadow .2s}
+.welcome-enter:hover{transform:translateY(-3px);box-shadow:0 15px 42px #5fe0d755}
+.welcome-hint{margin-top:14px;color:#7185a6;font-size:10px;letter-spacing:1px}
+@keyframes welcomeReveal{from{opacity:0;transform:translateY(25px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes welcomeGrid{to{transform:translateX(90px) rotate(-8deg)}}
+@keyframes welcomeDust{to{background-position:95px 95px,-130px 130px}}
+@keyframes welcomeOrbit{to{transform:rotate(360deg)}}
+@keyframes symbolFloat{50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes symbolPulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+@keyframes welcomeShimmer{to{background-position:220% center}}
+@keyframes welcomeLine{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes creatorRise{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@media(max-width:520px){.welcome-content{padding:24px 12px}.welcome-symbol{width:62px;height:62px;border-radius:19px;margin-bottom:19px}.welcome-creators{gap:7px}.welcome-creators span{padding:9px 12px}.welcome-orbit{width:115vw}}
+@media(prefers-reduced-motion:reduce){.school-welcome *,.school-welcome:before,.school-welcome:after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
+<div id="schoolWelcome" class="school-welcome" role="dialog" aria-modal="true" aria-label="معرفی مدرسه مجازی">
+ <div class="welcome-orbit" aria-hidden="true"></div>
+ <div class="welcome-content">
+  <div class="welcome-symbol" aria-hidden="true">م</div>
+  <div class="welcome-eyebrow">A NEW WAY TO LEARN</div>
+  <h1 class="welcome-title">مدرسه‌ای برای <span>ایده‌های بزرگ</span></h1>
+  <p class="welcome-description">اینجا یادگیری فقط شنیدن نیست؛ جایی‌ست برای پرسیدن، ساختن و کنار هم پیش رفتن. به کلاسِ آینده خوش آمدید.</p>
+  <div class="welcome-rule"></div>
+  <div class="welcome-creators" aria-label="سازندگان">
+   <span>Shayan ZP</span><i>✦</i><span>Sajad V</span><i>✦</i><span>Alireza B</span>
+  </div>
+  <button type="button" class="welcome-enter" id="enterSchool">ورود به مدرسه <span aria-hidden="true">←</span></button>
+  <div class="welcome-hint">MADE WITH IDEAS · BUILT TO CONNECT</div>
+ </div>
+</div>
 <div id="pageScanOverlay" class="page-scan-overlay" aria-hidden="true"></div>
 <div id="lobby">
  <header class="topbar"><a class="brand" href="#" onclick="document.getElementById('lobby').scrollTo({top:0,behavior:'smooth'});return false"><div class="brand-mark">م</div><div>مدرسه مجازی<small>یادگیری، ارتباط، پیشرفت</small></div></a><nav class="landing-nav"><a href="#landing-features">امکانات</a><a href="#landing-how">نحوه شروع</a><a href="#landing-faq">پرسش‌ها</a></nav><div class="topbar-actions"><span class="status" id="lobbyStatus">آمادهٔ شروع</span><button class="theme-switch" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته"><span class="theme-icon">☼</span><span class="theme-label">حالت روشن</span></button><button class="btn secondary" id="openProfileLogin">ورود به حساب</button></div></header>
@@ -1229,7 +1281,15 @@ $("disableRobotIntro").onclick=()=>finishRobotIntro(true);
 
 initMagneticControls();
 setTool("select");
-startRobotIntro("home");
+(function(){
+ const welcome=$("schoolWelcome"),enter=$("enterSchool");
+ if(!welcome||!enter){startRobotIntro("home");return}
+ let closed=false,timer=null;
+ const close=()=>{if(closed)return;closed=true;if(timer)clearTimeout(timer);welcome.classList.add("welcome-closing");welcome.style.transition="opacity .55s ease,visibility .55s ease";welcome.style.opacity="0";welcome.style.visibility="hidden";setTimeout(()=>{welcome.hidden=true;welcome.remove();startRobotIntro("home")},560)};
+ enter.addEventListener("click",close);
+ timer=setTimeout(close,6500);
+ document.addEventListener("keydown",function onKey(e){if(e.key==="Enter"||e.key==="Escape"){document.removeEventListener("keydown",onKey);close()}});
+})();
 </script>
 </body>
 </html>
