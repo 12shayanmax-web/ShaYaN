@@ -752,6 +752,57 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 @media(max-width:760px){#lobby .reviews-section{padding:22px 15px;margin-bottom:42px;border-radius:20px}#lobby .reviews-layout{grid-template-columns:1fr;gap:12px}#lobby .review-form,#lobby .reviews-feed{padding:14px}#lobby .reviews-list{max-height:300px}}
 @media(prefers-reduced-motion:reduce){#lobby .typed-invite:after{animation:none;opacity:1}#lobby .review-item{animation:none}}
 
+
+#lobby,#lobby .topbar,#lobby .theme-switch,#lobby .brand-mark,#lobby .demo-window,#lobby .demo-top,#lobby .demo-body,#lobby .demo-board,#lobby .demo-side,#lobby .demo-chat p,#lobby .demo-bottom,#lobby .quick-entry,#lobby .quick-card,#lobby .feature-card,#lobby .steps-grid>div,#lobby .faq-section details,#lobby .future-class-scene,#lobby .subpage-card,#lobby .entry,#lobby .field,#lobby .secondary,#lobby .small-btn,#lobby .reviews-section,#lobby .review-form,#lobby .reviews-feed{transition:background-color .48s ease,border-color .48s ease,color .48s ease,box-shadow .48s ease,background .48s ease}
+#lobby[data-theme="light"]{background:radial-gradient(ellipse at 82% 7%,rgba(104,158,255,.32),transparent 33%),radial-gradient(ellipse at 8% 47%,rgba(62,207,191,.25),transparent 30%),radial-gradient(ellipse at 55% 100%,rgba(174,142,255,.24),transparent 38%),linear-gradient(140deg,#e8f6fb 0%,#eaf0ff 48%,#f4efff 100%)}
+#lobby[data-theme="light"] .hero-copy h1 span{background:linear-gradient(100deg,#168f9b,#537be5 55%,#8969d8);color:transparent;background-clip:text}
+#lobby[data-theme="light"] .demo-window{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(222,239,250,.92));border-color:rgba(255,255,255,.98);box-shadow:0 32px 90px rgba(62,102,150,.22),0 0 0 1px rgba(104,158,208,.1),0 0 60px rgba(86,166,210,.16)}
+#lobby[data-theme="light"] .demo-body{background:linear-gradient(135deg,rgba(230,242,251,.96),rgba(235,235,255,.9))}
+#lobby[data-theme="light"] .demo-board{background:linear-gradient(145deg,#d9eaf6,#e7eaff);box-shadow:inset 0 1px rgba(255,255,255,.9)}
+#lobby[data-theme="light"] .demo-side{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(239,247,255,.88));box-shadow:0 8px 22px rgba(68,111,151,.08)}
+#lobby[data-theme="light"] .quick-entry{background:linear-gradient(115deg,rgba(255,255,255,.76),rgba(225,242,250,.78),rgba(239,232,255,.7));border-color:rgba(255,255,255,.98);box-shadow:0 24px 65px rgba(73,108,143,.13)}
+#lobby[data-theme="light"] .quick-card{background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(238,247,255,.74));border-color:rgba(117,160,197,.25);box-shadow:0 10px 28px rgba(74,113,151,.07)}
+#lobby[data-theme="light"] .quick-card:hover{background:linear-gradient(145deg,#fff,rgba(220,244,246,.95));border-color:rgba(53,169,169,.48);box-shadow:0 18px 38px rgba(64,130,157,.15)}
+#lobby[data-theme="light"] .feature-card{background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(232,243,252,.78));box-shadow:0 16px 42px rgba(68,105,143,.1)}
+#lobby[data-theme="light"] .btn.primary{background:linear-gradient(110deg,#397fe0,#398fc5 55%,#269e9c);box-shadow:0 12px 26px rgba(49,127,183,.22)}
+#lobby[data-theme="light"] .btn.primary:hover{box-shadow:0 16px 32px rgba(49,127,183,.3)}
+#lobby[data-theme="light"] .reviews-section{background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(221,241,250,.84),rgba(238,232,255,.8));border-color:rgba(255,255,255,.98);box-shadow:0 26px 75px rgba(65,103,143,.14)}
+#robotIntro{position:fixed;inset:0;z-index:10000;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 76% 18%,rgba(77,157,222,.12),transparent 42%)}
+#robotIntro[hidden]{display:none!important}
+#robotIntro .robot-intro-hand{position:absolute;top:-5vh;right:13vw;width:clamp(112px,17vw,218px);height:auto;transform-origin:76% 8%;filter:drop-shadow(0 22px 24px rgba(0,0,0,.32));animation:robotHandSweep 3.85s cubic-bezier(.55,.02,.28,1) both}
+#robotIntro .robot-intro-actions{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;display:flex;gap:8px;pointer-events:auto}
+#robotIntro .robot-intro-actions button{border:1px solid rgba(164,202,235,.35);border-radius:999px;padding:9px 13px;background:rgba(12,25,44,.78);color:#eff7ff;font:700 10px inherit;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}
+#robotIntro .robot-intro-actions button:hover{background:rgba(38,76,112,.92)}
+@keyframes robotHandSweep{0%{opacity:0;transform:translate3d(0,-110vh,0) rotate(-18deg) scale(.86)}12%{opacity:1}24%{transform:translate3d(0,-2vh,0) rotate(0) scale(1)}40%{transform:translate3d(-5vw,13vh,0) rotate(-19deg) scale(1.02)}52%{transform:translate3d(-1vw,20vh,0) rotate(13deg) scale(.98)}68%{transform:translate3d(7vw,7vh,0) rotate(23deg) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate3d(18vw,-115vh,0) rotate(38deg) scale(.84)}}
+@keyframes robotPartDrop{0%{opacity:0;filter:blur(5px);transform:translate3d(0,-115vh,0) rotateX(42deg) rotateZ(-13deg) scale(.88)}65%{opacity:1;filter:blur(0);transform:translate3d(0,9px,0) rotateX(-7deg) rotateZ(2deg) scale(1.025)}82%{transform:translate3d(0,-4px,0) rotateX(3deg) rotateZ(-.7deg) scale(.995)}100%{opacity:1;filter:none;transform:none}}
+@keyframes robotToolDrop{0%{opacity:0;transform:translate3d(0,-95vh,0) rotate(-38deg) scale(.7)}70%{opacity:1;transform:translate3d(0,7px,0) rotate(7deg) scale(1.08)}88%{transform:translate3d(0,-3px,0) rotate(-2deg) scale(.98)}100%{opacity:1;transform:none}}
+#lobby.home-intro-active .demo-top{animation:robotPartDrop .76s cubic-bezier(.18,.86,.24,1.12) .12s both}
+#lobby.home-intro-active .demo-board{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) .36s both}
+#lobby.home-intro-active .demo-side{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) .62s both}
+#lobby.home-intro-active .demo-person:nth-of-type(1){animation:robotToolDrop .56s ease-out .82s both}
+#lobby.home-intro-active .demo-person:nth-of-type(2){animation:robotToolDrop .56s ease-out .91s both}
+#lobby.home-intro-active .demo-person:nth-of-type(3){animation:robotToolDrop .56s ease-out 1s both}
+#lobby.home-intro-active .demo-chat{animation:robotToolDrop .62s ease-out 1.08s both}
+#lobby.home-intro-active .demo-bottom{animation:robotPartDrop .76s cubic-bezier(.18,.86,.24,1.12) 1.24s both}
+#lobby.home-intro-active .floating-note{animation:robotToolDrop .66s ease-out 1.48s both}
+#lobby.home-intro-active .quick-card:nth-child(1){animation:robotPartDrop .72s cubic-bezier(.18,.86,.24,1.12) 1.62s both}
+#lobby.home-intro-active .quick-card:nth-child(2){animation:robotPartDrop .72s cubic-bezier(.18,.86,.24,1.12) 1.78s both}
+#room.room-intro-active .room-head{animation:robotPartDrop .78s cubic-bezier(.18,.86,.24,1.12) .08s both}
+#room.room-intro-active .stage>.stage-head:first-child{animation:robotPartDrop .76s cubic-bezier(.18,.86,.24,1.12) .32s both}
+#room.room-intro-active .presentation{animation:robotPartDrop .86s cubic-bezier(.18,.86,.24,1.12) .54s both}
+#room.room-intro-active #sidePanel{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) .82s both}
+#room.room-intro-active .side-tabs{animation:robotToolDrop .6s ease-out 1.16s both}
+#room.room-intro-active .side-content{animation:robotToolDrop .62s ease-out 1.28s both}
+#room.room-intro-active .toolbar{animation:robotPartDrop .82s cubic-bezier(.18,.86,.24,1.12) 1.38s both}
+#room.room-intro-active .toolbar .control:nth-child(1){animation:robotToolDrop .56s ease-out 1.56s both}
+#room.room-intro-active .toolbar .control:nth-child(2){animation:robotToolDrop .56s ease-out 1.64s both}
+#room.room-intro-active .toolbar .control:nth-child(3){animation:robotToolDrop .56s ease-out 1.72s both}
+#room.room-intro-active .toolbar .control:nth-child(4){animation:robotToolDrop .56s ease-out 1.80s both}
+#room.room-intro-active .toolbar .control:nth-child(5){animation:robotToolDrop .56s ease-out 1.88s both}
+#room.room-intro-active .toolbar .control:nth-child(6){animation:robotToolDrop .56s ease-out 1.96s both}
+#room.room-intro-active .toolbar .control:nth-child(7){animation:robotToolDrop .56s ease-out 2.04s both}
+@media(max-width:680px){#robotIntro .robot-intro-hand{width:clamp(105px,29vw,150px);right:2vw;top:-2vh}#robotIntro .robot-intro-actions{left:8px;top:max(8px,env(safe-area-inset-top))}#robotIntro .robot-intro-actions button{padding:8px 10px;font-size:9px}#room.room-intro-active #sidePanel{animation:none!important}#room.room-intro-active .toolbar .control{animation-duration:.48s}}
+@media(prefers-reduced-motion:reduce){#robotIntro{display:none!important}#lobby,#lobby *{scroll-behavior:auto!important;transition:none!important}#lobby.home-intro-active .demo-top,#lobby.home-intro-active .demo-board,#lobby.home-intro-active .demo-side,#lobby.home-intro-active .demo-person,#lobby.home-intro-active .demo-chat,#lobby.home-intro-active .demo-bottom,#lobby.home-intro-active .floating-note,#lobby.home-intro-active .quick-card,#room.room-intro-active .room-head,#room.room-intro-active .stage-head,#room.room-intro-active .presentation,#room.room-intro-active #sidePanel,#room.room-intro-active .side-tabs,#room.room-intro-active .side-content,#room.room-intro-active .toolbar,#room.room-intro-active .toolbar .control{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 </head>
 <body>
@@ -856,6 +907,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
   <input type="file" id="fileInput" accept="image/*,application/pdf,video/*,audio/*,.pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,.mov,.mp3,.wav" multiple>
  </footer>
 </div>
+<div id="robotIntro" class="robot-intro" hidden aria-hidden="true">
+ <div class="robot-intro-actions"><button type="button" id="skipRobotIntro">رد کردن</button><button type="button" id="disableRobotIntro">دیگه نمایش نده</button></div>
+ <svg class="robot-intro-hand" viewBox="0 0 260 390" role="presentation" aria-hidden="true">
+  <defs><linearGradient id="robotMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset=".28" stop-color="#9fb8d0"/><stop offset=".58" stop-color="#e6f1fa"/><stop offset="1" stop-color="#627e9b"/></linearGradient><linearGradient id="robotBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70e6f1"/><stop offset="1" stop-color="#3476d8"/></linearGradient><linearGradient id="robotDark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#49627e"/><stop offset="1" stop-color="#172b45"/></linearGradient></defs>
+  <path d="M92 -18h76v168l-10 42H99l-7-42z" fill="url(#robotDark)" stroke="#a9c5df" stroke-width="3"/><path d="M107 -10h46v164h-46z" fill="url(#robotMetal)" opacity=".8"/><path d="M92 124h76v32H92z" fill="url(#robotBlue)"/>
+  <path d="M91 151Q70 153 65 176l-9 43q-3 15 11 22l13 7 3 48q1 23 22 27h58q20-4 22-25l3-57q19-7 19-28v-37q0-18-17-20l-8-1v-37q0-17-16-17t-16 17v25h-7V95q0-18-17-18t-17 18v38h-7V111q0-16-16-16t-16 16z" fill="url(#robotMetal)" stroke="#496782" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M82 176q-10 3-11 16l-5 35q-1 8 7 11l14 5 8-47q3-16-13-20zm33-63v49q0 12 12 12t12-12v-49q0-13-12-13t-12 13zm36-16v65q0 12 12 12t12-12V97q0-13-12-13t-12 13zm35 29v48q0 11 11 11t11-11v-48q0-12-11-12t-11 12z" fill="#f8fcff" opacity=".56"/>
+  <path d="M94 221q36 22 72 0" fill="none" stroke="#607f9c" stroke-width="5" stroke-linecap="round"/><path d="M112 244h44" stroke="url(#robotBlue)" stroke-width="7" stroke-linecap="round"/><circle cx="133" cy="244" r="7" fill="#8df4ff"/><path d="M100 285h64" stroke="#6b849e" stroke-width="5" stroke-linecap="round"/><path d="M110 304h43" stroke="#8bdff2" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M80 167l-16 11m111-43 15 3" stroke="#fff" stroke-width="4" opacity=".75" stroke-linecap="round"/><circle cx="88" cy="184" r="5" fill="#63dff0"/><circle cx="174" cy="177" r="5" fill="#63dff0"/>
+ </svg>
+</div>
 <div id="filesModal" class="files-modal" hidden><section class="files-dialog"><div class="files-dialog-head"><strong>فایل‌های کلاس</strong><button class="small-btn" id="closeFilesPanel">بستن ✕</button></div><div class="file-list" id="fileList"></div></section></div>
 <div id="connectOverlay" hidden><div class="connect-card"><div class="spinner" id="connectSpinner"></div><strong id="connectTitle">در حال اتصال به کلاس...</strong><p id="connectMessage" style="font-size:11px;line-height:1.9;color:var(--muted)">لطفاً چند لحظه صبر کنید.</p><button class="btn secondary" id="cancelConnect" hidden>بازگشت</button></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -871,7 +933,7 @@ const enc=new TextEncoder(),dec=new TextDecoder();
 function toast(message){const el=$("toast");el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000)}
 function setConnect(title,message,showCancel=false){$("connectTitle").textContent=title;$("connectMessage").textContent=message;$("connectSpinner").hidden=showCancel;$("cancelConnect").hidden=!showCancel;$("connectOverlay").hidden=false}
 function hideConnect(){$("connectOverlay").hidden=true}
-function showLobbyPage(id){document.querySelector(".landing-main").hidden=true;document.querySelectorAll(".subpage").forEach(p=>p.hidden=p.id!==id);$("lobby").scrollTo({top:0,behavior:"smooth"})}function showRoom(){ $("lobby").hidden=true;$("room").hidden=false; }
+function showLobbyPage(id){document.querySelector(".landing-main").hidden=true;document.querySelectorAll(".subpage").forEach(p=>p.hidden=p.id!==id);$("lobby").scrollTo({top:0,behavior:"smooth"})}function showRoom(){ $("lobby").hidden=true;$("room").hidden=false;startRobotIntro("room"); }
 function showLobby(){ $("room").hidden=true;$("lobby").hidden=false;$("lobbyStatus").textContent="آمادهٔ شروع";document.querySelectorAll(".subpage").forEach(p=>p.hidden=true);document.querySelector(".landing-main").hidden=false;hideConnect();history.replaceState(null,"","/")}
 function socketSend(payload){if(socket&&socket.readyState===WebSocket.OPEN){socket.send(JSON.stringify(payload));return true}return false}
 function liveSend(payload){if(!isTeacher)return;if(payload.type==="show-board")socketSend({type:"presentation_set",presentation:{type:"board"}});else if(payload.type==="show-file")socketSend({type:"presentation_set",presentation:{type:"file",file_id:payload.file_id,kind:files.get(payload.file_id)?.kind||kindOf(files.get(payload.file_id)||{}),page:payload.page||1}});else if(payload.type==="page")socketSend({type:"presentation_set",presentation:{type:"page",page:payload.page}});if(!mediaRoom||!rtc||mediaRoom.state!==rtc.ConnectionState.Connected)return;try{mediaRoom.localParticipant.publishData(enc.encode(JSON.stringify({classroomSync:true,...payload})),{reliable:true})}catch(e){console.warn("sync",e)}}
@@ -1058,7 +1120,29 @@ const invite=new URLSearchParams(location.search).get("room");if(invite)$("roomI
  load();setRating(5);render();
 })();
 
+
+let robotIntroTimer=null;
+function finishRobotIntro(disableReplay){
+ if(robotIntroTimer){clearTimeout(robotIntroTimer);robotIntroTimer=null}
+ if(disableReplay){try{localStorage.setItem("shayan-intro-disabled","1")}catch(e){}}
+ const intro=$("robotIntro");if(intro){intro.hidden=true;intro.setAttribute("aria-hidden","true")}
+ $("lobby").classList.remove("home-intro-active");$("room").classList.remove("room-intro-active");
+}
+function startRobotIntro(context){
+ const intro=$("robotIntro"),lobby=$("lobby"),room=$("room");if(!intro||!lobby||!room)return;
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)return;
+ try{if(localStorage.getItem("shayan-intro-disabled")==="1")return}catch(e){}
+ if(context==="home"){try{if(sessionStorage.getItem("shayan-home-intro-seen")==="1")return;sessionStorage.setItem("shayan-home-intro-seen","1")}catch(e){}}
+ finishRobotIntro(false);lobby.classList.remove("home-intro-active");room.classList.remove("room-intro-active");
+ intro.hidden=false;intro.setAttribute("aria-hidden","false");
+ if(context==="home")lobby.classList.add("home-intro-active");else room.classList.add("room-intro-active");
+ robotIntroTimer=window.setTimeout(()=>finishRobotIntro(false),4100);
+}
+$("skipRobotIntro").onclick=()=>finishRobotIntro(false);
+$("disableRobotIntro").onclick=()=>finishRobotIntro(true);
+
 setTool("select");
+startRobotIntro("home");
 </script>
 </body>
 </html>
