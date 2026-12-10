@@ -886,6 +886,56 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
  #room.room-intro-active .presentation-tools,#room.room-intro-active .media-player,#room.room-intro-active .drawer-toggle,
  #room.room-intro-active .side-tabs,#room.room-intro-active .side-content{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 }
+
+/* Articulated finger motion: open, pinch, grip, then release on each toss. */
+#robotIntro .robot-intro-hand{animation:robotHandFlickDetailed 4.3s cubic-bezier(.42,0,.2,1) both!important;transform-origin:76% 18%}
+#robotIntro .robot-finger{transform-box:view-box;transform-origin:center;animation-duration:4.3s;animation-timing-function:cubic-bezier(.22,.72,.24,1);animation-fill-mode:both}
+#robotIntro .robot-finger-index{animation-name:robotIndexGrip}
+#robotIntro .robot-finger-middle{animation-name:robotMiddleGrip}
+#robotIntro .robot-finger-ring{animation-name:robotRingGrip}
+#robotIntro .robot-finger-thumb{animation-name:robotThumbGrip}
+@keyframes robotHandFlickDetailed{
+ 0%{opacity:0;transform:translate3d(13vw,-112vh,0) rotate(-30deg) scale(.72)}
+ 9%{opacity:1;transform:translate3d(5vw,-42vh,0) rotate(-16deg) scale(.9)}
+ 20%{transform:translate3d(0,-7vh,0) rotate(-5deg) scale(1)}
+ 31%{transform:translate3d(-2vw,5vh,0) rotate(-13deg) scale(1.02)}
+ 42%{transform:translate3d(-7vw,12vh,0) rotate(8deg) scale(1.04)}
+ 51%{transform:translate3d(-11vw,7vh,0) rotate(24deg) scale(1.02)}
+ 62%{transform:translate3d(-17vw,-1vh,0) rotate(5deg) scale(.98)}
+ 75%{transform:translate3d(-22vw,-12vh,0) rotate(-18deg) scale(.9);opacity:1}
+ 100%{transform:translate3d(-40vw,-118vh,0) rotate(-32deg) scale(.7);opacity:0}
+}
+@keyframes robotIndexGrip{
+ 0%,18%{transform:rotate(0) translateY(0)}
+ 29%{transform:rotate(-8deg) translateY(2px)}
+ 39%,49%{transform:rotate(25deg) translateY(9px)}
+ 58%{transform:rotate(-12deg) translateY(1px)}
+ 72%,100%{transform:rotate(0) translateY(0)}
+}
+@keyframes robotMiddleGrip{
+ 0%,18%{transform:rotate(0)}
+ 29%{transform:rotate(-4deg) translateY(2px)}
+ 39%,49%{transform:rotate(19deg) translateY(8px)}
+ 58%{transform:rotate(-9deg) translateY(1px)}
+ 72%,100%{transform:rotate(0)}
+}
+@keyframes robotRingGrip{
+ 0%,18%{transform:rotate(0)}
+ 29%{transform:rotate(-5deg) translateY(2px)}
+ 39%,49%{transform:rotate(15deg) translateY(7px)}
+ 58%{transform:rotate(-7deg) translateY(1px)}
+ 72%,100%{transform:rotate(0)}
+}
+@keyframes robotThumbGrip{
+ 0%,18%{transform:rotate(0)}
+ 29%{transform:rotate(8deg)}
+ 39%,49%{transform:rotate(-32deg) translate(-5px,4px)}
+ 58%{transform:rotate(13deg)}
+ 72%,100%{transform:rotate(0)}
+}
+#robotIntro .robot-finger circle{filter:drop-shadow(0 0 4px rgba(87,224,255,.55))}
+@media(max-width:680px){#robotIntro .robot-intro-hand{width:clamp(112px,31vw,158px)}}
+@media(prefers-reduced-motion:reduce){#robotIntro .robot-intro-hand,#robotIntro .robot-finger{animation:none!important}}
 </style>
 </head>
 <body>
@@ -999,7 +1049,31 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
   <path d="M82 176q-10 3-11 16l-5 35q-1 8 7 11l14 5 8-47q3-16-13-20zm33-63v49q0 12 12 12t12-12v-49q0-13-12-13t-12 13zm36-16v65q0 12 12 12t12-12V97q0-13-12-13t-12 13zm35 29v48q0 11 11 11t11-11v-48q0-12-11-12t-11 12z" fill="#f8fcff" opacity=".56"/>
   <path d="M94 221q36 22 72 0" fill="none" stroke="#607f9c" stroke-width="5" stroke-linecap="round"/><path d="M112 244h44" stroke="url(#robotBlue)" stroke-width="7" stroke-linecap="round"/><circle cx="133" cy="244" r="7" fill="#8df4ff"/><path d="M100 285h64" stroke="#6b849e" stroke-width="5" stroke-linecap="round"/><path d="M110 304h43" stroke="#8bdff2" stroke-width="3" stroke-linecap="round" opacity=".8"/>
   <path d="M80 167l-16 11m111-43 15 3" stroke="#fff" stroke-width="4" opacity=".75" stroke-linecap="round"/><circle cx="88" cy="184" r="5" fill="#63dff0"/><circle cx="174" cy="177" r="5" fill="#63dff0"/>
- </svg>
+ 
+  <g class="robot-finger-details" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <g class="robot-finger robot-finger-index" transform-origin="124px 112px">
+    <path d="M115 113v18q0 8 9 8t9-8v-18" stroke="#718ba5" stroke-width="4"/>
+    <path d="M117 122h14" stroke="#f8fdff" stroke-width="3"/>
+    <circle cx="124" cy="139" r="5" fill="#6fe4f1" stroke="#315d84" stroke-width="2"/>
+   </g>
+   <g class="robot-finger robot-finger-middle" transform-origin="166px 99px">
+    <path d="M156 101v20q0 8 10 8t10-8v-20" stroke="#718ba5" stroke-width="4"/>
+    <path d="M158 111h16" stroke="#f8fdff" stroke-width="3"/>
+    <circle cx="166" cy="131" r="5" fill="#6fe4f1" stroke="#315d84" stroke-width="2"/>
+   </g>
+   <g class="robot-finger robot-finger-ring" transform-origin="197px 126px">
+    <path d="M188 127v17q0 8 9 8t9-8v-17" stroke="#718ba5" stroke-width="4"/>
+    <path d="M190 136h14" stroke="#f8fdff" stroke-width="3"/>
+    <circle cx="197" cy="153" r="4.5" fill="#6fe4f1" stroke="#315d84" stroke-width="2"/>
+   </g>
+   <g class="robot-finger robot-finger-thumb" transform-origin="79px 191px">
+    <path d="M72 187l12 8q7 5 12-2" stroke="#718ba5" stroke-width="5"/>
+    <circle cx="87" cy="198" r="5" fill="#6fe4f1" stroke="#315d84" stroke-width="2"/>
+   </g>
+   <path d="M104 211q29 12 58 0" stroke="#fff" stroke-width="2.5" opacity=".75"/>
+   <path d="M109 261h48" stroke="#6b849e" stroke-width="3" opacity=".8"/>
+   <circle cx="133" cy="262" r="4" fill="#8df4ff" stroke="#3476d8" stroke-width="1.5"/>
+  </g></svg>
 </div>
 <div id="filesModal" class="files-modal" hidden><section class="files-dialog"><div class="files-dialog-head"><strong>فایل‌های کلاس</strong><button class="small-btn" id="closeFilesPanel">بستن ✕</button></div><div class="file-list" id="fileList"></div></section></div>
 <div id="connectOverlay" hidden><div class="connect-card"><div class="spinner" id="connectSpinner"></div><strong id="connectTitle">در حال اتصال به کلاس...</strong><p id="connectMessage" style="font-size:11px;line-height:1.9;color:var(--muted)">لطفاً چند لحظه صبر کنید.</p><button class="btn secondary" id="cancelConnect" hidden>بازگشت</button></div></div>
