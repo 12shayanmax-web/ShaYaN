@@ -601,11 +601,119 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
  #lobby .landing-hero .hero-copy,#lobby .hero-visual,#lobby .quick-entry{animation:none!important}
 }
 
+
+/* ===== Scroll, themes & cinematic learning scene ===== */
+#lobby{height:100dvh;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(113,190,224,.55) transparent}
+#lobby::-webkit-scrollbar{width:8px}#lobby::-webkit-scrollbar-thumb{background:linear-gradient(#58d9d0,#758dff);border-radius:20px}
+#lobby .topbar{position:sticky;top:0;z-index:50}
+#lobby .topbar-actions{gap:12px}
+#lobby .theme-switch{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:12px;border:1px solid rgba(151,192,239,.25);background:rgba(255,255,255,.07);color:#e4f2ff;font-size:10px;white-space:nowrap;transition:.25s}
+#lobby .theme-switch:hover{transform:translateY(-2px);border-color:#6ce8df;box-shadow:0 8px 24px rgba(67,190,208,.16)}
+#lobby .theme-icon{font-size:16px;line-height:1}
+#lobby .future-class-scene{width:min(1160px,92%);margin:10px auto 72px;min-height:410px;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:36px;padding:34px;border:1px solid rgba(143,190,242,.2);border-radius:28px;background:linear-gradient(125deg,rgba(16,39,66,.86),rgba(17,29,59,.76));box-shadow:0 24px 80px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(24px);overflow:hidden;position:relative}
+#lobby .future-class-scene:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(77,148,255,.12);filter:blur(65px);right:35%;top:0;pointer-events:none}
+#lobby .scene-copy{position:relative;z-index:2}
+#lobby .scene-copy h2{font-size:clamp(27px,3.4vw,40px);line-height:1.55;color:#f0f7ff;margin:12px 0}
+#lobby .scene-copy h2 span{background:linear-gradient(90deg,#67e8dc,#8eb7ff,#c09cff);background-clip:text;color:transparent}
+#lobby .scene-copy p{font-size:12px;line-height:2.2;color:#a6bad2;max-width:380px}
+#lobby .scene-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#lobby .scene-points span{padding:7px 10px;border:1px solid rgba(116,213,218,.22);border-radius:99px;background:rgba(68,177,188,.08);font-size:9px;color:#a4f3e8}
+#lobby .class-illustration{height:330px;position:relative;display:grid;place-items:center;perspective:900px}
+#lobby .class-room{position:relative;width:min(100%,520px);height:275px;transform:rotateX(3deg) rotateY(-5deg);border:1px solid rgba(146,199,255,.28);border-radius:22px;background:linear-gradient(145deg,rgba(40,76,112,.88),rgba(13,28,53,.96));box-shadow:0 28px 65px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.16);overflow:hidden}
+#lobby .class-room:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(102,213,222,.09),transparent 40%),repeating-linear-gradient(90deg,transparent 0 48px,rgba(150,198,255,.035) 49px 50px)}
+#lobby .room-window{position:absolute;top:18px;left:18px;width:95px;height:66px;border:4px solid rgba(174,213,255,.36);border-radius:8px;background:linear-gradient(135deg,#83c9e8,#b2b7f5 50%,#e0c3f1);box-shadow:0 0 24px rgba(111,194,242,.22);overflow:hidden}
+#lobby .room-window:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,rgba(255,255,255,.5) 49% 51%,transparent 52%),linear-gradient(transparent 48%,rgba(255,255,255,.45) 49% 51%,transparent 52%)}
+#lobby .room-board{position:absolute;top:23px;right:22px;width:55%;height:100px;border:5px solid rgba(153,185,211,.4);border-radius:10px;background:linear-gradient(145deg,#193c55,#102b40);box-shadow:inset 0 0 25px rgba(53,211,197,.1),0 10px 24px rgba(0,0,0,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#d9f9f2}
+#lobby .room-board small{font-size:8px;color:#86dcd9}
+#lobby .room-board b{font-size:clamp(11px,1.5vw,16px);text-shadow:0 0 18px rgba(99,228,219,.28)}
+#lobby .room-board span{font-size:13px;color:#8dc6ff}
+#lobby .figure-head{position:absolute;width:25px;height:25px;border-radius:50%;background:linear-gradient(145deg,#f6c6a5,#b77e78);top:0;left:50%;transform:translateX(-50%);box-shadow:inset -4px -3px rgba(93,56,70,.12)}
+#lobby .figure-body{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:38px;height:53px;border-radius:15px 15px 7px 7px;background:linear-gradient(145deg,#63d8d0,#3478a8);box-shadow:inset -6px 0 rgba(0,0,0,.1)}
+#lobby .teacher-figure{position:absolute;left:19%;top:135px;width:45px;height:82px;animation:teacherMove 4.5s ease-in-out infinite}
+#lobby .teacher-figure .figure-body{background:linear-gradient(145deg,#b69aff,#6d72c6)}
+#lobby .figure-arm{position:absolute;width:43px;height:8px;border-radius:9px;background:#d6a58e;top:33px;left:23px;transform:rotate(-35deg);transform-origin:left center;animation:teachPoint 4.5s ease-in-out infinite}
+#lobby .student{position:absolute;top:169px;width:34px;height:65px;animation:studentFloat 3.8s ease-in-out infinite}
+#lobby .student .figure-head{width:21px;height:21px}.student .figure-body{top:19px;width:33px;height:39px;border-radius:12px 12px 5px 5px}
+#lobby .student-a{left:43%;animation-delay:-.8s}#lobby .student-b{left:65%;animation-delay:-1.7s}#lobby .student-c{left:84%;animation-delay:-2.4s}
+#lobby .student-b .figure-body{background:linear-gradient(145deg,#f0bd73,#c17b62)}#lobby .student-c .figure-body{background:linear-gradient(145deg,#83b8ff,#5872c4)}
+#lobby .desk{position:absolute;top:215px;width:72px;height:13px;border-radius:5px;background:linear-gradient(90deg,#7c9cb7,#456985);box-shadow:0 7px 0 -3px rgba(5,15,28,.8)}
+#lobby .desk-a{left:37%}#lobby .desk-b{left:59%}#lobby .desk-c{left:80%}
+#lobby .scene-laptop{position:absolute;top:190px;left:47%;width:30px;height:20px;border:3px solid #9ec9e8;border-radius:4px;background:#183c5b;transform:skewY(-8deg)}
+#lobby .scene-laptop i{position:absolute;bottom:-5px;left:-5px;width:34px;height:3px;border-radius:4px;background:#c4e6f4}
+#lobby .scene-message{position:absolute;z-index:4;padding:8px 11px;border:1px solid rgba(135,226,221,.4);border-radius:10px;background:rgba(11,38,57,.88);color:#c6fff4;font-size:8px;box-shadow:0 9px 25px rgba(0,0,0,.25);backdrop-filter:blur(12px);animation:messageDrift 5s ease-in-out infinite}
+#lobby .message-a{left:8%;bottom:22px}#lobby .message-b{right:7%;top:130px;animation-delay:-2.5s}
+#lobby .scene-spark{position:absolute;color:#8af2e4;text-shadow:0 0 16px #63e9dc;animation:sparkle 2.8s ease-in-out infinite}
+#lobby .spark-a{top:110px;left:36%}#lobby .spark-b{top:30px;right:8%;animation-delay:-1s}#lobby .spark-c{bottom:22px;right:30%;font-size:28px;animation-delay:-1.8s}
+#lobby .scene-orbit{position:absolute;width:92%;height:72%;border:1px solid rgba(103,182,255,.23);border-radius:50%;transform:rotate(-15deg);animation:orbitScene 13s linear infinite}
+#lobby .orbit-two{width:105%;height:58%;transform:rotate(22deg);border-color:rgba(89,228,211,.2);animation-direction:reverse}
+#lobby .reveal-word{display:inline-block;opacity:0;transform:translateY(.42em);filter:blur(5px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1),filter .65s}
+#lobby .is-revealed .reveal-word{opacity:1;transform:translateY(0);filter:blur(0)}
+#lobby .scroll-reveal{opacity:0;transform:translateY(28px);filter:blur(5px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+#lobby .scroll-reveal.is-visible{opacity:1;transform:none;filter:none}
+#lobby[data-theme="light"]{
+ color:#29435f;
+ background:radial-gradient(ellipse at 78% 8%,rgba(117,166,255,.27),transparent 34%),radial-gradient(ellipse at 12% 48%,rgba(82,211,194,.2),transparent 31%),radial-gradient(ellipse at 52% 100%,rgba(181,151,255,.2),transparent 38%),linear-gradient(145deg,#e6f3fb,#e9efff 54%,#f0edff);
+}
+#lobby[data-theme="light"]:before{opacity:.62;background:radial-gradient(circle at 25% 35%,rgba(49,186,192,.18),transparent 23%),radial-gradient(circle at 72% 38%,rgba(112,135,240,.2),transparent 25%),radial-gradient(circle at 58% 78%,rgba(179,135,235,.16),transparent 22%)}
+#lobby[data-theme="light"]:after{opacity:.24;background-image:linear-gradient(rgba(80,130,176,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(80,130,176,.12) 1px,transparent 1px)}
+#lobby[data-theme="light"] .topbar{background:rgba(231,243,251,.78);border-color:rgba(111,151,190,.2);box-shadow:0 12px 35px rgba(63,104,144,.1)}
+#lobby[data-theme="light"] .brand{color:#284865}#lobby[data-theme="light"] .brand small{color:#7089a5}
+#lobby[data-theme="light"] .landing-nav a{color:#526f8d}#lobby[data-theme="light"] .landing-nav a:hover{color:#168d91}
+#lobby[data-theme="light"] .theme-switch{color:#385b7b;background:rgba(255,255,255,.45);border-color:rgba(105,151,190,.3)}
+#lobby[data-theme="light"] .topbar-actions .secondary{color:#355776;background:rgba(255,255,255,.45);border-color:rgba(105,151,190,.3)}
+#lobby[data-theme="light"] .hero-copy h1{color:#294764;text-shadow:0 8px 30px rgba(88,135,185,.13)}
+#lobby[data-theme="light"] .hero-copy>p,#lobby[data-theme="light"] .hero-trust{color:#627e99}
+#lobby[data-theme="light"] .hero-copy .tag{color:#287d83;background:rgba(255,255,255,.58);border-color:rgba(72,161,165,.32)}
+#lobby[data-theme="light"] .hero-actions .secondary{color:#345879;background:rgba(255,255,255,.55);border-color:rgba(95,143,184,.3)}
+#lobby[data-theme="light"] .demo-window{background:rgba(229,241,250,.72);border-color:rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(68,100,139,.2),0 0 55px rgba(75,145,204,.14)}
+#lobby[data-theme="light"] .demo-top{background:rgba(48,76,108,.96)}
+#lobby[data-theme="light"] .demo-body{background:rgba(224,237,248,.86)}
+#lobby[data-theme="light"] .demo-board{background:#dceaf5}
+#lobby[data-theme="light"] .demo-side{background:rgba(255,255,255,.83);border-color:#d1e1ef;color:#35536e}
+#lobby[data-theme="light"] .demo-person{color:#526d86}
+#lobby[data-theme="light"] .demo-chat{color:#536f88;border-color:#d5e3ee}
+#lobby[data-theme="light"] .demo-chat p{background:#e5eff8;color:#405f7c}
+#lobby[data-theme="light"] .demo-chat div{border-color:#d5e3ee;color:#748ca3}
+#lobby[data-theme="light"] .demo-bottom{background:#35516c;color:#edf6ff}
+#lobby[data-theme="light"] .floating-note{background:rgba(225,250,247,.9);color:#267b78;border-color:rgba(64,163,158,.38)}
+#lobby[data-theme="light"] .quick-entry{background:rgba(255,255,255,.57);border-color:rgba(255,255,255,.9);box-shadow:0 20px 60px rgba(73,108,143,.1)}
+#lobby[data-theme="light"] .quick-entry h2,#lobby[data-theme="light"] .section-heading h2{color:#2d4d6b}
+#lobby[data-theme="light"] .quick-entry p,#lobby[data-theme="light"] .section-heading p{color:#7188a0}
+#lobby[data-theme="light"] .quick-card{color:#31516e;background:rgba(255,255,255,.6);border-color:rgba(116,157,191,.24)}
+#lobby[data-theme="light"] .quick-card small{color:#7188a0}
+#lobby[data-theme="light"] .feature-card,#lobby[data-theme="light"] .steps-grid>div,#lobby[data-theme="light"] .faq-section details{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.92);box-shadow:0 14px 40px rgba(68,105,143,.09)}
+#lobby[data-theme="light"] .feature-card h3,#lobby[data-theme="light"] .steps-grid h3,#lobby[data-theme="light"] .faq-section summary{color:#345572}
+#lobby[data-theme="light"] .feature-card p,#lobby[data-theme="light"] .steps-grid p,#lobby[data-theme="light"] .faq-section details p{color:#71869b}
+#lobby[data-theme="light"] .steps-grid b{color:#5d83bf}
+#lobby[data-theme="light"] .lobby-footer{color:#7890a6;border-color:rgba(91,131,166,.2)}
+#lobby[data-theme="light"] .future-class-scene{background:linear-gradient(125deg,rgba(255,255,255,.7),rgba(222,239,250,.72));border-color:rgba(255,255,255,.95);box-shadow:0 24px 70px rgba(65,103,143,.12)}
+#lobby[data-theme="light"] .scene-copy h2{color:#2e4e6c}
+#lobby[data-theme="light"] .scene-copy p{color:#6b839b}
+#lobby[data-theme="light"] .scene-points span{color:#347f81;background:rgba(82,190,182,.1);border-color:rgba(80,166,164,.25)}
+#lobby[data-theme="light"] .class-room{box-shadow:0 28px 65px rgba(70,111,148,.22)}
+#lobby[data-theme="light"] .subpage-card,#lobby[data-theme="light"] .entry{background:rgba(238,247,252,.94);border-color:rgba(255,255,255,.95);color:#2d4c68;box-shadow:0 24px 70px rgba(62,99,137,.18)}
+#lobby[data-theme="light"] .subpage-card .sub,#lobby[data-theme="light"] .entry .sub{color:#6b839b}
+#lobby[data-theme="light"] .field{background:rgba(255,255,255,.8);border-color:#d2e1ed;color:#2d4c68}
+#lobby[data-theme="light"] .label{color:#526f89}
+#lobby[data-theme="light"] .notice{background:rgba(218,237,246,.75);border-color:#d0e3ed;color:#668199}
+#lobby[data-theme="light"] .secondary,#lobby[data-theme="light"] .small-btn{background:rgba(255,255,255,.7);border-color:#d3e2ec;color:#456581}
+#lobby[data-theme="light"] .profile-summary>div,#lobby[data-theme="light"] .profile-stats>.interaction-card{background:rgba(220,237,247,.72);border-color:#d3e2ec}
+#lobby[data-theme="light"] .profile-summary strong,#lobby[data-theme="light"] .profile-stats strong{color:#347d83}
+@keyframes teacherMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes teachPoint{0%,100%{transform:rotate(-35deg)}45%,65%{transform:rotate(-12deg)}}
+@keyframes studentFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes messageDrift{0%,100%{translate:0 0;opacity:.9}50%{translate:0 -7px;opacity:1}}
+@keyframes sparkle{0%,100%{opacity:.35;scale:.7}50%{opacity:1;scale:1.25}}
+@keyframes orbitScene{to{rotate:360deg}}
+@media(max-width:850px){#lobby .future-class-scene{grid-template-columns:1fr;padding:25px;gap:10px}#lobby .scene-copy{text-align:center}#lobby .scene-copy p{margin-inline:auto}#lobby .scene-points{justify-content:center}#lobby .class-illustration{height:300px}}
+@media(max-width:600px){#lobby .topbar-actions{gap:6px}#lobby .theme-switch{padding:8px 9px}#lobby .theme-label{display:none}#lobby .future-class-scene{margin-bottom:45px;padding:19px 13px;border-radius:20px}#lobby .class-illustration{height:235px;transform:scale(.94);transform-origin:center}#lobby .class-room{height:225px}#lobby .room-board{top:17px;height:80px;right:12px}#lobby .teacher-figure{top:112px}#lobby .student{top:143px}#lobby .desk{top:185px}#lobby .scene-laptop{top:160px}#lobby .scene-message{font-size:7px;padding:6px 8px}#lobby .message-b{top:110px}}
+@media(prefers-reduced-motion:reduce){#lobby .reveal-word,#lobby .scroll-reveal{opacity:1;transform:none;filter:none;transition:none}#lobby .class-illustration *{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div id="lobby">
- <header class="topbar"><a class="brand" href="#" onclick="document.getElementById('lobby').scrollTo({top:0,behavior:'smooth'});return false"><div class="brand-mark">م</div><div>مدرسه مجازی<small>یادگیری، ارتباط، پیشرفت</small></div></a><nav class="landing-nav"><a href="#landing-features">امکانات</a><a href="#landing-how">نحوه شروع</a><a href="#landing-faq">پرسش‌ها</a></nav><div class="topbar-actions"><span class="status" id="lobbyStatus">آمادهٔ شروع</span><button class="btn secondary" id="openProfileLogin">ورود به حساب</button></div></header>
+ <header class="topbar"><a class="brand" href="#" onclick="document.getElementById('lobby').scrollTo({top:0,behavior:'smooth'});return false"><div class="brand-mark">م</div><div>مدرسه مجازی<small>یادگیری، ارتباط، پیشرفت</small></div></a><nav class="landing-nav"><a href="#landing-features">امکانات</a><a href="#landing-how">نحوه شروع</a><a href="#landing-faq">پرسش‌ها</a></nav><div class="topbar-actions"><span class="status" id="lobbyStatus">آمادهٔ شروع</span><button class="theme-switch" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته"><span class="theme-icon">☼</span><span class="theme-label">حالت روشن</span></button><button class="btn secondary" id="openProfileLogin">ورود به حساب</button></div></header>
  <main class="landing-main">
   <section class="landing-hero">
    <div class="hero-copy"><span class="tag">✦ کلاس آنلاین، ساده و تعاملی</span><h1>آیندهٔ کلاس درس،<br><span>از همین‌جا آغاز می‌شود</span></h1><p>یک فضای زنده برای یادگیری، همکاری و کشف ایده‌ها؛ جایی که تخته، گفت‌وگو و ابزارهای تدریس در تجربه‌ای یکپارچه کنار هم قرار می‌گیرند.</p><div class="hero-actions"><button class="btn primary" id="heroEnterClass">ورود یا ساخت کلاس <span>←</span></button><a class="btn secondary" href="#landing-features">آشنایی با امکانات</a></div><div class="hero-trust"><span>✓ بدون نصب نرم‌افزار</span><span>✓ سازگار با موبایل و رایانه</span></div></div>
@@ -617,7 +725,25 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 <section class="subpage" id="profileLoginPage" hidden><div class="subpage-card"><button class="small-btn back-home">← بازگشت</button><h2>ورود به پروفایل</h2><form id="profileLoginForm"><label class="label" for="loginStudentName">نام دانش‌آموز</label><input class="field" id="loginStudentName" required placeholder="نام دانش‌آموز"><label class="label" for="loginStudentPassword">رمز عبور</label><input class="field" id="loginStudentPassword" type="password" required placeholder="رمز عبور"><button class="btn primary full" type="submit">ورود</button></form><p class="notice">اعتبارسنجی ورود به اتصال بک‌اند نیاز دارد.</p></div></section>
 <section class="subpage" id="studentProfilePage" hidden><div class="subpage-card profile-wide"><button class="small-btn back-home">← صفحه اصلی</button><h2>پروفایل دانش‌آموز</h2><div class="profile-summary"><div>نام دانش‌آموز<strong id="profileDisplayName">—</strong></div><div>کلاس<strong id="profileDisplayClass">—</strong></div><div>مدرسه<strong id="profileDisplaySchool">—</strong></div></div><div class="profile-stats"><div class="interaction-card">حضورها<strong>—</strong></div><div class="interaction-card">غیبت‌ها<strong>—</strong></div></div><div class="interaction-card"><strong>سوابق حضور و غیاب</strong><p class="muted-line">سوابق واقعی پس از اتصال بک‌اند نمایش داده می‌شود.</p></div><div class="interaction-card"><strong>برنامه کلاسی</strong><div class="schedule-placeholder">جایگاه برنامه کلاسی؛ جزئیات بعداً مشخص می‌شود.</div></div></div></section>
 <section class="subpage" id="classAccessPage" hidden><div class="subpage-card"><button class="small-btn back-home">← بازگشت</button><section class="entry"><h2>ورود به کلاس</h2><p class="sub">برای ساخت کلاس یا ورود به کلاس دیگر، نام نمایشی خود را وارد کنید.</p><label class="label" for="nameInput">نام نمایشی</label><input class="field" id="nameInput" maxlength="30" placeholder="نام شما" autocomplete="name"><button class="btn primary full" id="createBtn">＋ ساخت کلاس جدید</button><div class="separator">یا با کد دعوت وارد شوید</div><label class="label" for="roomInput">کد کلاس</label><div class="join-row"><input class="field" id="roomInput" maxlength="40" placeholder="کد دعوت کلاس"><button class="btn secondary" id="joinBtn">ورود</button></div><div class="notice">اولین نفری که وارد کلاس شود، مدیر آن خواهد بود. فایل‌های تصویری و PDF را می‌توان در فضای ارائه باز کرد و روی آن‌ها نوشت.</div></section></div></section>
- <section class="landing-section" id="landing-features"><div class="section-heading"><span class="eyebrow">امکانات کلاس</span><h2>هر چیزی که برای یک کلاس خوب نیاز دارید</h2><p>ابزارهای اصلی تدریس و ارتباط، کنار هم و در دسترس.</p></div><div class="feature-grid"><article class="feature-card"><span>▤</span><h3>تخته و ارائهٔ هوشمند</h3><p>نمایش تصویر و PDF و نوشتن، علامت‌گذاری و توضیح روی محتوا.</p></article><article class="feature-card"><span>◉</span><h3>ارتباط زنده</h3><p>گفت‌وگوی کلاسی و ارتباط صوتی و تصویری در محیط کلاس.</p></article><article class="feature-card"><span>♧</span><h3>مدیریت دانش‌آموزان</h3><p>مشاهدهٔ اعضا، کنترل دسترسی‌ها و پیگیری حضور و غیاب.</p></article><article class="feature-card"><span>▣</span><h3>اشتراک فایل</h3><p>دسترسی به محتوای به‌اشتراک‌گذاشته‌شده در کلاس و دریافت آن.</p></article><article class="feature-card"><span>✋</span><h3>تعامل در لحظه</h3><p>واکنش سریع، سؤال مستقیم و نظرسنجی برای مشارکت بیشتر.</p></article><article class="feature-card"><span>▱</span><h3>برای موبایل و رایانه</h3><p>چیدمان واکنش‌گرا برای استفاده در صفحه‌های مختلف.</p></article></div></section>
+ <section class="future-class-scene" id="future-class-scene">
+ <div class="scene-copy"><span class="eyebrow">یک کلاس، هزار امکان</span><h2>فقط یک صفحه نیست؛<br><span>یک کلاس زنده است.</span></h2><p>از تخته‌ای که همه با هم روی آن کار می‌کنند تا گفت‌وگو و حضور هم‌کلاسی‌ها؛ همه‌چیز در یک فضای هماهنگ جریان دارد.</p><div class="scene-points"><span>✦ همکاری هم‌زمان</span><span>✦ ارتباط زنده</span><span>✦ ارائه و یادداشت</span></div></div>
+ <div class="class-illustration" aria-label="نمای گرافیکی متحرک از یک کلاس مجازی">
+  <div class="scene-orbit orbit-one"></div><div class="scene-orbit orbit-two"></div>
+  <div class="class-room">
+   <div class="room-window"><i></i><i></i><i></i></div>
+   <div class="room-board"><small>فضای یادگیری مشترک</small><b>ایده‌ها اینجا شکل می‌گیرند</b><span>✦　✎　◇</span></div>
+   <div class="teacher-figure"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-arm"></div></div>
+   <div class="student student-a"><div class="figure-head"></div><div class="figure-body"></div></div>
+   <div class="student student-b"><div class="figure-head"></div><div class="figure-body"></div></div>
+   <div class="student student-c"><div class="figure-head"></div><div class="figure-body"></div></div>
+   <div class="desk desk-a"></div><div class="desk desk-b"></div><div class="desk desk-c"></div>
+   <div class="scene-laptop"><span></span><i></i></div>
+   <div class="scene-message message-a">سؤال خوبی بود!</div><div class="scene-message message-b">✦ پاسخ جدید</div>
+   <div class="scene-spark spark-a">✦</div><div class="scene-spark spark-b">＋</div><div class="scene-spark spark-c">·</div>
+  </div>
+ </div>
+</section>
+<section class="landing-section" id="landing-features"><div class="section-heading"><span class="eyebrow">امکانات کلاس</span><h2>هر چیزی که برای یک کلاس خوب نیاز دارید</h2><p>ابزارهای اصلی تدریس و ارتباط، کنار هم و در دسترس.</p></div><div class="feature-grid"><article class="feature-card"><span>▤</span><h3>تخته و ارائهٔ هوشمند</h3><p>نمایش تصویر و PDF و نوشتن، علامت‌گذاری و توضیح روی محتوا.</p></article><article class="feature-card"><span>◉</span><h3>ارتباط زنده</h3><p>گفت‌وگوی کلاسی و ارتباط صوتی و تصویری در محیط کلاس.</p></article><article class="feature-card"><span>♧</span><h3>مدیریت دانش‌آموزان</h3><p>مشاهدهٔ اعضا، کنترل دسترسی‌ها و پیگیری حضور و غیاب.</p></article><article class="feature-card"><span>▣</span><h3>اشتراک فایل</h3><p>دسترسی به محتوای به‌اشتراک‌گذاشته‌شده در کلاس و دریافت آن.</p></article><article class="feature-card"><span>✋</span><h3>تعامل در لحظه</h3><p>واکنش سریع، سؤال مستقیم و نظرسنجی برای مشارکت بیشتر.</p></article><article class="feature-card"><span>▱</span><h3>برای موبایل و رایانه</h3><p>چیدمان واکنش‌گرا برای استفاده در صفحه‌های مختلف.</p></article></div></section>
  <section class="landing-section how-section" id="landing-how"><div class="section-heading"><span class="eyebrow">شروع آسان</span><h2>در سه قدم وارد کلاس شوید</h2></div><div class="steps-grid"><div><b>۰۱</b><h3>نام خود را وارد کنید</h3><p>برای ورود به کلاس یک نام نمایشی انتخاب کنید.</p></div><div><b>۰۲</b><h3>کلاس را بسازید یا پیدا کنید</h3><p>کلاس جدید بسازید یا کد دعوتی را که دارید وارد کنید.</p></div><div><b>۰۳</b><h3>یادگیری را شروع کنید</h3><p>با معلم و هم‌کلاسی‌ها در فضای کلاس همراه شوید.</p></div></div><div class="center-action"><button class="btn primary" id="howStartClass">ورود به کلاس <span>←</span></button></div></section>
  <section class="landing-section faq-section" id="landing-faq"><div class="section-heading"><span class="eyebrow">پرسش‌های متداول</span><h2>قبل از شروع، این‌ها را بدانید</h2></div><details><summary>برای ورود به کلاس باید برنامه‌ای نصب کنم؟</summary><p>خیر، محیط کلاس در مرورگر باز می‌شود. برای استفاده از میکروفون و دوربین باید اجازهٔ مرورگر را فعال کنید.</p></details><details><summary>چطور به کلاس معلمم وارد شوم؟</summary><p>از بخش «ساخت کلاس یا ورود» نام نمایشی و کد دعوت کلاس را وارد کنید.</p></details><details><summary>چه فایل‌هایی در کلاس قابل ارائه هستند؟</summary><p>تصویر، فایل PDF و محتوای ویدئوییِ پشتیبانی‌شده در فضای ارائه نمایش داده می‌شوند.</p></details></section>
 <footer class="lobby-footer">مدرسه مجازی · محیط تعاملی تدریس آنلاین</footer>
@@ -783,7 +909,31 @@ function drawStroke(ctx,stroke,w,h){if(!stroke.points?.length)return;ctx.save();
 function redrawAnnotations(){const canvas=$("annotationCanvas");if(!canvas)return;const rect=canvas.getBoundingClientRect(),c=canvas.getContext("2d"),dpr=window.devicePixelRatio||1;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,rect.width,rect.height);visibleStrokes().forEach(s=>drawStroke(c,s,rect.width,rect.height))}
 function handleBoardMessage(m){if(m.type==="board_clear"){boardStrokes=[];redrawAnnotations();return}if(m.type==="board_begin"){if(m.stroke){boardStrokes.push(m.stroke);redrawAnnotations()}return}if(m.type==="board_point"){const s=boardStrokes.find(x=>x.id===m.id);if(s){s.points.push({x:m.x,y:m.y});redrawAnnotations()}}}
 function setTool(tool){activeTool=tool;["selectTool","penTool","markerTool","eraserTool"].forEach(id=>$(id).classList.toggle("active",id===({select:"selectTool",pen:"penTool",marker:"markerTool",eraser:"eraserTool"}[tool])));const c=$("annotationCanvas");if(c)c.style.pointerEvents=tool==="select"?"none":"auto"}
-$("selectTool").onclick=()=>setTool("select");$("penTool").onclick=()=>setTool("pen");$("markerTool").onclick=()=>setTool("marker");$("eraserTool").onclick=()=>setTool("eraser");
+$("selectTool").onclick=()=>
+/* Homepage theme preference and scroll-triggered typography */
+(function(){
+ const lobby=document.getElementById("lobby"),toggle=document.getElementById("themeToggle");
+ if(!lobby||!toggle)return;
+ let theme="dark";try{theme=localStorage.getItem("shayan-home-theme")==="light"?"light":"dark"}catch(e){}
+ function applyTheme(next){theme=next;lobby.dataset.theme=theme;const icon=toggle.querySelector(".theme-icon"),label=toggle.querySelector(".theme-label");if(icon)icon.textContent=theme==="dark"?"☼":"☾";if(label)label.textContent=theme==="dark"?"حالت روشن":"حالت تاریک";toggle.setAttribute("aria-label",theme==="dark"?"فعال‌کردن حالت روشن":"فعال‌کردن حالت تاریک");try{localStorage.setItem("shayan-home-theme",theme)}catch(e){}}
+ applyTheme(theme);toggle.addEventListener("click",()=>applyTheme(theme==="dark"?"light":"dark"));
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce){document.querySelectorAll("#lobby .reveal-word").forEach(x=>x.style.opacity="1");return}
+ const textTargets=document.querySelectorAll("#lobby .hero-copy h1,#lobby .hero-copy>p,#lobby .scene-copy h2,#lobby .scene-copy>p,#lobby .section-heading h2,#lobby .section-heading p,#lobby .feature-card h3,#lobby .feature-card p,#lobby .steps-grid h3,#lobby .steps-grid p");
+ textTargets.forEach(el=>{
+  if(el.dataset.wordReady)return;el.dataset.wordReady="1";
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{const parts=node.nodeValue.split(/(\s+)/);const frag=document.createDocumentFragment();let n=0;parts.forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.append(document.createTextNode(part));return}const span=document.createElement("span");span.className="reveal-word";span.textContent=part;span.style.transitionDelay=Math.min(n*42,650)+"ms";n++;frag.append(span)});node.parentNode.replaceChild(frag,node)});
+ });
+ const revealTargets=document.querySelectorAll("#lobby .landing-section,#lobby .future-class-scene,#lobby .quick-entry,#lobby .feature-card,#lobby .steps-grid>div,#lobby .faq-section details");
+ if("IntersectionObserver"in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible","is-revealed");observer.unobserve(entry.target)}}),{root:lobby,threshold:.13,rootMargin:"0px 0px -5% 0px"});
+  revealTargets.forEach(el=>{el.classList.add("scroll-reveal");observer.observe(el)});
+  document.querySelectorAll("#lobby .reveal-word").forEach(el=>{const parent=el.closest(".hero-copy,.scene-copy,.section-heading,.feature-card,.steps-grid>div");if(parent&&!parent.classList.contains("scroll-reveal"))parent.classList.add("is-revealed")});
+ }else document.querySelectorAll("#lobby .scroll-reveal,#lobby .reveal-word").forEach(el=>el.classList.add("is-visible","is-revealed"));
+})();
+
+setTool("select");$("penTool").onclick=()=>setTool("pen");$("markerTool").onclick=()=>setTool("marker");$("eraserTool").onclick=()=>setTool("eraser");
 function annotationPoint(e){const r=$("annotationCanvas").getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
 function endStroke(){if(!drawing||!currentStroke)return;drawing=false;socketSend({type:"board_end",id:currentStroke.id});currentStroke=null}
 $("presentation").addEventListener("pointerdown",e=>{if((!isTeacher&&!participants.get(myId)?.permissions?.board_write)||activeTool==="select"||!activeFile||!["image","pdf","board"].includes(activeFile.kind))return;const canvas=$("annotationCanvas");if(!canvas||!canvas.contains(e.target))return;e.preventDefault();drawing=true;const pt=annotationPoint(e),ctx=canvas.getContext("2d"),ctxRect=canvas.getBoundingClientRect();const id=(currentContext()+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).slice(0,60);currentStroke={id,color:activeTool==="marker"?"#f2dc55":$("penColor").value||"#e64e79",width:activeTool==="marker"?Math.max(10,Number($("penWidth").value)*3):activeTool==="eraser"?Math.max(14,Number($("penWidth").value)*3):Number($("penWidth").value),erase:activeTool==="eraser",points:[pt]};boardStrokes.push(currentStroke);socketSend({type:"board_begin",stroke:currentStroke});drawStroke(ctx,currentStroke,ctxRect.width,ctxRect.height);$("annotationCanvas").setPointerCapture(e.pointerId)});
