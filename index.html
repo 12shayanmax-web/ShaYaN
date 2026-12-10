@@ -220,6 +220,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
  #room .stage-actions .tool-btn{font-size:9px;padding:6px 7px}
 }
 
+
+/* Compact translucent chat popover */
+#room .side.chat-open{display:grid;position:fixed;z-index:45;right:50%;left:auto;top:auto;bottom:76px;transform:translateX(50%);width:min(390px,calc(100vw - 24px));height:176px;min-height:0;max-height:calc(100dvh - 150px);grid-template-rows:minmax(0,1fr);background:rgba(248,251,255,.82);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);border:1px solid rgba(255,255,255,.72);border-radius:16px;box-shadow:0 12px 38px #152a4028;overflow:hidden}
+#room .side.chat-open .gallery,#room .side.chat-open .side-tabs{display:none!important}
+#room .side.chat-open .side-content{display:grid;min-height:0;overflow:hidden;padding:0}
+#room .side.chat-open .panel{min-height:0;overflow:hidden}
+#room .side.chat-open .chat-list{min-height:0;overflow:auto;padding:8px 11px;background:transparent}
+#room .side.chat-open .chat-form{padding:7px 9px;background:rgba(255,255,255,.55);border-top:1px solid #dce5ef}
+#room .side.chat-open .chat-msg{background:rgba(255,255,255,.62)}
+#room .side.chat-open .chat-form input{background:rgba(255,255,255,.86)}
+@media(max-width:680px){
+ #room .side.chat-open{right:12px;left:12px;bottom:72px;transform:none;width:auto;height:160px}
+}
+
 </style>
 </head>
 <body>
@@ -370,8 +384,8 @@ $("muteVideo").onclick=()=>{const v=$("sharedVideo");if(v){v.muted=!v.muted;$("m
 $("copyInvite").onclick=async()=>{const link=location.origin+"/?room="+encodeURIComponent(roomId);try{await navigator.clipboard.writeText(link);toast("لینک دعوت کپی شد.")}catch(e){toast(link)}};
 $("fullScreenBtn").onclick=()=>{const el=$("presentation");if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};document.addEventListener("fullscreenchange",()=>requestAnimationFrame(()=>{if(activeFile?.kind==="pdf")renderPdfPage(pdfPage,false);else if(activeFile?.kind==="image"){const img=$("docWrap").querySelector("img");if(img?.naturalWidth)setDocSize(img.naturalWidth,img.naturalHeight);setupAnnotationCanvas()}else setupAnnotationCanvas()}));
 document.querySelectorAll(".side-tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".side-tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(innerWidth<=680)$("sidePanel").classList.add("mobile-open")}));$("anonymousInboxToggle").onclick=()=>document.querySelector('[data-tab="interactPanel"]').click();
-$("chatToggle").onclick=()=>{if(innerWidth<=680)$("sidePanel").classList.toggle("mobile-open");document.querySelector('[data-tab="chatPanel"]').click()};
-$("mobilePanelToggle").onclick=()=>{const open=$("sidePanel").classList.toggle("mobile-open");$("panelScrim").hidden=!open;};$("panelScrim").onclick=()=>{$("sidePanel").classList.remove("mobile-open");$("panelScrim").hidden=true;};
+$("chatToggle").onclick=()=>{const side=$("sidePanel");const opening=!side.classList.contains("chat-open");side.classList.remove("mobile-open");$("panelScrim").hidden=true;document.querySelectorAll(".side-tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab==="chatPanel"));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id==="chatPanel"));side.classList.toggle("chat-open",opening)};
+$("mobilePanelToggle").onclick=()=>{const side=$("sidePanel");side.classList.remove("chat-open");const open=side.classList.toggle("mobile-open");$("panelScrim").hidden=!open;};$("panelScrim").onclick=()=>{$("sidePanel").classList.remove("mobile-open","chat-open");$("panelScrim").hidden=true;};
 $("showFilesPanel").onclick=()=>{$("filesModal").hidden=false};$("closeFilesPanel").onclick=()=>{$("filesModal").hidden=true};$("filesModal").addEventListener("click",e=>{if(e.target===$("filesModal"))$("filesModal").hidden=true});
 $("applyAllPermissions").onclick=()=>{if(!isTeacher)return;const students=[...participants.values()].filter(p=>p.role!=="teacher");if(!students.length)return toast("دانش‌آموزی برای اعمال مجوز وجود ندارد.");const keys=["microphone","camera","board_write","file_upload","screen_share","chat","raise_hand"];const allEnabled=students.every(p=>keys.every(k=>!!p.permissions?.[k]));const allowed=!allEnabled;students.forEach(p=>keys.forEach(permission=>socketSend({type:"permission_set",target_id:p.id,permission,allowed})));toast(allowed?"همه مجوزها برای دانش‌آموزان فعال شد.":"همه مجوزها برای دانش‌آموزان غیرفعال شد.")};
 $("raiseHandBtn").onclick=()=>{if(sendClassEvent({type:"raise-hand",name:myName}))toast("درخواست اجازه صحبت برای معلم ارسال شد.")};
