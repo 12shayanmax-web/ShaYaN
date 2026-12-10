@@ -174,6 +174,52 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 .lobby-footer{padding:24px;text-align:center;border-top:1px solid #ffffff12;color:#71829a;font-size:10px}
 @media(max-width:850px){.landing-hero{grid-template-columns:1fr;gap:20px;padding:48px 0}.hero-copy{text-align:center}.hero-copy>p{margin:auto}.hero-actions,.hero-trust{justify-content:center}.hero-visual{width:min(650px,100%);margin:auto}.quick-entry{grid-template-columns:1fr}.quick-entry>div:first-child{text-align:center}.landing-nav{gap:16px;margin-inline-end:15px}}
 @media(max-width:600px){.topbar{height:auto;min-height:66px;padding:10px 4%;flex-wrap:wrap;gap:9px}.brand-mark{width:37px;height:37px}.landing-nav{order:3;width:100%;justify-content:center;margin:0;padding:8px 0 2px;border-top:1px solid #ffffff10}.landing-nav a{font-size:10px}.topbar-actions{margin-right:auto;gap:8px}.topbar-actions .status{display:none}.topbar-actions .btn{font-size:9px;padding:8px 11px}.landing-hero{padding:38px 0 35px;min-height:0}.hero-copy h1{font-size:40px}.hero-copy>p{font-size:12px}.hero-actions .btn{font-size:10px}.demo-window{transform:none}.demo-body{grid-template-columns:minmax(0,1fr) 112px;min-height:230px;padding:8px;gap:7px}.demo-side{padding:7px}.demo-person{font-size:7px}.demo-bottom{gap:8px;font-size:7px}.floating-note{right:4px;font-size:8px}.quick-entry{padding:20px 14px;margin-bottom:45px}.quick-entry-actions{grid-template-columns:1fr}.quick-entry h2{font-size:21px}.feature-grid{grid-template-columns:1fr 1fr;gap:9px}.feature-card{padding:15px;min-height:150px}.feature-card h3{font-size:11px}.feature-card p{font-size:9px}.landing-section{padding-bottom:48px}.steps-grid{grid-template-columns:1fr;gap:9px}.steps-grid>div{padding:17px}.section-heading h2{font-size:22px}}
+
+/* Active classroom layout: adapted from classroom-room-prototype.html */
+#room{--text:#243447;--muted:#738194;--line:#dce3ea;--blue:#2878d0;--surface:#fff;--surface2:#f4f7fa;--surface3:#e8eef4;--shadow:0 14px 40px #152a401f;background:#edf1f5;color:#243447}
+#room .room-head{background:#14263b;color:#fff;border-bottom:1px solid #263d55}
+#room .room-meta{color:#d0dbe7}
+#room .room-code{color:#f3f7fb;background:#ffffff12;border-color:#ffffff25}
+#room .small-btn,#room .tool-btn{background:#fff;color:#29425c;border:1px solid #d5dee7}
+#room .small-btn:hover,#room .tool-btn:hover{background:#eaf2fa}
+#room .workspace{display:block;position:relative;min-height:0;padding:12px 16px 14px;overflow:hidden;background:#edf1f5}
+#room .stage{height:100%;grid-template-rows:40px minmax(0,1fr) 30px;gap:8px}
+#room .stage-title{color:#30445a}
+#room .presentation{background:#fff;border:1px solid #dce3ea;border-radius:14px;box-shadow:0 8px 26px #152a4010}
+#room .presentation-empty{color:#718194}
+#room .presentation-empty strong{color:#263d55}
+#room .presentation-empty span{color:#718194}
+#room .empty-icon{background:#e8f1fb;border-color:#d4e5f7}
+#room .side{display:none;position:fixed;z-index:42;right:14px;top:76px;bottom:80px;width:min(370px,calc(100vw - 28px));height:auto;grid-template-rows:42px minmax(0,1fr);background:#fff;border:1px solid #dce3ea;border-radius:16px;box-shadow:0 18px 55px #152a4040;color:#243447}
+#room .side.has-gallery{grid-template-rows:150px 42px minmax(0,1fr)}
+#room .side.mobile-open{display:grid}
+#room .side-tabs{border-bottom:1px solid #e0e6ed}
+#room .side-tabs button{color:#6e7d8f}
+#room .side-tabs button.active{color:#1e5d9c;border-bottom-color:#2878d0;background:#f3f8fd}
+#room .chat-msg,#room .file-row,#room .person-row,#room .interaction-card{background:#f7f9fb;border-color:#e0e6ed;color:#26394d}
+#room .chat-text{color:#26394d}
+#room .chat-author{color:#2878d0}
+#room .chat-form{border-color:#e0e6ed}
+#room .chat-form input,#room .interaction-input,#room .person-tools{background:#f8fafc;border-color:#dce3ea;color:#243447}
+#room .chat-form button{background:#2878d0;color:white}
+#room .panel-head{color:#29425c;border-color:#e0e6ed}
+#room .panel-note,#room .muted-line,#room .file-meta{color:#738194}
+#room .toolbar{background:#14263b;border-color:#263d55}
+#room .control{background:#1d344d;border-color:#36516d;color:#fff}
+#room .control.active{background:#2878d0;border-color:#2878d0}
+#room .control.danger{background:#8c3d50;border-color:#a85a6a}
+#room .drawer-toggle{display:flex;align-items:center;gap:6px}
+#room .panel-scrim{position:fixed;z-index:39;inset:62px 0 66px;background:#10243a55;backdrop-filter:blur(2px)}
+@media(max-width:680px){
+ #room .workspace{padding:9px}
+ #room .stage{grid-template-rows:auto minmax(0,1fr) 28px;gap:6px}
+ #room .side{right:9px;left:9px;top:auto;bottom:74px;width:auto;height:min(70dvh,520px)}
+ #room .side.has-gallery{grid-template-rows:115px 38px minmax(0,1fr)}
+ #room .drawer-toggle{display:flex}
+ #room .stage-actions{gap:4px}
+ #room .stage-actions .tool-btn{font-size:9px;padding:6px 7px}
+}
+
 </style>
 </head>
 <body>
@@ -196,7 +242,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 <footer class="lobby-footer">مدرسه مجازی · محیط تعاملی تدریس آنلاین</footer>
 </div>
 <div id="room" hidden>
- <header class="room-head"><div class="room-ident"><div class="brand-mark">م</div><div style="min-width:0"><div class="room-name" id="roomTitle">کلاس آنلاین</div><div class="room-meta" id="roleLabel">در حال اتصال...</div></div></div><div class="head-actions"><span class="room-code" id="roomCode">---</span><button class="small-btn" id="copyInvite">🔗 دعوت</button><button class="small-btn drawer-toggle" id="mobilePanelToggle">پنل‌ها</button></div></header>
+ <header class="room-head"><div class="room-ident"><div class="brand-mark">م</div><div style="min-width:0"><div class="room-name" id="roomTitle">کلاس آنلاین</div><div class="room-meta" id="roleLabel">در حال اتصال...</div></div></div><div class="head-actions"><span class="room-code" id="roomCode">---</span><button class="small-btn" id="copyInvite">🔗 دعوت</button><button class="small-btn drawer-toggle" id="mobilePanelToggle" aria-label="باز کردن پنل‌ها">☰ پنل‌ها</button></div></header>
  <div class="workspace">
   <main class="stage">
    <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><div class="stage-actions"><button class="tool-btn" id="anonymousInboxToggle" hidden>سؤال‌های ناشناس <span id="anonymousQuestionCount">۰</span></button><button class="tool-btn" id="blankBoardBtn">▢ تخته سفید</button><button class="tool-btn" id="openFiles">＋ افزودن محتوا</button><button class="tool-btn" id="showFilesPanel">فایل‌های کلاس</button><button class="tool-btn" id="fullScreenBtn">⛶</button></div></div>
@@ -232,6 +278,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
    </div>
   </aside>
  </div>
+ <div class="panel-scrim" id="panelScrim" hidden></div>
  <footer class="toolbar">
   <button class="control" id="micBtn" disabled title="میکروفون"><span class="ico">🎙</span><span class="txt">میکروفون</span></button>
   <button class="control" id="cameraBtn" disabled title="دوربین"><span class="ico">📷</span><span class="txt">دوربین</span></button>
@@ -324,7 +371,7 @@ $("copyInvite").onclick=async()=>{const link=location.origin+"/?room="+encodeURI
 $("fullScreenBtn").onclick=()=>{const el=$("presentation");if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};document.addEventListener("fullscreenchange",()=>requestAnimationFrame(()=>{if(activeFile?.kind==="pdf")renderPdfPage(pdfPage,false);else if(activeFile?.kind==="image"){const img=$("docWrap").querySelector("img");if(img?.naturalWidth)setDocSize(img.naturalWidth,img.naturalHeight);setupAnnotationCanvas()}else setupAnnotationCanvas()}));
 document.querySelectorAll(".side-tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".side-tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(innerWidth<=680)$("sidePanel").classList.add("mobile-open")}));$("anonymousInboxToggle").onclick=()=>document.querySelector('[data-tab="interactPanel"]').click();
 $("chatToggle").onclick=()=>{if(innerWidth<=680)$("sidePanel").classList.toggle("mobile-open");document.querySelector('[data-tab="chatPanel"]').click()};
-$("mobilePanelToggle").onclick=()=>$("sidePanel").classList.toggle("mobile-open");
+$("mobilePanelToggle").onclick=()=>{const open=$("sidePanel").classList.toggle("mobile-open");$("panelScrim").hidden=!open;};$("panelScrim").onclick=()=>{$("sidePanel").classList.remove("mobile-open");$("panelScrim").hidden=true;};
 $("showFilesPanel").onclick=()=>{$("filesModal").hidden=false};$("closeFilesPanel").onclick=()=>{$("filesModal").hidden=true};$("filesModal").addEventListener("click",e=>{if(e.target===$("filesModal"))$("filesModal").hidden=true});
 $("applyAllPermissions").onclick=()=>{if(!isTeacher)return;const students=[...participants.values()].filter(p=>p.role!=="teacher");if(!students.length)return toast("دانش‌آموزی برای اعمال مجوز وجود ندارد.");const keys=["microphone","camera","board_write","file_upload","screen_share","chat","raise_hand"];const allEnabled=students.every(p=>keys.every(k=>!!p.permissions?.[k]));const allowed=!allEnabled;students.forEach(p=>keys.forEach(permission=>socketSend({type:"permission_set",target_id:p.id,permission,allowed})));toast(allowed?"همه مجوزها برای دانش‌آموزان فعال شد.":"همه مجوزها برای دانش‌آموزان غیرفعال شد.")};
 $("raiseHandBtn").onclick=()=>{if(sendClassEvent({type:"raise-hand",name:myName}))toast("درخواست اجازه صحبت برای معلم ارسال شد.")};
