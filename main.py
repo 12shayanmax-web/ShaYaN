@@ -515,7 +515,8 @@ async def classroom_socket(
                 "id": cid,
                 "name": item["name"],
                 "role": item["role"],
-                "can_publish": item["can_publish"]
+                "can_publish": item["can_publish"],
+                "permissions": item.get("permissions", {})
             }
 
             for cid, item in clients.items()
@@ -1012,6 +1013,12 @@ async def classroom_socket(
                                 ][new_owner_id]
 
                                 new_owner["role"] = "teacher"
+                                new_owner["can_publish"] = True
+                                new_owner["permissions"] = {
+                                    "microphone": True, "camera": True,
+                                    "board_write": True, "file_upload": True,
+                                    "screen_share": True, "chat": True, "raise_hand": True
+                                }
 
                                 current_room["owner"] = (
                                     new_owner_id
