@@ -436,7 +436,9 @@ async def classroom_socket(
                 "owner": None,
                 "board": [],
                 "files": {},
-                "chat_history": []
+                "chat_history": [],
+                "active_presentation": {"type": "board"},
+                "attendance": {}
             }
 
             rooms[room_id] = room
@@ -479,6 +481,15 @@ async def classroom_socket(
             "session_key": session_key,
             "role": role,
             "can_publish": can_publish,
+            "permissions": {
+                "microphone": role == "teacher",
+                "camera": role == "teacher",
+                "board_write": role == "teacher",
+                "file_upload": role == "teacher",
+                "screen_share": role == "teacher",
+                "chat": True,
+                "raise_hand": True
+            },
             "last_chat": 0
         }
 
@@ -487,7 +498,8 @@ async def classroom_socket(
                 "id": cid,
                 "name": item["name"],
                 "role": item["role"],
-                "can_publish": item["can_publish"]
+                "can_publish": item["can_publish"],
+                "permissions": item.get("permissions", {})
             }
 
             for cid, item in clients.items()
@@ -522,7 +534,9 @@ async def classroom_socket(
             "files": [
                 public_file(fid, item)
                 for fid, item in room["files"].items()
-            ]
+            ],
+            "active_presentation": room.get("active_presentation"),
+            "attendance": room.get("attendance", {})
         }
 
     # ----------------------------------------------
@@ -602,6 +616,9 @@ async def classroom_socket(
 
             elif kind == "chat":
 
+                if not (client["role"] == "teacher" or client.get("permissions", {}).get("chat", True)):
+                    await safe_send(websocket, {"type": "error", "message": "اجازه ارسال پیام ندارید."})
+                    continue
                 text = str(
                     message.get("text", "")
                 ).strip()
@@ -665,9 +682,60 @@ async def classroom_socket(
             # BOARD: BEGIN STROKE
             # --------------------------------------
 
+            elif kind == "permission_set":
+                if client["role"] != "teacher":
+                    await safe_send(websocket, {"type": "error", "message": "فقط مدرس می‌تواند مجوزها را تغییر دهد."})
+                    continue
+                target_id = str(message.get("target_id", ""))
+                permission = str(message.get("permission", ""))
+                allowed = bool(message.get("allowed"))
+                if permission not in {"microphone", "camera", "board_write", "file_upload", "screen_share", "chat", "raise_hand"}:
+                    continue
+                target = room["clients"].get(target_id)
+                if not target or target.get("role") == "teacher":
+                    continue
+                target.setdefault("permissions", {})[permission] = allowed
+                if permission in {"microphone", "camera", "screen_share"}:
+                    target["can_publish"] = any(target["permissions"].get(k, False) for k in ("microphone", "camera", "screen_share"))
+                update = {"type": "permission_update", "id": target_id, "permission": permission, "allowed": allowed, "permissions": target["permissions"], "can_publish": target["can_publish"]}
+                await broadcast(room, update)
+                await safe_send(target["ws"], update)
+
+            elif kind == "presentation_set":
+                if client["role"] != "teacher":
+                    continue
+                presentation = message.get("presentation")
+                if not isinstance(presentation, dict):
+                    continue
+                ptype = presentation.get("type")
+                if ptype not in {"board", "file", "page"}:
+                    continue
+                if ptype == "file" and presentation.get("file_id") not in room["files"]:
+                    continue
+                if ptype == "page":
+                    current = room.get("active_presentation") or {}
+                    if current.get("type") != "file" or current.get("kind") != "pdf":
+                        continue
+                    presentation = {**current, "page": max(1, min(500, int(presentation.get("page", 1))))}
+                room["active_presentation"] = presentation
+                await broadcast(room, {"type": "presentation_update", "presentation": presentation})
+
+            elif kind == "attendance_mark":
+                if client["role"] != "teacher":
+                    continue
+                target_id = str(message.get("target_id", ""))
+                status = str(message.get("status", ""))
+                if status not in {"present", "absent"} or target_id not in room["clients"]:
+                    continue
+                day = time.strftime("%Y-%m-%d")
+                room.setdefault("attendance", {}).setdefault(day, {})[target_id] = {
+                    "name": room["clients"][target_id]["name"], "status": status
+                }
+                await broadcast(room, {"type": "attendance_update", "date": day, "records": room["attendance"][day]})
+
             elif kind == "board_begin":
 
-                if client["role"] != "teacher":
+                if not (client["role"] == "teacher" or client.get("permissions", {}).get("board_write", False)):
 
                     await safe_send(
                         websocket,
@@ -776,7 +844,7 @@ async def classroom_socket(
 
             elif kind == "board_point":
 
-                if client["role"] != "teacher":
+                if not (client["role"] == "teacher" or client.get("permissions", {}).get("board_write", False)):
                     continue
 
                 stroke_id = str(
@@ -832,7 +900,7 @@ async def classroom_socket(
 
             elif kind == "board_end":
 
-                if client["role"] != "teacher":
+                if not (client["role"] == "teacher" or client.get("permissions", {}).get("board_write", False)):
                     continue
 
                 await broadcast(
@@ -850,7 +918,7 @@ async def classroom_socket(
 
             elif kind == "board_clear":
 
-                if client["role"] != "teacher":
+                if not (client["role"] == "teacher" or client.get("permissions", {}).get("board_write", False)):
                     continue
 
                 room["board"].clear()
@@ -1043,6 +1111,8 @@ async def upload_class_file(
             )
 
         client_id, client = authenticated
+        if not (client["role"] == "teacher" or client.get("permissions", {}).get("file_upload", False)):
+            raise HTTPException(status_code=403, detail="مدرس هنوز اجازه بارگذاری فایل نداده است.")
 
         if len(room["files"]) >= MAX_FILES_PER_ROOM:
 
@@ -1152,7 +1222,7 @@ async def upload_class_file(
 
         room = rooms.get(room_id)
 
-        if not room or client_id not in room["clients"]:
+        if not room or client_id not in room["clients"] or not (room["clients"][client_id]["role"] == "teacher" or room["clients"][client_id].get("permissions", {}).get("file_upload", False)):
 
             destination.unlink(missing_ok=True)
 
@@ -1256,3 +1326,34 @@ async def download_class_file(
 # ENs
 # ==================================================
 
+
+
+# ==================================================
+# ATTENDANCE REPORT (CSV compatible with Excel)
+# ==================================================
+from fastapi.responses import StreamingResponse
+import csv
+import io
+
+@app.get("/api/attendance/{room_id}")
+async def attendance_report(room_id: str, x_session_key: str = Header(default="", alias="X-Session-Key")):
+    if not valid_room_id(room_id):
+        raise HTTPException(status_code=400, detail="شناسه کلاس نامعتبر است.")
+    async with room_lock:
+        room = rooms.get(room_id)
+        auth = authenticate(room_id, x_session_key)
+        if not room or not auth or auth[1]["role"] != "teacher":
+            raise HTTPException(status_code=403, detail="فقط مدرس می‌تواند گزارش حضور را دریافت کند.")
+        return {"attendance": room.get("attendance", {}), "participants": [{"id": cid, "name": c["name"]} for cid, c in room["clients"].items()]}
+
+@app.get("/api/attendance/{room_id}/export.csv")
+async def attendance_export_csv(room_id: str, x_session_key: str = Header(default="", alias="X-Session-Key")):
+    data = await attendance_report(room_id, x_session_key)
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["date", "student", "status"])
+    for day, records in data["attendance"].items():
+        for record in records.values():
+            writer.writerow([day, record.get("name", ""), "present" if record.get("status") == "present" else "absent"])
+    content = "\ufeff" + output.getvalue()
+    return StreamingResponse(iter([content]), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": 'attachment; filename="attendance-report.csv"'})
