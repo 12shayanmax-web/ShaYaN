@@ -48,6 +48,61 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;background:#1a2942;border:1px solid #ffffff25;color:#fff;padding:12px 18px;border-radius:13px;box-shadow:0 14px 40px #0008;font-size:12px;max-width:min(90vw,520px);text-align:center}
 @media(max-width:900px){.lobby{grid-template-columns:1fr;max-width:650px;padding:42px 0}.hero{text-align:center}.hero p{margin:auto}.feature-list{justify-content:center}.class-layout{grid-template-columns:1fr}.sidebar{max-height:360px;min-height:260px}.sidebar.closed{display:none}.video-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
 @media(max-width:560px){.topbar{height:66px;padding:0 15px}.brand-mark{width:39px;height:39px}.server-status{font-size:10px}.lobby{width:90%;padding:32px 0}.hero h1{font-size:39px;letter-spacing:-1px}.hero p{font-size:13px}.entry{border-radius:22px;padding:20px}.meeting-header{height:65px;padding:0 11px}.meeting-header .brand-mark{width:36px;height:36px}.room-title{font-size:12px}.room-subtitle{font-size:9px}.header-actions{gap:5px}.header-actions .btn{padding:9px 10px;font-size:10px}.room-code{font-size:10px;padding:8px}.class-layout{padding:12px 10px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.person-tile{min-height:130px;border-radius:14px}.person-avatar{width:52px;height:52px;border-radius:18px}.person-info{font-size:9px;bottom:6px;right:6px;left:6px;padding:6px 7px}.toolbar{gap:7px;padding:10px 8px 16px}.control{padding:10px 11px;font-size:11px;min-height:42px}.control-label{font-size:10px}.sidebar{min-height:250px}.board-area{height:260px}}
+
+/* Modern landing experience */
+:root{--landing-ink:#243451;--landing-muted:#71809a;--landing-blue:#6686d9;--landing-teal:#68c8c0;--landing-lilac:#a7a5e8}
+body{background:radial-gradient(ellipse at 12% 18%,#e0f0f3 0,transparent 36%),radial-gradient(ellipse at 88% 12%,#e9e9fb 0,transparent 35%),linear-gradient(135deg,#f7fafc,#f0f5fa 55%,#f7f5fb);color:var(--landing-ink)}
+.topbar{height:76px;background:#ffffffa8;border-bottom:1px solid #dfe8ef;backdrop-filter:blur(20px);padding-inline:clamp(18px,6vw,92px)}
+.brand{color:#273b58}.brand-mark{background:linear-gradient(145deg,#8bd8d0,#91a8e9);color:#18314a;box-shadow:0 10px 28px #79bfc033}
+.brand small{color:#7b8ba2}.server-status{color:#399b8c}
+.lobby{width:min(1200px,90%);min-height:calc(100vh - 142px);display:flex;flex-direction:column;justify-content:center;gap:40px;padding:58px 0 42px}
+.landing-hero{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(28px,6vw,86px)}
+.landing-copy{position:relative;z-index:2}
+.landing-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border:1px solid #d6e7e9;background:#ffffffa8;border-radius:999px;color:#527c82;font-size:12px;font-weight:700;box-shadow:0 5px 20px #587f8b0b}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#65bcb1;box-shadow:0 0 0 5px #65bcb122}
+.landing-copy h1{font-size:clamp(44px,6.1vw,76px);line-height:1.35;letter-spacing:-2.3px;font-weight:900;color:#273b58;margin:23px 0 15px}
+.landing-copy h1 span{background:linear-gradient(95deg,#4f91a0,#7187d2 60%,#9694d7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.landing-description{max-width:570px;color:#71809a;font-size:15px;line-height:2.35;margin:0}
+.landing-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:31px}
+.landing-action{min-width:205px;display:flex;align-items:center;gap:12px;text-align:right;padding:13px 15px;border-radius:18px;border:1px solid #dce6ee;background:#ffffffc9;color:#2d4260;box-shadow:0 9px 26px #4c68800d;transition:transform .28s,box-shadow .28s,border-color .28s;animation:softRise .7s both}
+.landing-action:nth-child(2){animation-delay:.12s}
+.landing-action:hover{transform:translateY(-4px);box-shadow:0 16px 34px #4c68801b;border-color:#a9c8d0}
+.action-create{background:linear-gradient(120deg,#e1f4f1,#e8edfb);border-color:#cfe6e5}
+.action-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffffb8;color:#4f8e91;font-size:23px}
+.landing-action strong,.landing-action small{display:block}.landing-action strong{font-size:14px}.landing-action small{font-size:10px;color:#8290a5;margin-top:3px;font-weight:500}.action-arrow{margin-right:auto;color:#8da2b6;font-size:18px}
+.landing-trust{margin-top:22px;color:#8795a8;font-size:11px}.landing-trust span{color:#6ebbb2;margin-left:5px}
+.landing-art{min-height:390px;position:relative;display:grid;place-items:center;isolation:isolate}
+.art-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#b8e3df9c 0,#cdd8f29c 42%,#e9eaf7 66%,transparent 72%);filter:blur(7px);animation:breathe 6s ease-in-out infinite}
+.orbit{position:absolute;border:1px solid #9bb9cb80;border-radius:50%;transform:rotate(-25deg);animation:orbitDrift 18s linear infinite}
+.orbit-one{width:350px;height:190px}.orbit-two{width:270px;height:360px;transform:rotate(48deg);border-color:#b1b2dc80;animation-direction:reverse}
+.art-core{position:relative;width:158px;height:158px;border-radius:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#ffffffed,#e9f4f5);border:1px solid #ffffff;box-shadow:0 28px 75px #6689a32b, inset 0 1px 0 #fff;transform:rotate(-5deg);animation:floatSoft 5s ease-in-out infinite}
+.core-symbol{width:67px;height:67px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(145deg,#9bd9d0,#9baee8);color:#24445a;font-size:34px;font-weight:900;box-shadow:0 10px 26px #7caeb633}
+.core-caption{font-size:8px;letter-spacing:2px;color:#8b9caf;margin-top:13px;direction:ltr}
+.float-card{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #ffffff;background:#ffffffc9;border-radius:16px;box-shadow:0 13px 36px #607b941b;backdrop-filter:blur(12px);animation:floatSoft 5.5s ease-in-out infinite}
+.float-card b,.float-card small{display:block}.float-card b{font-size:11px;color:#405572}.float-card small{font-size:9px;color:#91a0b2;margin-top:3px}.float-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:#e4f3f0;color:#5a9e99;font-size:17px}
+.float-card-top{top:48px;right:2px}.float-card-bottom{bottom:42px;left:0;animation-delay:-2.5s}.art-spark{position:absolute;color:#83b9b8;animation:sparkle 3s ease-in-out infinite}.spark-one{top:38px;left:24%}.spark-two{right:12%;bottom:55px;animation-delay:1s}.spark-three{left:16%;top:45%;font-size:34px;color:#a6a6d9}
+.landing-features{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid #dce6ed}
+.landing-feature{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #e0e9ef;border-radius:999px;background:#ffffff75;color:#77879b;font-size:11px}.landing-feature span{color:#6ba9a6;font-size:15px}
+.lobby-footer{background:#ffffff80;border-top:1px solid #e0e8ee;color:#8b99aa;font-size:11px;padding:17px}.lobby-footer span{color:#9bc5c1;margin:0 5px}
+.entry-overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:#1d304b55;backdrop-filter:blur(12px);animation:fadeIn .2s ease}
+.entry-overlay[hidden]{display:none!important}
+.entry-dialog{width:min(440px,100%);position:relative;background:linear-gradient(145deg,#ffffff,#f3f8fa);border:1px solid #ffffff;border-radius:27px;padding:32px;box-shadow:0 28px 90px #273c5b35;color:#2b405e;animation:dialogIn .3s cubic-bezier(.2,.8,.2,1)}
+.entry-dialog:before{content:none}.entry-dialog h2{color:#2c4260;font-size:23px;margin:12px 0 4px}.entry-dialog .sub{color:#8190a4;font-size:12px;line-height:1.9;margin:0 0 20px}
+.dialog-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#b6e4dd,#b9c5ed);color:#35536b;font-size:23px;font-weight:900}
+.entry-close{position:absolute;left:17px;top:16px;width:34px;height:34px;border:1px solid #e2eaf0;border-radius:11px;background:#f7fafc;color:#71839a;font-size:23px;line-height:1}
+.entry-dialog .field-label{color:#536b86}.entry-dialog .field{background:#f8fbfc;border-color:#dce7ec;color:#2b405e}.entry-dialog .field::placeholder{color:#a1afbd}.entry-dialog .field:focus{border-color:#83b9bd;box-shadow:0 0 0 3px #83b9bd24}
+.entry-dialog .primary{background:linear-gradient(105deg,#70bdb5,#8197d8);box-shadow:0 10px 25px #77aeb42e;color:#fff}.entry-dialog .secondary{background:#eef4f7;border-color:#dce6ed;color:#48617c}.entry-dialog .notice{background:#f0f6f7;border-color:#e0eaed;color:#8092a4}
+@keyframes softRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes breathe{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+@keyframes floatSoft{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes orbitDrift{from{rotate:0deg}to{rotate:360deg}}
+@keyframes sparkle{0%,100%{opacity:.35;scale:.8}50%{opacity:1;scale:1.2}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes dialogIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:850px){.landing-hero{grid-template-columns:1fr;gap:15px}.landing-copy{text-align:center}.landing-description{margin-inline:auto}.landing-actions{justify-content:center}.landing-trust{text-align:center}.landing-art{min-height:310px;order:-1}.art-glow{width:240px;height:240px}.art-core{width:132px;height:132px;border-radius:40px}.core-symbol{width:58px;height:58px}.orbit-one{width:290px;height:155px}.orbit-two{width:220px;height:300px}.float-card-top{top:22px;right:5%}.float-card-bottom{bottom:20px;left:5%}}
+@media(max-width:560px){.topbar{height:66px;padding:0 16px}.lobby{width:91%;padding:28px 0 25px;gap:25px}.landing-art{min-height:250px}.art-glow{width:205px;height:205px}.art-core{width:112px;height:112px;border-radius:34px}.core-symbol{width:49px;height:49px;border-radius:17px;font-size:27px}.core-caption{font-size:7px;margin-top:9px}.orbit-one{width:245px;height:130px}.orbit-two{width:190px;height:250px}.float-card{padding:9px 11px}.float-card-top{top:12px;right:0}.float-card-bottom{bottom:10px;left:0}.landing-copy h1{font-size:43px;letter-spacing:-1.3px;margin:17px 0 10px}.landing-description{font-size:12px;line-height:2.2}.landing-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.landing-action{min-width:0;padding:10px 9px;gap:7px;border-radius:15px}.action-icon{width:34px;height:34px;border-radius:11px;font-size:19px}.landing-action strong{font-size:12px}.landing-action small{font-size:9px}.action-arrow{font-size:14px}.landing-features{gap:7px;padding-top:14px}.landing-feature{font-size:9px;padding:7px 9px}.entry-dialog{padding:25px 20px;border-radius:22px}.entry-dialog h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -56,26 +111,47 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
  <div class="server-status" id="serverStatus">آمادهٔ ورود</div>
 </header>
 <main class="lobby" id="lobby">
- <section class="hero">
-  <span class="eyebrow">✦ فضای یادگیری زنده</span>
-  <h1>کلاس شما،<br><span>فراتر از یک تماس ساده</span></h1>
-  <p>یک کلاس آنلاین بسازید یا با کد دعوت وارد شوید؛ با صدا و تصویر زنده، تختهٔ تعاملی، اشتراک صفحه و گفت‌وگوی هم‌زمان.</p>
-  <div class="feature-list">
-   <div class="feature">🎙 ارتباط صوتی</div><div class="feature">🎥 تماس تصویری</div><div class="feature">✏️ تختهٔ مشترک</div><div class="feature">🖥 اشتراک صفحه</div><div class="feature">📎 ارسال فایل</div><div class="feature">💬 گفت‌وگوی زنده</div>
+ <section class="landing-hero">
+  <div class="landing-copy">
+   <div class="landing-eyebrow"><span class="eyebrow-dot"></span> فضای یادگیری زنده و تعاملی</div>
+   <h1>یادگیری،<br><span>با هم، بدون مرز.</span></h1>
+   <p class="landing-description">اینجا کلاس فقط یک تماس تصویری نیست؛ فضایی برای گفت‌وگو، همکاری و یادگیری کنار هم. کلاس خودت را بساز یا با یک کد ساده به جمع دوستانت بپیوند.</p>
+   <div class="landing-actions">
+    <button class="landing-action action-create" id="openCreateForm" type="button"><span class="action-icon">＋</span><span><strong>ساخت کلاس</strong><small>میزبان یک کلاس تازه باش</small></span><span class="action-arrow">←</span></button>
+    <button class="landing-action action-join" id="openJoinForm" type="button"><span class="action-icon">↗</span><span><strong>ورود به کلاس</strong><small>با کد دعوت وارد شو</small></span><span class="action-arrow">←</span></button>
+   </div>
+   <div class="landing-trust"><span>✦</span> ساده، روان و در دسترس از هر دستگاه</div>
+  </div>
+  <div class="landing-art" aria-hidden="true">
+   <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+   <div class="art-core"><div class="core-symbol">م</div><div class="core-caption">LEARN TOGETHER</div></div>
+   <div class="float-card float-card-top"><span class="float-icon">✦</span><span><b>کلاس زنده</b><small>همیشه نزدیک به هم</small></span></div>
+   <div class="float-card float-card-bottom"><span class="float-icon">⌁</span><span><b>تعامل واقعی</b><small>یادگیری در لحظه</small></span></div>
+   <div class="art-spark spark-one">✧</div><div class="art-spark spark-two">✦</div><div class="art-spark spark-three">·</div>
   </div>
  </section>
- <section class="entry">
-  <h2>شروع کلاس</h2><p class="sub">نام نمایشی خود را وارد کنید و ادامه دهید.</p>
-  <label class="field-label" for="nameInput">نام شما</label>
-  <input class="field" id="nameInput" maxlength="30" autocomplete="name" placeholder="مثلاً شایان">
-  <button class="btn primary full" id="createBtn">＋ ساخت کلاس جدید</button>
-  <div class="separator">یا ورود به کلاس موجود</div>
-  <label class="field-label" for="roomInput">کد دعوت کلاس</label>
-  <div class="joinline"><input class="field" id="roomInput" maxlength="40" placeholder="کد کلاس را وارد کنید"><button class="btn secondary" id="joinBtn">ورود</button></div>
-  <div class="notice">اولین نفری که وارد کلاس شود، مدیر کلاس خواهد بود. حداکثر ۵۰ نفر می‌توانند وارد شوند و تا ۱۰ نفر هم‌زمان امکان انتشار صدا و تصویر دارند.</div>
+ <section class="landing-features" aria-label="امکانات کلاس">
+  <div class="landing-feature"><span>◉</span> گفت‌وگوی صوتی و تصویری</div>
+  <div class="landing-feature"><span>✎</span> تختهٔ تعاملی</div>
+  <div class="landing-feature"><span>▧</span> اشتراک صفحه و فایل</div>
  </section>
 </main>
-<footer class="lobby-footer" id="lobbyFooter">مدرسه مجازی · محیط کلاس آنلاین</footer>
+<div class="entry-overlay" id="entryOverlay" hidden>
+ <section class="entry entry-dialog" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <button class="entry-close" id="closeEntryForm" type="button" aria-label="بستن">×</button>
+  <div class="dialog-mark">م</div>
+  <h2 id="entryTitle">ساخت کلاس جدید</h2><p class="sub" id="entryDescription">نام نمایشی خود را وارد کنید تا کلاس شما آماده شود.</p>
+  <label class="field-label" for="nameInput">نام شما</label>
+  <input class="field" id="nameInput" maxlength="30" autocomplete="name" placeholder="مثلاً شایان">
+  <div id="createFields"><button class="btn primary full" id="createBtn" type="button">＋ ساخت کلاس جدید</button></div>
+  <div id="joinFields" hidden>
+   <label class="field-label" for="roomInput">کد دعوت کلاس</label>
+   <div class="joinline"><input class="field" id="roomInput" maxlength="40" placeholder="کد کلاس را وارد کنید"><button class="btn primary" id="joinBtn" type="button">ورود</button></div>
+  </div>
+  <div class="notice">با ورود به کلاس، امکان استفاده از صدا، تصویر، گفت‌وگو و تختهٔ تعاملی فراهم می‌شود.</div>
+ </section>
+</div>
+<footer class="lobby-footer" id="lobbyFooter">مدرسه مجازی <span>·</span> فضایی برای یادگیری کنار هم</footer>
 <section id="meeting" hidden>
  <header class="meeting-header">
   <div class="room-heading"><div class="brand-mark">م</div><div><div class="room-title" id="roomTitle">کلاس آنلاین</div><div class="room-subtitle" id="roleLabel">در حال اتصال...</div></div></div>
@@ -183,10 +259,19 @@ $("chatBtn").addEventListener("click",()=>{$("sidebar").classList.toggle("closed
 $("copyInviteBtn").addEventListener("click",async()=>{const link=location.origin+"/?room="+encodeURIComponent(roomId);try{await navigator.clipboard.writeText(link);toast("لینک دعوت کلاس کپی شد.")}catch(error){toast("لینک کلاس: "+link)}});
 async function leaveClass(){leaving=true;clearInterval(pingTimer);clearInterval(cooldownTimer);if(mediaRoom){try{await mediaRoom.disconnect()}catch(error){console.warn(error)}mediaRoom=null}if(socket){try{socket.close()}catch(error){console.warn(error)}socket=null}participantTiles.clear();fileRecords.clear();$("videoGrid").replaceChildren();$("fileList").replaceChildren();$("chatMessages").replaceChildren();$("audioBin").replaceChildren();$("boardPanel").hidden=true;micOn=false;cameraOn=false;screenOn=false;showLobby();history.replaceState(null,"","/")}
 $("leaveBtn").addEventListener("click",leaveClass);
+
+let activeEntryMode="create";
+function openEntry(mode){activeEntryMode=mode;const isCreate=mode==="create";$("entryTitle").textContent=isCreate?"ساخت کلاس جدید":"ورود به کلاس";$("entryDescription").textContent=isCreate?"نام نمایشی خود را وارد کنید تا کلاس شما آماده شود.":"نام نمایشی و کد دعوت کلاس را وارد کنید."; $("createFields").hidden=!isCreate;$("joinFields").hidden=isCreate;$("entryOverlay").hidden=false;setTimeout(()=>(isCreate?$("nameInput"):$("roomInput")).focus(),80)}
+function closeEntry(){$("entryOverlay").hidden=true}
+$("openCreateForm").addEventListener("click",()=>openEntry("create"));
+$("openJoinForm").addEventListener("click",()=>openEntry("join"));
+$("closeEntryForm").addEventListener("click",closeEntry);
+$("entryOverlay").addEventListener("click",event=>{if(event.target===$("entryOverlay"))closeEntry()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("entryOverlay").hidden)closeEntry()});
 $("createBtn").addEventListener("click",createClass);$("joinBtn").addEventListener("click",joinClass);
 $("roomInput").addEventListener("keydown",event=>{if(event.key==="Enter")joinClass()});
-$("nameInput").addEventListener("keydown",event=>{if(event.key==="Enter")createClass()});
-const invite=new URLSearchParams(location.search).get("room");if(invite)$("roomInput").value=invite;
+$("nameInput").addEventListener("keydown",event=>{if(event.key==="Enter"){if(activeEntryMode==="join")joinClass();else createClass()}});
+const invite=new URLSearchParams(location.search).get("room");if(invite){$("roomInput").value=invite;openEntry("join");}
 updateControls();
 </script>
 </body>
