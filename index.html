@@ -80,10 +80,10 @@
 <footer class="lobby-footer">مدرسه مجازی · محیط تعاملی تدریس آنلاین</footer>
 </div>
 <div id="room" hidden>
- <header class="room-head"><div class="room-ident"><div class="brand-mark">م</div><div style="min-width:0"><div class="room-name" id="roomTitle">کلاس آنلاین</div><div class="room-meta" id="roleLabel">در حال اتصال...</div></div></div><div class="head-actions"><span class="room-code" id="roomCode">---</span><button class="small-btn" id="copyInvite" hidden>🔗 دعوت</button><button class="small-btn drawer-toggle" id="mobilePanelToggle" hidden aria-label="باز کردن پنل‌ها">☰ پنل‌ها</button></div></header>
+ <header class="room-head"><div class="room-ident"><div class="brand-mark">م</div><div style="min-width:0"><div class="room-name" id="roomTitle">کلاس آنلاین</div><div class="room-meta" id="roleLabel">در حال اتصال...</div></div></div><div class="head-actions"><span class="room-code" id="roomCode">---</span><button class="small-btn drawer-toggle" id="mobilePanelToggle" hidden aria-label="باز کردن پنل‌ها">☰ پنل‌ها</button></div></header>
  <div class="workspace">
   <main class="stage">
-   <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><div class="stage-actions" id="stageActions" hidden><button class="tool-btn" id="anonymousInboxToggle" hidden>سؤال‌های ناشناس <span id="anonymousQuestionCount">۰</span></button><button class="tool-btn" id="blankBoardBtn">▢ تخته سفید</button><button class="tool-btn" id="openFiles">＋ افزودن محتوا</button><button class="tool-btn" id="showFilesPanel">فایل‌های کلاس</button><button class="tool-btn" id="fullScreenBtn">⛶</button></div></div>
+   <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><div class="stage-actions" id="stageActions" hidden></div></div>
    <section class="presentation" id="presentation">
     <div class="presentation-placeholder active" id="emptyState"><div><div class="empty-icon">▣</div><strong>فضای ارائه آماده است</strong><span>یک عکس، PDF یا ویدئو انتخاب کنید تا در همین قسمت برای همه نمایش داده شود.<br>می‌توانید روی عکس و صفحات PDF یادداشت بنویسید.</span></div></div>
     <div class="viewer-scroll" id="viewerScroll" hidden><div class="doc-wrap" id="docWrap"></div></div>
@@ -98,7 +98,7 @@
   </main>
   <aside class="side" id="sidePanel">
    <section class="gallery" id="gallery"><div class="gallery-group"><div class="gallery-caption">در حال صحبت</div><div class="speaking-list" id="speakingList"> </div></div><div class="gallery-group"><div class="gallery-caption">دوربین‌های روشن</div><div class="camera-grid" id="cameraList"></div></div></section>
-   <nav class="side-tabs"><button class="active" data-tab="chatPanel" title="پیام‌ها">چت</button><button data-tab="peoplePanel">دانش‌آموزان</button><button data-tab="interactPanel">تعامل</button></nav>
+   <nav class="side-tabs"><button class="active" data-tab="chatPanel" title="پیام‌ها">پیام‌ها</button><button data-tab="peoplePanel">حاضرین</button><button data-tab="interactPanel">تعامل</button><button type="button" class="side-close" id="closeSidePanel" aria-label="بستن پنل">×</button></nav>
    <div class="side-content">
     <section class="panel active" id="chatPanel"><div class="chat-list" id="chatList"></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" placeholder="پیام..." autocomplete="off"><button type="submit" id="chatSend">ارسال</button></form><span id="chatState" hidden></span><span id="chatNote" hidden></span></section>
     <section class="panel" id="peoplePanel"><div class="panel-head">دانش‌آموزان <span id="peopleCount">۰ نفر</span></div><div class="panel-actions people-global-actions"><button class="tool-btn" id="exportAttendance">دانلود گزارش</button><button class="tool-btn" id="printAttendance">چاپ</button></div><div class="people-list" id="peopleList"></div><div id="attendanceSummary" class="interaction-scroll" style="max-height:100px"></div></section>
@@ -112,22 +112,88 @@
 <div class="interaction-card" id="studentQuestionCard"><strong>پرسیدن سؤال ناشناس</strong><input class="field interaction-input" id="anonymousQuestionInput" maxlength="300" placeholder="سؤال خود را بنویسید"><button class="btn secondary full" id="sendAnonymousQuestion">ارسال ناشناس</button> </div>
 <div class="interaction-card" id="studentReactionsCard"><strong>واکنش سریع</strong><div class="reaction-grid"><button data-reaction="متوجه شدم">✓ متوجه شدم</button><button data-reaction="متوجه نشدم">؟ متوجه نشدم</button><button data-reaction="سؤال دارم">✋ سؤال دارم</button><button data-reaction="عالی بود">★ عالی بود</button></div></div>
 </section>
-<div class="interaction-card" id="audioOutputCard"><strong>خروجی صدا</strong><select id="audioOutput" class="field interaction-input"><option value="">خروجی پیش‌فرض دستگاه</option></select><div id="audioOutputNote" hidden></div></div>
+
 </div></section>
    </div>
   </aside>
  </div>
  <div class="panel-scrim" id="panelScrim" hidden></div>
- <footer class="toolbar">
-  <button class="control" hidden id="micBtn" disabled title="میکروفون"><span class="ico">🎙</span><span class="txt">میکروفون</span></button>
-  <button class="control" hidden id="cameraBtn" disabled title="دوربین"><span class="ico">📷</span><span class="txt">دوربین</span></button>
-  <button class="control" hidden id="screenBtn" disabled title="اشتراک صفحه"><span class="ico">▣</span><span class="txt">اشتراک صفحه</span></button>
-  <button class="control" hidden id="raiseHandBtn" title="درخواست اجازه صحبت"><span class="ico">✋</span><span class="txt">دست بلند کردن</span></button>
-  <button class="control" hidden id="chatToggle" title="پیام‌ها"><span class="ico">💬</span><span class="txt">چت</span></button>
-  <button class="control" hidden id="uploadBtn" title="ارسال فایل"><span class="ico">📎</span><span class="txt">فایل</span></button>
-  <button class="control danger" id="leaveBtn" title="خروج"><span class="ico">☎</span><span class="txt">خروج</span></button>
+ <footer class="toolbar" aria-label="کنترل‌های اصلی کلاس">
+  <button class="control" id="micBtn" hidden title="میکروفون" aria-label="میکروفون"><span class="ico">🎙</span><span class="txt">میکروفون</span></button>
+  <button class="control" id="soundBtn" title="تنظیم خروجی صدا" aria-label="صدا"><span class="ico">🔊</span><span class="txt">صدا</span></button>
+  <button class="control" id="cameraBtn" hidden title="دوربین" aria-label="دوربین"><span class="ico">📷</span><span class="txt">دوربین</span></button>
+  <button class="control danger" id="leaveBtn" title="قطع تماس"><span class="ico">☎</span><span class="txt">قطع تماس</span></button>
+  <button class="control" id="chatToggle" title="پیام‌ها"><span class="ico">💬</span><span class="txt">پیام‌ها</span></button>
+  <button class="control" id="showFilesPanel" hidden title="فایل‌های کلاس"><span class="ico">📁</span><span class="txt">فایل‌ها</span></button>
+  <button class="control menu-trigger" id="classMenuToggle" aria-expanded="false" aria-controls="classMenu" title="همه امکانات"><span class="ico">☰</span><span class="txt">امکانات</span></button>
   <input type="file" id="fileInput" accept="image/*,application/pdf,video/*,audio/*,.pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,.mov,.mp3,.wav" multiple>
  </footer>
+ <div class="class-menu-scrim" id="classMenuScrim" hidden>
+  <section class="class-menu" id="classMenu" role="dialog" aria-modal="true" aria-labelledby="classMenuTitle">
+   <header class="class-menu-head"><div><strong id="classMenuTitle">ابزارهای کلاس</strong><small>ابزارهای تدریس و مدیریت در یک پنل</small></div><button type="button" class="menu-close" id="closeClassMenu" aria-label="بستن">×</button></header>
+   <div class="menu-section" id="boardToolsMenu">
+    <div class="menu-section-title"><strong>تخته و ابزار نوشتن</strong><span>ابزار فعال را انتخاب کن</span></div>
+    <div class="board-tool-grid">
+     <button type="button" data-board-tool="select">↖ <span>انتخاب</span></button><button type="button" data-board-tool="hand">✋ <span>جابجایی صفحه</span></button>
+     <button type="button" data-board-tool="pen">✎ <span>قلم</span></button><button type="button" data-board-tool="marker">▰ <span>هایلایتر</span></button>
+     <button type="button" data-board-tool="eraser">⌫ <span>پاک‌کن</span></button><button type="button" data-board-tool="line">╱ <span>خط</span></button>
+     <button type="button" data-board-tool="arrow">➜ <span>فلش</span></button><button type="button" data-board-tool="rect">▭ <span>مستطیل</span></button>
+     <button type="button" data-board-tool="ellipse">◯ <span>بیضی</span></button><button type="button" data-board-tool="text">T <span>متن</span></button>
+     <button type="button" data-board-tool="sticky">▤ <span>یادداشت</span></button>
+    </div>
+    <div class="board-style-controls">
+     <label>رنگ <input type="color" id="menuPenColor" value="#2878d0"></label>
+     <label>ضخامت <input type="range" id="menuPenWidth" min="1" max="18" value="3"></label>
+     <button type="button" id="toggleBoardGrid" aria-pressed="false">نمایش شبکه</button>
+    </div>
+    <div class="menu-action-row">
+     <button type="button" data-board-action="undo">↶ بازگشت</button><button type="button" data-board-action="redo">↷ انجام دوباره</button>
+     <button type="button" data-board-action="fit">نمایش کامل</button><button type="button" data-board-action="clear">پاک‌کردن تخته</button>
+     <button type="button" data-board-action="export">دریافت تصویر تخته</button>
+    </div>
+   </div>
+   <div class="menu-section">
+    <div class="menu-section-title"><strong>ارائه و فایل‌ها</strong><span>محتوای کلاس</span></div>
+    <div class="menu-action-grid">
+     <button type="button" id="blankBoardBtn">▢ تخته سفید</button><button type="button" id="openFiles">＋ افزودن محتوا</button>
+     <button type="button" id="menuFilesBtn" data-menu-action="files">📁 فهرست فایل‌ها</button><button type="button" id="fullScreenBtn">⛶ تمام‌صفحه</button>
+     <button type="button" id="copyInvite">🔗 کپی لینک دعوت</button>
+     <button type="button" data-menu-action="prev-page">‹ صفحه قبل</button><button type="button" data-menu-action="next-page">صفحه بعد ›</button>
+     <button type="button" data-menu-action="zoom-out">− کوچک‌نمایی</button><button type="button" data-menu-action="zoom-in">＋ بزرگ‌نمایی</button>
+     <button type="button" data-menu-action="zoom-fit">۱۰۰٪ / متناسب</button>
+    </div>
+   </div>
+   <div class="menu-section" id="classInteractionMenu">
+    <div class="menu-section-title"><strong>تدریس تعاملی</strong><span>تعامل با دانش‌آموزان</span></div>
+    <div class="menu-action-grid">
+     <button type="button" data-menu-action="question">✎ پرسش کلاسی</button><button type="button" data-menu-action="poll">▦ نظرسنجی</button>
+     <button type="button" data-menu-action="people">👥 فهرست حاضرین</button><button type="button" data-menu-action="attendance">✓ حضور و غیاب</button>
+     <button type="button" id="anonymousInboxToggle">✉ سؤال‌های ناشناس <span id="anonymousQuestionCount">۰</span></button>
+    </div>
+   </div>
+   <div class="menu-section" id="studentMenuActions">
+    <div class="menu-section-title"><strong>امکانات شرکت‌کننده</strong><span>فقط با اجازهٔ مدرس فعال می‌شود</span></div>
+    <div class="menu-action-grid">
+     <button type="button" class="menu-control" id="screenBtn" hidden>▣ اشتراک صفحه</button>
+     <button type="button" class="menu-control" id="raiseHandBtn" hidden>✋ درخواست صحبت</button>
+     <button type="button" class="menu-control" id="uploadBtn" hidden>📎 ارسال فایل</button>
+    </div>
+   </div>
+   <div class="menu-section" id="teacherClassMenu">
+    <div class="menu-section-title"><strong>مدیریت کلاس</strong><span>ابزارهای مخصوص مدرس</span></div>
+    <div class="menu-action-grid">
+     <button type="button" data-menu-action="interactions">◎ پنل تعامل</button>
+     <button type="button" data-menu-action="close-question">بستن سؤال فعال</button>
+     <button type="button" data-menu-action="screen-share">▣ اشتراک صفحه</button>
+    </div>
+   </div>
+  </section>
+ </div>
+ <div class="audio-panel" id="audioPanel" hidden>
+  <div class="audio-panel-head"><strong>خروجی صدا</strong><button type="button" id="closeAudioPanel" aria-label="بستن">×</button></div>
+  <select id="audioOutput" class="field interaction-input"><option value="">خروجی پیش‌فرض دستگاه</option></select>
+  <div id="audioOutputNote" hidden></div>
+ </div>
 </div>
 <div id="robotIntro" class="robot-intro" hidden aria-hidden="true">
  <div class="robot-intro-actions"><button type="button" id="skipRobotIntro">رد کردن</button><button type="button" id="disableRobotIntro">دیگه نمایش نده</button></div>
