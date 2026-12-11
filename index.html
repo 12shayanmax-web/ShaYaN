@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){var weak=(Number(navigator.hardwareConcurrency||8)<=4)||(Number(navigator.deviceMemory||8)<=4)||!!(navigator.connection&&navigator.connection.saveData);if(weak)document.documentElement.classList.add("low-motion")})();</script>
 <meta name="theme-color" content="#080d19">
 <title>مدرسه مجازی | کلاس زنده</title>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.2/dist/livekit-client.umd.min.js"></script>
@@ -935,6 +936,22 @@ button.magnetic-tap{box-shadow:0 0 0 5px #62e4dc22,0 0 26px #718cff55!important}
 #room .stage-actions #blankBoardBtn{min-width:94px}
 
 /* Low-power rendering profile: avoid blur layers, continuous movement and pointer-follow work. */
+/* Ultra-light mode is applied in <head>, before the first frame is painted. */
+html.low-motion *,html.low-motion *::before,html.low-motion *::after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important;
+ filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:none!important;will-change:auto!important;
+}
+html.low-motion #schoolWelcome,html.low-motion #schoolWelcome *{animation:none!important;transition:none!important;filter:none!important;backdrop-filter:none!important}
+html.low-motion #schoolWelcome:before,html.low-motion #schoolWelcome:after,
+html.low-motion .welcome-orbit,html.low-motion #pageScanOverlay,
+html.low-motion #robotIntro,html.low-motion .visual-glow,
+html.low-motion #lobby .future-class-scene:before{display:none!important}
+html.low-motion #lobby,html.low-motion body{background:#101b2c!important}
+html.low-motion #lobby .demo-window{transform:none!important}
+html.low-motion #lobby .landing-section,html.low-motion #lobby .feature-card,
+html.low-motion #lobby .quick-entry,html.low-motion #lobby .future-class-scene{background:#17263a!important}
+
 .low-motion *, .low-motion *:before, .low-motion *:after{backdrop-filter:none!important;filter:none!important;scroll-behavior:auto!important}
 .low-motion .school-welcome:before,.low-motion .school-welcome:after,.low-motion .welcome-orbit,.low-motion .welcome-symbol,.low-motion .welcome-symbol:after,.low-motion .welcome-title span{animation:none!important}
 .low-motion #lobby.home-intro-active .demo-top,.low-motion #lobby.home-intro-active .demo-board,.low-motion #lobby.home-intro-active .demo-side,.low-motion #lobby.home-intro-active .demo-person,.low-motion #lobby.home-intro-active .demo-chat,.low-motion #lobby.home-intro-active .demo-bottom,.low-motion #lobby.home-intro-active .floating-note,.low-motion #lobby.home-intro-active .quick-card,.low-motion #room.room-intro-active .room-head,.low-motion #room.room-intro-active .stage-head,.low-motion #room.room-intro-active .presentation,.low-motion #room.room-intro-active #sidePanel,.low-motion #room.room-intro-active .toolbar,.low-motion #room.room-intro-active .toolbar .control{animation-duration:.32s!important;animation-timing-function:ease-out!important}
@@ -1148,10 +1165,11 @@ function updatePermissionUI(){
  const hasSide=isTeacher||allowed("chat")||allowed("raise_hand")||hasPrompt;
  $("room").classList.toggle("student-clean",!hasSide);
  hide($("blankBoardBtn"),isTeacher);
+ hide($("copyInvite"),isTeacher);hide($("fullScreenBtn"),isTeacher);
  hide($("prevPage"),isTeacher);hide($("nextPage"),isTeacher);hide($("zoomIn"),isTeacher);hide($("zoomOut"),isTeacher);hide($("clearMarks"),isTeacher);
  hide($("micBtn"),allowed("microphone"));hide($("cameraBtn"),allowed("camera"));hide($("screenBtn"),allowed("screen_share"));
  hide($("uploadBtn"),allowed("file_upload"));hide($("openFiles"),allowed("file_upload"));hide($("showFilesPanel"),allowed("file_upload"));
- hide($("raiseHandBtn"),!isTeacher&&allowed("raise_hand"));hide($("chatToggle"),allowed("chat"));hide($("mobilePanelToggle"),hasSide);
+ hide($("raiseHandBtn"),isTeacher||allowed("raise_hand"));hide($("chatToggle"),allowed("chat"));hide($("mobilePanelToggle"),hasSide);
  hide(document.querySelector(".side-tabs [data-tab=chatPanel]"),allowed("chat"));
  hide(document.querySelector(".side-tabs [data-tab=peoplePanel]"),isTeacher);
  hide(document.querySelector(".side-tabs [data-tab=interactPanel]"),isTeacher||allowed("raise_hand")||hasPrompt);
@@ -1209,7 +1227,7 @@ $("selectTool").onclick=()=>setTool("select");
  let theme="dark";try{theme=localStorage.getItem("shayan-home-theme")==="light"?"light":"dark"}catch(e){}
  function applyTheme(next){theme=next;lobby.dataset.theme=theme;const icon=toggle.querySelector(".theme-icon"),label=toggle.querySelector(".theme-label");if(icon)icon.textContent=theme==="dark"?"☼":"☾";if(label)label.textContent=theme==="dark"?"حالت روشن":"حالت تاریک";toggle.setAttribute("aria-label",theme==="dark"?"فعال‌کردن حالت روشن":"فعال‌کردن حالت تاریک");try{localStorage.setItem("shayan-home-theme",theme)}catch(e){}}
  applyTheme(theme);toggle.addEventListener("click",()=>applyTheme(theme==="dark"?"light":"dark"));
- const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const reduce=(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)||document.documentElement.classList.contains("low-motion");
  if(reduce){document.querySelectorAll("#lobby .reveal-word").forEach(x=>x.style.opacity="1");return}
  const textTargets=document.querySelectorAll("#lobby .hero-copy h1,#lobby .hero-copy>p,#lobby .scene-copy h2,#lobby .scene-copy>p,#lobby .section-heading h2,#lobby .section-heading p,#lobby .feature-card h3,#lobby .feature-card p,#lobby .steps-grid h3,#lobby .steps-grid p");
  textTargets.forEach(el=>{
@@ -1298,7 +1316,7 @@ const invite=new URLSearchParams(location.search).get("room");if(invite)$("roomI
 (function(){
  const root=document.getElementById("lobby"),invite=document.getElementById("typedReviewInvite");
  if(!root)return;
- const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const reduce=(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)||document.documentElement.classList.contains("low-motion");
  const phrase="خوشت اومد؟ نظرت رو هم بنویس!";
  if(invite){
   if(reduce){invite.textContent=phrase}
@@ -1337,7 +1355,7 @@ function finishRobotIntro(disableReplay){
 }
 function startRobotIntro(context){
  const intro=$("robotIntro"),lobby=$("lobby"),room=$("room");if(!intro||!lobby||!room)return;
- const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)return;
+ const reduce=(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)||document.documentElement.classList.contains("low-motion");if(reduce)return;
  try{if(localStorage.getItem("shayan-intro-disabled")==="1")return}catch(e){}
  if(robotIntroTimer){clearTimeout(robotIntroTimer);robotIntroTimer=null}
  lobby.classList.remove("home-intro-active");room.classList.remove("room-intro-active");
@@ -1350,17 +1368,16 @@ function startRobotIntro(context){
 $("skipRobotIntro").onclick=()=>finishRobotIntro(false);
 $("disableRobotIntro").onclick=()=>finishRobotIntro(true);
 
-const lowMotion=(Number(navigator.hardwareConcurrency||8)<=4)||(Number(navigator.deviceMemory||8)<=4)||!!navigator.connection?.saveData;
-if(lowMotion)document.documentElement.classList.add("low-motion");
+const lowMotion=document.documentElement.classList.contains("low-motion");
 if(!lowMotion)initMagneticControls();
 setTool("select");
 (function(){
  const welcome=$("schoolWelcome"),enter=$("enterSchool");
  if(!welcome||!enter){startRobotIntro("home");return}
  let closed=false,timer=null;
- const close=()=>{if(closed)return;closed=true;if(timer)clearTimeout(timer);welcome.classList.add("welcome-closing");welcome.style.transition="opacity .55s ease,visibility .55s ease";welcome.style.opacity="0";welcome.style.visibility="hidden";setTimeout(()=>{welcome.hidden=true;welcome.remove();startRobotIntro("home")},560)};
+ const close=()=>{if(closed)return;closed=true;if(timer)clearTimeout(timer);if(lowMotion){welcome.hidden=true;welcome.remove();return}welcome.classList.add("welcome-closing");welcome.style.transition="opacity .55s ease,visibility .55s ease";welcome.style.opacity="0";welcome.style.visibility="hidden";setTimeout(()=>{welcome.hidden=true;welcome.remove();startRobotIntro("home")},560)};
  enter.addEventListener("click",close);
- timer=setTimeout(close,6500);
+ timer=setTimeout(close,lowMotion?2200:6500);
  document.addEventListener("keydown",function onKey(e){if(e.key==="Enter"||e.key==="Escape"){document.removeEventListener("keydown",onKey);close()}});
 })();
 </script>
