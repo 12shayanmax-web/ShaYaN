@@ -96,7 +96,9 @@ function updatePermissionUI(){
  show($("screenBtn"),allowed("screen_share"));
 
  // Viewing controls (select, hand-pan and zoom) remain available to everyone.
+ const isPdf=activeFile?.kind==="pdf";
  show($("presentationTools"),presentationVisible&&!!activeFile&&["board","image","pdf"].includes(activeFile.kind));
+ show($("prevPage"),isTeacher&&isPdf);show($("nextPage"),isTeacher&&isPdf);show($("pageLabel"),isPdf);
  show($("penTool"),canWrite);show($("eraserTool"),canWrite);show($("boardColorControl"),canWrite);show($("boardWidthControl"),canWrite);show($("clearMarks"),isTeacher);
  document.querySelectorAll("[data-board-tool]").forEach(button=>{
   const tool=button.dataset.boardTool;
@@ -114,8 +116,8 @@ function updatePermissionUI(){
  show($("fullScreenBtn"),isTeacher);
  show($("copyInvite"),isTeacher);
  show($("menuFilesBtn"),isTeacher||allowed("file_upload"));
- show($("menuPreviousPage"),isTeacher);
- show($("menuNextPage"),isTeacher);
+ show($("menuPreviousPage"),isTeacher&&isPdf);
+ show($("menuNextPage"),isTeacher&&isPdf);
  show($("menuZoomIn"),true);
  show($("menuZoomOut"),true);
  show($("menuZoomFit"),true);
@@ -137,7 +139,8 @@ function updatePermissionUI(){
  $("micBtn").disabled=!allowed("microphone")||(!isTeacher&&!canPublish);
  $("cameraBtn").disabled=!allowed("camera")||(!isTeacher&&!canPublish);
  $("screenBtn").disabled=!allowed("screen_share")||(!isTeacher&&!canPublish);
- if(activeFile&&["image","pdf","board"].includes(activeFile.kind))setupAnnotationCanvas();
+ if(activeFile?.kind==="board"&&presentationVisible)requestAnimationFrame(setBoardSize);
+ else if(activeFile&&["image","pdf"].includes(activeFile.kind))setupAnnotationCanvas();
 }async function connectMedia(){if(!rtc||!myId||!sessionKey)return;try{const r=await fetch("/api/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room_id:roomId,client_id:myId,session_key:sessionKey})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||"توکن تماس دریافت نشد.");mediaRoom=new rtc.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},videoCaptureDefaults:{resolution:rtc.VideoPresets.h720.resolution,frameRate:24}});mediaRoom.on(rtc.RoomEvent.TrackSubscribed,onTrackSubscribed).on(rtc.RoomEvent.TrackUnsubscribed,onTrackUnsubscribed).on(rtc.RoomEvent.ParticipantConnected,p=>addParticipant({id:p.identity,name:p.name||p.identity})).on(rtc.RoomEvent.ParticipantDisconnected,p=>removeParticipant(p.identity)).on(rtc.RoomEvent.DataReceived,onDataReceived).on(rtc.RoomEvent.ActiveSpeakersChanged,onSpeakers);await mediaRoom.connect(data.url,data.token);mediaRoom.remoteParticipants.forEach(p=>{addParticipant({id:p.identity,name:p.name||p.identity});p.trackPublications.forEach(pub=>{if(pub.track)onTrackSubscribed(pub.track,pub,p)})});addParticipant({id:myId,name:myName,role:isTeacher?"teacher":"student",can_publish:canPublish});updateCounts()}catch(e){console.warn("LiveKit connection:",e);toast("کلاس و چت فعال‌اند، اما سرویس تماس صوتی/تصویری در دسترس نیست.")}}
 async function reconnectMedia(){if(mediaRoom){try{await mediaRoom.disconnect()}catch(e){}mediaRoom=null}await connectMedia()}
 function mediaTile(participant){let p=participants.get(participant.identity);if(!p){addParticipant({id:participant.identity,name:participant.name||participant.identity});p=participants.get(participant.identity)}return p}
@@ -380,6 +383,7 @@ function setPresentationVisible(visible,broadcast=true){
   player.hidden=!(activeFile&&["video","audio"].includes(activeFile.kind));
  }
  updateBoardToggleLabel();updatePermissionUI();
+ if(presentationVisible&&activeFile?.kind==="board")requestAnimationFrame(setBoardSize);
  if(broadcast&&isTeacher)socketSend({type:"presentation_visibility_set",visible:presentationVisible});
 }
 function showBlankBoard(broadcast=true){
