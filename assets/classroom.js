@@ -92,6 +92,7 @@ function updatePermissionUI(){
  // Optional publishing/upload controls appear only after explicit teacher permission.
  show($("micBtn"),allowed("microphone"));
  show($("cameraBtn"),allowed("camera"));
+ show($("screenShareMenu"),allowed("screen_share"));
  show($("screenBtn"),allowed("screen_share"));
  show($("raiseHandBtn"),!isTeacher&&allowed("raise_hand"));
  show($("uploadBtn"),allowed("file_upload"));
@@ -108,7 +109,7 @@ function updatePermissionUI(){
  });
  show($("classInteractionMenu"),isTeacher||allowed("raise_hand")||hasPrompt);
  show($("teacherClassMenu"),isTeacher);
- show($("studentMenuActions"),!isTeacher);
+ show($("studentMenuActions"),!isTeacher&&(allowed("raise_hand")||allowed("file_upload")));
  show($("anonymousInboxToggle"),isTeacher&&anonymousQuestionCount>0);
  show($("blankBoardBtn"),isTeacher);
  show($("openFiles"),isTeacher||allowed("file_upload"));
