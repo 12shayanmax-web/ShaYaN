@@ -753,6 +753,7 @@ html.low-motion #room .side { box-shadow:none!important; }
 
 /* Familiar classroom toolbar, positioned in-flow above the board. */
 #room .presentation{display:flex;flex-direction:column;min-height:0}
+#room .presentation-tools.board-toolbar[hidden]{display:none!important}
 #room .presentation-tools.board-toolbar{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;left:auto!important;width:100%!important;flex:0 0 auto;display:flex!important;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:7px;padding:7px 9px;background:#f7fafc;border:0;border-bottom:1px solid #dce7ef;box-shadow:none}
 #room .presentation-tools.board-toolbar .tools-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:4px;background:#fff;border:1px solid #d8e4ed;border-radius:11px;box-shadow:0 2px 8px rgba(25,52,76,.07)}
 #room .presentation-tools.board-toolbar .tools-group button{min-width:32px;min-height:32px;padding:4px 8px;color:#34566f;background:#fff;border:1px solid #dfe8ef;border-radius:8px}
