@@ -69,6 +69,48 @@ FILE_ROOT.mkdir(
 rooms = {}
 
 room_lock = asyncio.Lock()
+ROOM_IDLE_TTL = 6 * 60 * 60
+
+
+def new_room_state(teacher_token):
+    return {
+        "clients": {},
+        "owner": None,
+        "teacher_token": teacher_token,
+        "created_at": time.monotonic(),
+        "last_empty_at": None,
+        "board": [],
+        "board_objects": [],
+        "board_history": [],
+        "board_redo": [],
+        "files": {},
+        "chat_history": [],
+        "active_presentation": {"type": "board"},
+        "presentation_visible": True,
+        "attendance": {}
+    }
+
+
+def prune_expired_rooms():
+    now = time.monotonic()
+    for room_id, room in list(rooms.items()):
+        if room["clients"]:
+            continue
+
+        empty_since = room.get("last_empty_at")
+        if empty_since is None:
+            empty_since = room.get("created_at", now)
+
+        if now - empty_since <= ROOM_IDLE_TTL:
+            continue
+
+        rooms.pop(room_id, None)
+        folder = FILE_ROOT / room_id
+        if folder.exists():
+            try:
+                shutil.rmtree(folder)
+            except OSError:
+                pass
 
 
 # ==================================================
@@ -241,18 +283,26 @@ async def health():
 @app.post("/api/rooms")
 async def create_room():
 
-    if len(rooms) >= MAX_ROOMS:
+    async with room_lock:
+        prune_expired_rooms()
 
-        raise HTTPException(
-            status_code=503,
-            detail="ظرفیت ساخت کلاس تکمیل شده است."
-        )
+        if len(rooms) >= MAX_ROOMS:
+            raise HTTPException(
+                status_code=503,
+                detail="ظرفیت ساخت کلاس تکمیل شده است."
+            )
 
-    room_id = secrets.token_urlsafe(9)
+        room_id = secrets.token_urlsafe(9)
+        while room_id in rooms:
+            room_id = secrets.token_urlsafe(9)
+
+        teacher_token = secrets.token_urlsafe(32)
+        rooms[room_id] = new_room_state(teacher_token)
 
     return {
         "success": True,
-        "room_id": room_id
+        "room_id": room_id,
+        "teacher_token": teacher_token
     }
 
 
@@ -405,6 +455,7 @@ async def classroom_socket(
     username = clean_name(
         websocket.query_params.get("name")
     )
+    teacher_token = websocket.query_params.get("teacher_token", "").strip()
 
     client_id = secrets.token_urlsafe(12)
 
@@ -412,6 +463,7 @@ async def classroom_socket(
 
     room = None
     joined = False
+    role_updates = []
 
     # ----------------------------------------------
     # REGISTER PARTICIPANT
@@ -419,38 +471,19 @@ async def classroom_socket(
 
     async with room_lock:
 
+        prune_expired_rooms()
         room = rooms.get(room_id)
 
         if room is None:
-
-            if len(rooms) >= MAX_ROOMS:
-
-                await safe_send(
-                    websocket,
-                    {
-                        "type": "error",
-                        "message": "ظرفیت سرور تکمیل است."
-                    }
-                )
-
-                await websocket.close(code=1013)
-                return
-
-            room = {
-                "clients": {},
-                "owner": None,
-                "board": [],
-                "board_objects": [],
-                "board_history": [],
-                "board_redo": [],
-                "files": {},
-                "chat_history": [],
-                "active_presentation": {"type": "board"},
-                "presentation_visible": True,
-                "attendance": {}
-            }
-
-            rooms[room_id] = room
+            await safe_send(
+                websocket,
+                {
+                    "type": "error",
+                    "message": "کلاس پیدا نشد یا اعتبار آن به پایان رسیده است."
+                }
+            )
+            await websocket.close(code=1008)
+            return
 
         clients = room["clients"]
 
@@ -467,16 +500,43 @@ async def classroom_socket(
             await websocket.close(code=1008)
             return
 
-        # اولین واردشونده مدیر می‌شود
-        is_first = len(clients) == 0
+        # Only the unguessable token returned by room creation can grant
+        # the teacher role. Entering first with a room code is not enough.
+        is_creator = bool(
+            teacher_token
+            and room.get("teacher_token")
+            and hmac.compare_digest(room["teacher_token"], teacher_token)
+        )
 
-        role = "teacher" if is_first else "student"
+        role = "teacher" if is_creator else "student"
 
-        if is_first:
+        if is_creator:
+            previous_owner_id = room.get("owner")
+            if previous_owner_id and previous_owner_id in clients:
+                previous_owner = clients[previous_owner_id]
+                previous_owner["role"] = "student"
+                previous_owner["can_publish"] = False
+                previous_owner["permissions"] = {
+                    "microphone": False,
+                    "camera": False,
+                    "board_write": False,
+                    "file_upload": False,
+                    "screen_share": False,
+                    "chat": True,
+                    "raise_hand": False
+                }
+                role_updates.append({
+                    "type": "role_changed",
+                    "id": previous_owner_id,
+                    "role": "student",
+                    "can_publish": False,
+                    "permissions": previous_owner["permissions"]
+                })
+
             room["owner"] = client_id
 
-        # دانش‌آموز تا زمان اجازهٔ صریح مدرس امکان انتشار رسانه ندارد.
-        can_publish = role == "teacher"
+        # Students receive no publishing or management permissions by default.
+        can_publish = is_creator
 
         client = {
             "ws": websocket,
@@ -485,31 +545,19 @@ async def classroom_socket(
             "role": role,
             "can_publish": can_publish,
             "permissions": {
-                "microphone": role == "teacher",
-                "camera": role == "teacher",
-                "board_write": role == "teacher",
-                "file_upload": role == "teacher",
-                "screen_share": role == "teacher",
+                "microphone": is_creator,
+                "camera": is_creator,
+                "board_write": is_creator,
+                "file_upload": is_creator,
+                "screen_share": is_creator,
                 "chat": True,
-                "raise_hand": role == "teacher"
+                "raise_hand": is_creator
             },
             "last_chat": 0
         }
 
-        existing = [
-            {
-                "id": cid,
-                "name": item["name"],
-                "role": item["role"],
-                "can_publish": item["can_publish"],
-                "permissions": item.get("permissions", {})
-            }
-
-            for cid, item in clients.items()
-        ]
-
         clients[client_id] = client
-
+        room["last_empty_at"] = None
         joined = True
 
         # اطلاعات اولیه کاربر
@@ -570,6 +618,9 @@ async def classroom_socket(
         },
         exclude=client_id
     )
+
+    for update in role_updates:
+        await broadcast(room, update, exclude=client_id)
 
     try:
 
@@ -1170,8 +1221,9 @@ async def classroom_socket(
                         empty_room = not current_room["clients"]
 
                         if empty_room:
-
-                            rooms.pop(room_id, None)
+                            # Keep the room reservation briefly so the creator
+                            # can refresh or reconnect with the private token.
+                            current_room["last_empty_at"] = time.monotonic()
 
             # اطلاع خروج
             if not empty_room:
@@ -1202,18 +1254,7 @@ async def classroom_socket(
                         }
                     )
 
-            else:
 
-                # حذف فایل‌های موقت پس از خروج آخرین نفر
-                try:
-
-                    folder = FILE_ROOT / room_id
-
-                    if folder.exists():
-                        shutil.rmtree(folder)
-
-                except Exception:
-                    pass
 
 
 # ==================================================
