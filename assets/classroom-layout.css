@@ -25,6 +25,11 @@
   border:0;border-bottom:1px solid var(--app-line);border-radius:0;background:#f7fafc;
 }
 #room .presentation-tools.board-toolbar[hidden]{display:none!important}
+/* The board controls must precede the canvas, not follow it in DOM flow. */
+#room .presentation-tools.board-toolbar{order:0}
+#room .viewer-scroll,#room .presentation-placeholder{order:1}
+#room .slide-strip{order:2}
+#room .media-player{order:3}
 #room .presentation-tools .tools-group{display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
 #room .viewer-scroll{flex:1 1 auto;min-height:0;min-width:0;display:block!important;overflow:auto!important}
 #room .doc-wrap{position:relative;flex:none;margin-inline:auto;max-width:none!important;max-height:none!important}
@@ -57,6 +62,7 @@
     gap:6px;padding:6px;overflow:hidden;
   }
   #room .stage{grid-column:1;grid-row:1;grid-template-rows:26px minmax(0,1fr) 18px;gap:4px}
+  #room .workspace:not(:has(#sidePanel.chat-open)):not(:has(#sidePanel.mobile-open)){grid-template-rows:minmax(0,1fr)}
   #room .stage-head{min-height:26px;flex-wrap:nowrap;padding-inline:2px}
   #room .stage-title{font-size:10px}
   #room .presentation{border-radius:10px}
