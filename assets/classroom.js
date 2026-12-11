@@ -108,7 +108,6 @@ function updatePermissionUI(){
  });
  show($("classInteractionMenu"),isTeacher||allowed("raise_hand")||hasPrompt);
  show($("teacherClassMenu"),isTeacher);
- show($("studentMenuActions"),false);
  show($("anonymousInboxToggle"),isTeacher&&anonymousQuestionCount>0);
  show($("blankBoardBtn"),isTeacher);
  show($("openFiles"),isTeacher||allowed("file_upload"));
