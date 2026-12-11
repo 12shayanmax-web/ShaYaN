@@ -440,6 +440,9 @@ async def classroom_socket(
                 "clients": {},
                 "owner": None,
                 "board": [],
+                "board_objects": [],
+                "board_history": [],
+                "board_redo": [],
                 "files": {},
                 "chat_history": [],
                 "active_presentation": {"type": "board"},
@@ -531,6 +534,7 @@ async def classroom_socket(
             "can_publish": can_publish,
             "participants": participant_list,
             "board": room["board"],
+            "board_objects": room.get("board_objects", []),
             "chat_history": room["chat_history"],
             "files": [
                 public_file(fid, item)
@@ -769,6 +773,96 @@ async def classroom_socket(
                 }
                 await broadcast(room, {"type": "attendance_update", "date": day, "records": room["attendance"][day]})
 
+            elif kind == "board_object_add":
+
+                if not (client["role"] == "teacher" or client.get("permissions", {}).get("board_write", False)):
+                    await safe_send(websocket, {"type": "error", "message": "اجازه افزودن محتوا روی تخته را ندارید."})
+                    continue
+
+                obj = message.get("object")
+                if not isinstance(obj, dict):
+                    continue
+
+                object_kind = str(obj.get("kind", ""))
+                if object_kind not in {"text", "sticky"}:
+                    continue
+
+                object_id = str(obj.get("id", ""))
+                if not re.fullmatch(r"[A-Za-z0-9_-]{1,60}", object_id):
+                    continue
+
+                x = valid_point(obj.get("x"))
+                y = valid_point(obj.get("y"))
+                if x is None or y is None:
+                    continue
+
+                object_text = str(obj.get("text", "")).strip()[:500]
+                if not object_text:
+                    continue
+
+                color = str(obj.get("color", "#2878d0"))
+                if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+                    color = "#2878d0"
+
+                objects = room.setdefault("board_objects", [])
+                if len(objects) >= 200:
+                    await safe_send(websocket, {"type": "error", "message": "تعداد یادداشت‌های تخته به حد مجاز رسیده است."})
+                    continue
+
+                saved_object = {
+                    "id": object_id,
+                    "kind": object_kind,
+                    "x": x,
+                    "y": y,
+                    "text": object_text,
+                    "color": color
+                }
+                objects.append(saved_object)
+                room.setdefault("board_history", []).append({"kind": "object", "id": object_id})
+                room.setdefault("board_redo", []).clear()
+                await broadcast(room, {"type": "board_object_add", "object": saved_object})
+
+            elif kind == "board_undo":
+
+                if client["role"] != "teacher":
+                    await safe_send(websocket, {"type": "error", "message": "فقط مدرس می‌تواند آخرین تغییر تخته را برگرداند."})
+                    continue
+
+                history = room.setdefault("board_history", [])
+                if history:
+                    last = history.pop()
+                    collection = room["board"] if last.get("kind") == "stroke" else room.setdefault("board_objects", [])
+                    index = next((i for i, item in enumerate(collection) if item.get("id") == last.get("id")), None)
+                    if index is not None:
+                        removed = collection.pop(index)
+                        room.setdefault("board_redo", []).append({"kind": last.get("kind"), "item": removed})
+                        await broadcast(room, {
+                            "type": "board_state",
+                            "board": room["board"],
+                            "board_objects": room.get("board_objects", [])
+                        })
+
+            elif kind == "board_redo":
+
+                if client["role"] != "teacher":
+                    await safe_send(websocket, {"type": "error", "message": "فقط مدرس می‌تواند تغییر تخته را دوباره اعمال کند."})
+                    continue
+
+                redo = room.setdefault("board_redo", [])
+                if redo:
+                    action = redo.pop()
+                    item = action.get("item", {})
+                    if action.get("kind") == "stroke":
+                        room["board"].append(item)
+                    else:
+                        room.setdefault("board_objects", []).append(item)
+                    room.setdefault("board_history", []).append({"kind": action.get("kind"), "id": item.get("id")})
+                    await broadcast(room, {
+                        "type": "board_state",
+                        "board": room["board"],
+                        "board_objects": room.get("board_objects", [])
+                    })
+
             elif kind == "board_begin":
 
                 if not (client["role"] == "teacher" or client.get("permissions", {}).get("board_write", False)):
@@ -860,6 +954,8 @@ async def classroom_socket(
                 room["board"].append(
                     saved_stroke
                 )
+                room.setdefault("board_history", []).append({"kind": "stroke", "id": stroke_id})
+                room.setdefault("board_redo", []).clear()
 
                 # محدودیت حافظه تخته
                 if len(room["board"]) > 400:
@@ -958,6 +1054,9 @@ async def classroom_socket(
                     continue
 
                 room["board"].clear()
+                room.setdefault("board_objects", []).clear()
+                room.setdefault("board_history", []).clear()
+                room.setdefault("board_redo", []).clear()
 
                 await broadcast(
                     room,
