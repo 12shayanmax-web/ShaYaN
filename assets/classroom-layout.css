@@ -232,23 +232,58 @@
 #room .toolbar .control{flex:0 0 auto}
 #room .board-more-toggle{font-size:20px!important;margin-inline-start:2px}
 #room .board-more-menu{
-  position:absolute;
-  z-index:90;
-  top:calc(100% + 6px);
-  inset-inline-end:8px;
-  width:min(330px,calc(100vw - 24px));
-  max-height:min(65dvh,460px);
-  overflow:auto;
-  padding:11px;
+  position:fixed!important;
+  z-index:9999;
+  inset:auto;
+  width:min(360px,calc(100vw - 24px));
+  max-height:calc(100dvh - 24px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:12px;
   display:flex;
   flex-direction:column;
   gap:9px;
   background:#fff;
-  border:1px solid #dce6ee;
-  border-radius:13px;
-  box-shadow:0 14px 36px rgba(20,45,68,.2);
+  border:1px solid #cfdde8;
+  border-radius:15px;
+  box-shadow:0 18px 48px rgba(20,45,68,.24);
 }
 #room .board-more-menu[hidden]{display:none!important}
+#room .board-more-menu .board-tool-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+}
+#room .board-more-menu .board-tool-grid button{
+  min-height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:7px 8px;
+  white-space:nowrap;
+}
+#room .board-more-menu .board-style-controls{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  padding:0;
+  background:transparent;
+}
+#room .board-more-menu .board-style-controls button{
+  min-width:0;
+  min-height:38px;
+  padding:6px 5px;
+  font-size:10px;
+}
+#room .board-more-heading{font-size:12px;font-weight:800;color:#35546d}
+@media(max-width:430px){
+  #room .board-more-menu{padding:10px;gap:8px}
+  #room .board-more-menu .board-tool-grid{gap:6px}
+  #room .board-more-menu .board-tool-grid button{min-height:38px;padding:6px 5px;font-size:10px}
+  #room .board-more-menu .board-style-controls{gap:5px}
+  #room .board-more-menu .board-style-controls button{min-height:36px;font-size:9px}
+}
 
 /* Tablet and phone: the chat gets its own lower row only when opened. */
 @media(max-width:760px){
