@@ -481,7 +481,7 @@ async def classroom_socket(
             "name": username,
             "session_key": session_key,
             "role": role,
-            "can_publish": (role == "teacher"),
+            "can_publish": can_publish,
             "permissions": {
                 "microphone": True,
                 "camera": role == "teacher",
@@ -696,8 +696,8 @@ async def classroom_socket(
                     continue
                 if event_type in {"prompt", "prompt-close"} and client["role"] != "teacher":
                     continue
-                if event_type == "raise-hand" and not client.get("permissions", {}).get("raise_hand", True):
-                    await safe_send(websocket, {"type": "error", "message": "اجازه درخواست صحبت برای شما فعال نیست."})
+                if event_type in {"anonymous-question", "reaction", "raise-hand"} and not client.get("permissions", {}).get("raise_hand", False):
+                    await safe_send(websocket, {"type": "error", "message": "این قابلیت هنوز از طرف مدرس برای شما فعال نشده است."})
                     continue
                 if event_type == "anonymous-question":
                     now = time.monotonic()
