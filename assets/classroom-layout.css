@@ -1,125 +1,373 @@
-/* Canonical classroom layout layer.
-   Loaded after legacy visual rules so each viewport has one predictable layout. */
+/* Canonical classroom layout.
+   Structural order in index.html is: board tools -> viewer -> slide strip.
+   This file intentionally overrides the older component layout rules. */
+
 #room{
   height:var(--app-visual-height,100dvh);
   min-height:0;
-  grid-template-rows:56px minmax(0,1fr) 64px;
+  grid-template-rows:56px minmax(0,1fr) calc(64px + env(safe-area-inset-bottom));
+  overflow:hidden;
 }
+
 #room .workspace{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 300px;
-  grid-template-rows:minmax(0,1fr);
-  min-width:0;min-height:0;gap:10px;padding:10px;overflow:hidden;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  min-width:0;
+  min-height:0;
+  gap:10px;
+  padding:10px;
+  overflow:hidden;
 }
+
 #room .stage{
-  grid-column:1;grid-row:1;min-width:0;min-height:0;height:100%!important;
-  display:grid;grid-template-rows:30px minmax(0,1fr) 20px;gap:4px;
+  grid-column:1;
+  grid-row:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:32px minmax(0,1fr);
+  min-width:0;
+  min-height:0;
+  width:100%!important;
+  height:100%!important;
+  gap:6px;
 }
+
+#room .stage>.stage-head:last-child{display:none!important}
+#room .stage-head{min-width:0;min-height:30px;flex-wrap:nowrap}
+#room .stage-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 #room .presentation{
-  display:flex!important;flex-direction:column!important;min-width:0;min-height:0;
-  position:relative;overflow:hidden;gap:0;
+  display:flex!important;
+  flex-direction:column!important;
+  position:relative;
+  min-width:0;
+  min-height:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  gap:0;
 }
-/* Never let layout rules reveal elements intentionally hidden by the app. */
-#room .presentation [hidden],
-#room .presentation-tools[hidden],
-#room .viewer-scroll[hidden],
-#room .presentation-placeholder[hidden],
-#room .slide-strip[hidden],
-#room .media-player[hidden]{display:none!important;}
+
+/* The toolbar is in normal document flow, above the whiteboard. */
 #room .presentation-tools.board-toolbar{
-  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;left:auto!important;
-  width:100%!important;flex:0 0 auto;max-width:100%;display:flex;align-items:center;
-  justify-content:flex-start;flex-wrap:wrap;gap:5px;padding:6px 8px;
-  border:0;border-bottom:1px solid var(--app-line);border-radius:0;background:#f7fafc;
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  z-index:5;
+  order:0;
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:6px;
+  width:100%!important;
+  max-width:100%;
+  padding:6px 8px;
+  border:0;
+  border-bottom:1px solid #dce7ef;
+  border-radius:0;
+  background:#f7fafc;
+  box-shadow:none;
+  pointer-events:auto;
 }
 #room .presentation-tools.board-toolbar[hidden]{display:none!important}
-/* The board controls must precede the canvas, not follow it in DOM flow. */
-#room .presentation-tools.board-toolbar{order:-10!important;flex:0 0 auto!important}
-#room .viewer-scroll,#room .presentation-placeholder{order:0!important;flex:1 1 0!important;min-height:0!important}
-#room .slide-strip{order:5!important;flex:0 0 auto!important}
-#room .media-player{order:6!important;flex:0 0 auto!important}
-#room .presentation-tools .tools-group{display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
-#room .viewer-scroll{flex:1 1 0;min-height:0;min-width:0;display:block;overflow:auto!important}
+#room .presentation-tools.board-toolbar>.tools-group{display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
+#room .presentation-tools.board-toolbar .tools-group button{min-width:32px;min-height:32px;padding:4px 8px}
+#room .presentation-tools.board-toolbar .tool-color,
+#room .presentation-tools.board-toolbar .tool-size{display:flex;align-items:center;gap:5px}
+#room .presentation-tools.board-toolbar .tool-color input{width:26px;height:26px;padding:0}
+#room .presentation-tools.board-toolbar .tool-size input{width:65px}
+
+#room .viewer-scroll{
+  position:relative!important;
+  inset:auto!important;
+  z-index:1;
+  order:1;
+  display:flex!important;
+  flex:1 1 0;
+  align-items:flex-start;
+  justify-content:flex-start;
+  min-width:0;
+  min-height:0;
+  width:100%;
+  padding:8px;
+  overflow:auto!important;
+  box-sizing:border-box;
+  background:#fff;
+  overscroll-behavior:contain;
+}
 #room .viewer-scroll[hidden]{display:none!important}
-#room .doc-wrap{position:relative;flex:none;margin-inline:auto;max-width:none!important;max-height:none!important}
-#room .board-more-menu{z-index:90}
+
+#room .presentation-placeholder{
+  position:absolute;
+  inset:0;
+  z-index:2;
+}
+#room .slide-strip{order:2;flex:0 0 auto}
+#room .media-player{z-index:6}
+
+#room .doc-wrap{
+  position:relative;
+  display:block;
+  flex:0 0 auto;
+  max-width:none!important;
+  max-height:none!important;
+  margin:auto;
+  box-sizing:border-box;
+}
+#room .doc-wrap.board-canvas-wrap{
+  width:100%;
+  height:100%;
+  min-width:1px;
+  min-height:1px;
+  margin:auto;
+  overflow:hidden;
+  border-radius:7px;
+  background:#fff;
+  box-shadow:none;
+}
+#room .doc-wrap.board-canvas-wrap>.board-surface{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0;
+}
+#room #annotationCanvas{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  width:100%;
+  height:100%;
+  touch-action:none;
+}
+
+/* A closed side panel gives the whole workspace to the board. */
 #room .side{
-  display:none!important;grid-column:2;grid-row:1;position:relative!important;inset:auto!important;
-  width:auto!important;height:100%!important;min-width:0;min-height:0;max-height:none!important;
-  overflow:hidden;border-radius:14px;
+  display:none!important;
+  position:relative!important;
+  inset:auto!important;
+  grid-column:2;
+  grid-row:1;
+  width:auto!important;
+  height:100%!important;
+  min-width:0;
+  min-height:0;
+  max-height:none!important;
+  overflow:hidden;
 }
+#room.panel-open .workspace{
+  grid-template-columns:minmax(0,1fr) minmax(280px,320px)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+}
+#room.panel-open .side{
+  display:grid!important;
+  grid-column:2;
+  grid-row:1;
+  width:auto!important;
+  height:100%!important;
+  min-height:0;
+  max-height:none!important;
+}
+#room.panel-open .stage{grid-column:1;grid-row:1}
 
-/* Desktop uses the full width when the side panel is closed. */
-@media(min-width:681px){
-  #room .workspace{grid-template-columns:minmax(0,1fr)}
-  #room .workspace:has(#sidePanel.chat-open),
-  #room .workspace:has(#sidePanel.mobile-open){grid-template-columns:minmax(0,1fr) 300px}
-  #room .stage{grid-column:1;grid-row:1}
+#room.chat-panel-open .side{
+  grid-template-rows:minmax(0,1fr)!important;
 }
-#room .side.mobile-open,#room .side.chat-open{display:grid!important}
-#room .side.chat-open{grid-template-rows:minmax(0,1fr)!important}
-#room .side.chat-open .gallery,#room .side.chat-open .side-tabs{display:none!important}
-#room .side.chat-open .side-content{display:flex!important;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
-#room .side.chat-open .panel:not(.active){display:none!important}
-#room .side.chat-open .panel.active{display:flex!important;flex:1;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
-#room .side.chat-open .chat-list{flex:1 1 auto;min-height:0;overflow:auto}
-#room .side.chat-open .chat-form{display:flex;flex:0 0 auto;gap:7px}
-#room .side.chat-open .chat-form input{flex:1;min-width:0}
-#room .toolbar{min-width:0;min-height:64px;display:flex;align-items:center;justify-content:center;gap:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap}
+#room.chat-panel-open .side .gallery,
+#room.chat-panel-open .side .side-tabs{display:none!important}
+#room.chat-panel-open .side .side-content{
+  display:flex!important;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+}
+#room.chat-panel-open .side .panel{display:none!important}
+#room.chat-panel-open .side #chatPanel{
+  display:flex!important;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+}
+#room.chat-panel-open .side #chatList{
+  display:flex;
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+}
+#room.chat-panel-open .side .chat-form{
+  display:flex;
+  flex:0 0 auto;
+  gap:7px;
+  min-width:0;
+}
+#room.chat-panel-open .side .chat-form input{flex:1;min-width:0}
+
+#room .toolbar{
+  position:relative;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:0;
+  min-height:64px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  white-space:nowrap;
+  padding:6px 12px calc(6px + env(safe-area-inset-bottom));
+  scrollbar-width:none;
+}
+#room .toolbar::-webkit-scrollbar{display:none}
 #room .toolbar .control{flex:0 0 auto}
-#room .class-menu-scrim[hidden],#room .board-more-menu[hidden]{display:none!important}
+#room .board-more-toggle{font-size:20px!important;margin-inline-start:2px}
+#room .board-more-menu{
+  position:absolute;
+  z-index:90;
+  top:calc(100% + 6px);
+  inset-inline-end:8px;
+  width:min(330px,calc(100vw - 24px));
+  max-height:min(65dvh,460px);
+  overflow:auto;
+  padding:11px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  background:#fff;
+  border:1px solid #dce6ee;
+  border-radius:13px;
+  box-shadow:0 14px 36px rgba(20,45,68,.2);
+}
+#room .board-more-menu[hidden]{display:none!important}
 
-/* Phones: board above, persistent chat below, controls anchored at the bottom. */
-@media(max-width:680px){
-  #room{grid-template-rows:50px minmax(0,1fr) calc(58px + env(safe-area-inset-bottom))}
+/* Tablet and phone: the chat gets its own lower row only when opened. */
+@media(max-width:760px){
+  #room{
+    grid-template-rows:50px minmax(0,1fr) calc(58px + env(safe-area-inset-bottom));
+  }
   #room .room-head{height:50px;min-height:50px;padding-inline:9px}
   #room .workspace{
-    display:grid;grid-template-columns:minmax(0,1fr);
-    grid-template-rows:minmax(0,1fr) minmax(112px,27%);
-    gap:6px;padding:6px;overflow:hidden;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:6px;
+    padding:6px;
   }
-  #room .stage{grid-column:1;grid-row:1;grid-template-rows:24px minmax(0,1fr) 16px;gap:3px}
-  #room .workspace:not(:has(#sidePanel.chat-open)):not(:has(#sidePanel.mobile-open)){grid-template-rows:minmax(0,1fr)}
-  #room .stage-head{min-height:26px;flex-wrap:nowrap;padding-inline:2px}
+  #room .stage{
+    grid-column:1;
+    grid-row:1;
+    grid-template-rows:25px minmax(0,1fr);
+    gap:4px;
+  }
+  #room .stage-head{min-height:25px;padding-inline:2px}
   #room .stage-title{font-size:10px}
-  #room .presentation{border-radius:10px;min-height:0}
-  #room .presentation-tools.board-toolbar{order:-10!important;position:relative!important;z-index:2;flex:0 0 auto!important}
-  #room .viewer-scroll,#room .presentation-placeholder{order:0!important;flex:1 1 0!important;min-height:0!important}
-  #room .viewer-scroll[hidden],#room .presentation-placeholder[hidden],#room .slide-strip[hidden],#room .media-player[hidden]{display:none!important}
-  #room .presentation-tools.board-toolbar{gap:3px;padding:4px}
-  #room .presentation-tools .tools-group{gap:3px;padding:2px}
-  #room .presentation-tools .tools-group button{min-width:28px;min-height:30px;padding:3px 5px;font-size:10px}
-  #room .presentation-tools .tool-size span{display:none}
-  #room .presentation-tools .tool-size input{width:42px}
-  #room .side,#room .side.mobile-open,#room .side.chat-open{
-    grid-column:1;grid-row:2;width:100%!important;height:100%!important;max-height:none!important;
-    min-height:0;position:relative!important;inset:auto!important;border-radius:11px;
+  #room .presentation{border-radius:10px}
+  #room .presentation-tools.board-toolbar{gap:4px;padding:4px}
+  #room .presentation-tools.board-toolbar>.tools-group{gap:3px;padding:2px}
+  #room .presentation-tools.board-toolbar .tools-group button{min-width:28px;min-height:30px;padding:3px 5px;font-size:10px}
+  #room .presentation-tools.board-toolbar .tool-size span{display:none}
+  #room .presentation-tools.board-toolbar .tool-size input{width:43px}
+
+  #room.panel-open .workspace{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(100px,1fr) minmax(130px,30%)!important;
   }
-  #room .side.chat-open{grid-template-rows:minmax(0,1fr)!important}
-  #room .side.chat-open .chat-list{padding:5px 8px}
-  #room .side.chat-open .chat-form{padding:6px;gap:6px}
-  #room .side.chat-open .chat-form input,#room .side.chat-open .chat-form button{min-height:38px}
+  #room.panel-open .stage{grid-column:1;grid-row:1}
+  #room.panel-open .side{
+    display:grid!important;
+    grid-column:1;
+    grid-row:2;
+    width:100%!important;
+    height:100%!important;
+    min-height:0;
+    max-height:none!important;
+    border-radius:11px;
+  }
+  #room.panel-open:not(.chat-panel-open) .side{
+    grid-template-rows:38px minmax(0,1fr)!important;
+  }
+  #room.panel-open:not(.chat-panel-open) .side .gallery{display:none!important}
+  #room.panel-open .side .side-tabs,
+  #room.panel-open .side .side-tabs button{min-height:38px}
+  #room.chat-panel-open .side{grid-template-rows:minmax(0,1fr)!important}
+  #room.chat-panel-open .side .chat-list{padding:5px 8px}
+  #room.chat-panel-open .side .chat-form{padding:6px;gap:6px}
+  #room.chat-panel-open .side .chat-form input,
+  #room.chat-panel-open .side .chat-form button{min-height:38px}
+
   #room .toolbar{
-    min-height:58px;height:auto;justify-content:space-around;gap:4px;
+    min-height:58px;
+    height:auto;
+    justify-content:space-around;
+    gap:4px;
     padding:4px 5px calc(4px + env(safe-area-inset-bottom));
   }
-  #room .toolbar .control{flex:1 1 0;min-width:0;min-height:44px;padding:5px 3px;justify-content:center;gap:0}
+  #room .toolbar .control{
+    flex:1 1 0;
+    min-width:0;
+    min-height:44px;
+    justify-content:center;
+    gap:0;
+    padding:5px 3px;
+  }
   #room .toolbar .control .ico{font-size:17px}
   #room .toolbar .control .txt{display:none}
-  #room .class-menu-scrim{position:fixed;align-items:flex-end;justify-content:center;padding:8px 8px calc(64px + env(safe-area-inset-bottom))}
+  #room .class-menu-scrim{
+    position:fixed;
+    align-items:flex-end;
+    justify-content:center;
+    padding:8px 8px calc(64px + env(safe-area-inset-bottom));
+  }
   #room .class-menu{width:100%;max-height:min(72dvh,600px)}
-  #room .audio-panel{position:fixed;right:10px;left:10px;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;transform:none}
+  #room .audio-panel{
+    position:fixed;
+    right:10px;
+    left:10px;
+    bottom:calc(64px + env(safe-area-inset-bottom));
+    width:auto;
+    transform:none;
+  }
   #room .panel-scrim{display:none!important}
 }
-/* Narrow phones and short landscape screens. */
-@media(max-width:370px){
-  #room .workspace{grid-template-rows:minmax(0,1fr) minmax(104px,29%);padding:4px;gap:4px}
-  #room .toolbar{gap:2px;padding-inline:3px}
-  #room .toolbar .control{min-height:41px}
+
+/* When the virtual keyboard is open, preserve a useful message composer area. */
+@media(max-width:760px){
+  #room.keyboard-open.panel-open .workspace{
+    grid-template-rows:minmax(90px,1fr) minmax(135px,40%)!important;
+  }
 }
+
+/* Very narrow phones. */
+@media(max-width:370px){
+  #room .workspace{padding:4px;gap:4px}
+  #room .toolbar{gap:2px;padding-inline:3px}
+  #room .toolbar .control{min-height:41px;padding-inline:3px}
+  #room .presentation-tools.board-toolbar .tool-size input{width:36px}
+  #room .presentation-tools.board-toolbar .tools-group button{min-width:26px;padding-inline:4px}
+}
+
+/* Compact landscape phones. */
 @media(max-height:520px) and (max-width:900px){
   #room{grid-template-rows:44px minmax(0,1fr) 50px}
   #room .room-head{height:44px;min-height:44px}
-  #room .workspace{grid-template-rows:minmax(0,1fr) minmax(92px,25%);padding:4px}
+  #room .workspace{padding:4px}
+  #room.panel-open .workspace{grid-template-rows:minmax(85px,1fr) minmax(105px,35%)!important}
+  #room.keyboard-open.panel-open .workspace{grid-template-rows:minmax(80px,1fr) minmax(120px,42%)!important}
   #room .toolbar{min-height:50px;padding-block:3px}
+}
+
+/* Wide desktops keep a broad board and a compact chat column. */
+@media(min-width:1200px){
+  #room.panel-open .workspace{grid-template-columns:minmax(0,1fr) minmax(300px,340px)!important}
+  #room .workspace{padding:12px;gap:12px}
+  #room .stage{grid-template-rows:36px minmax(0,1fr);gap:8px}
 }
