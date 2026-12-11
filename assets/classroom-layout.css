@@ -13,11 +13,19 @@
 }
 #room .stage{
   grid-column:1;grid-row:1;min-width:0;min-height:0;height:100%!important;
-  display:grid;grid-template-rows:34px minmax(0,1fr) 24px;gap:6px;
+  display:grid;grid-template-rows:30px minmax(0,1fr) 20px;gap:4px;
 }
 #room .presentation{
-  display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;overflow:hidden;
+  display:flex!important;flex-direction:column!important;min-width:0;min-height:0;
+  position:relative;overflow:hidden;gap:0;
 }
+/* Never let layout rules reveal elements intentionally hidden by the app. */
+#room .presentation [hidden],
+#room .presentation-tools[hidden],
+#room .viewer-scroll[hidden],
+#room .presentation-placeholder[hidden],
+#room .slide-strip[hidden],
+#room .media-player[hidden]{display:none!important;}
 #room .presentation-tools.board-toolbar{
   position:relative!important;inset:auto!important;top:auto!important;right:auto!important;left:auto!important;
   width:100%!important;flex:0 0 auto;max-width:100%;display:flex;align-items:center;
@@ -26,12 +34,13 @@
 }
 #room .presentation-tools.board-toolbar[hidden]{display:none!important}
 /* The board controls must precede the canvas, not follow it in DOM flow. */
-#room .presentation-tools.board-toolbar{order:0}
-#room .viewer-scroll,#room .presentation-placeholder{order:1}
-#room .slide-strip{order:2}
-#room .media-player{order:3}
+#room .presentation-tools.board-toolbar{order:-10!important;flex:0 0 auto!important}
+#room .viewer-scroll,#room .presentation-placeholder{order:0!important;flex:1 1 0!important;min-height:0!important}
+#room .slide-strip{order:5!important;flex:0 0 auto!important}
+#room .media-player{order:6!important;flex:0 0 auto!important}
 #room .presentation-tools .tools-group{display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
-#room .viewer-scroll{flex:1 1 auto;min-height:0;min-width:0;display:block!important;overflow:auto!important}
+#room .viewer-scroll{flex:1 1 0;min-height:0;min-width:0;display:block;overflow:auto!important}
+#room .viewer-scroll[hidden]{display:none!important}
 #room .doc-wrap{position:relative;flex:none;margin-inline:auto;max-width:none!important;max-height:none!important}
 #room .board-more-menu{z-index:90}
 #room .side{
@@ -61,11 +70,14 @@
     grid-template-rows:minmax(0,1fr) minmax(112px,27%);
     gap:6px;padding:6px;overflow:hidden;
   }
-  #room .stage{grid-column:1;grid-row:1;grid-template-rows:26px minmax(0,1fr) 18px;gap:4px}
+  #room .stage{grid-column:1;grid-row:1;grid-template-rows:24px minmax(0,1fr) 16px;gap:3px}
   #room .workspace:not(:has(#sidePanel.chat-open)):not(:has(#sidePanel.mobile-open)){grid-template-rows:minmax(0,1fr)}
   #room .stage-head{min-height:26px;flex-wrap:nowrap;padding-inline:2px}
   #room .stage-title{font-size:10px}
-  #room .presentation{border-radius:10px}
+  #room .presentation{border-radius:10px;min-height:0}
+  #room .presentation-tools.board-toolbar{order:-10!important;position:relative!important;z-index:2;flex:0 0 auto!important}
+  #room .viewer-scroll,#room .presentation-placeholder{order:0!important;flex:1 1 0!important;min-height:0!important}
+  #room .viewer-scroll[hidden],#room .presentation-placeholder[hidden],#room .slide-strip[hidden],#room .media-player[hidden]{display:none!important}
   #room .presentation-tools.board-toolbar{gap:3px;padding:4px}
   #room .presentation-tools .tools-group{gap:3px;padding:2px}
   #room .presentation-tools .tools-group button{min-width:28px;min-height:30px;padding:3px 5px;font-size:10px}
