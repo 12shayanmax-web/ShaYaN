@@ -438,6 +438,7 @@ async def classroom_socket(
                 "files": {},
                 "chat_history": [],
                 "active_presentation": {"type": "board"},
+                "presentation_visible": True,
                 "attendance": {}
             }
 
@@ -482,13 +483,13 @@ async def classroom_socket(
             "role": role,
             "can_publish": (role == "teacher"),
             "permissions": {
-                "microphone": role == "teacher",
+                "microphone": True,
                 "camera": role == "teacher",
                 "board_write": role == "teacher",
                 "file_upload": role == "teacher",
                 "screen_share": role == "teacher",
-                "chat": True,
-                "raise_hand": True
+                "chat": role == "teacher",
+                "raise_hand": role == "teacher"
             },
             "last_chat": 0
         }
@@ -537,6 +538,7 @@ async def classroom_socket(
                 for fid, item in room["files"].items()
             ],
             "active_presentation": room.get("active_presentation"),
+            "presentation_visible": room.get("presentation_visible", True),
             "attendance": room.get("attendance", {})
         }
 
@@ -744,7 +746,18 @@ async def classroom_socket(
                         continue
                     presentation = {**current, "page": max(1, min(500, int(presentation.get("page", 1))))}
                 room["active_presentation"] = presentation
+                room["presentation_visible"] = True
                 await broadcast(room, {"type": "presentation_update", "presentation": presentation})
+
+            elif kind == "presentation_visibility_set":
+                if client["role"] != "teacher":
+                    continue
+                visible = bool(message.get("visible", True))
+                room["presentation_visible"] = visible
+                await broadcast(room, {
+                    "type": "presentation_visibility_update",
+                    "visible": visible
+                })
 
             elif kind == "attendance_mark":
                 if client["role"] != "teacher":
