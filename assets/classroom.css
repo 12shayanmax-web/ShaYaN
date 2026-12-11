@@ -666,7 +666,8 @@ html.low-motion #room .side { box-shadow:none!important; }
 #room .side.chat-open{grid-template-rows:minmax(0,1fr)!important}
 #room .side.chat-open .gallery,#room .side.chat-open .side-tabs{display:none!important}
 #room .side.chat-open .side-content{display:flex!important;min-height:0;overflow:hidden}
-#room .side.chat-open .panel{display:flex!important;min-height:0;overflow:hidden;flex-direction:column}
+#room .side.chat-open .panel:not(.active){display:none!important}
+#room .side.chat-open .panel.active{display:flex!important;min-height:0;overflow:hidden;flex-direction:column}
 #room .side.chat-open .chat-list{flex:1;min-height:0;overflow:auto}
 #room .side.chat-open .chat-form{display:flex;flex:none;gap:7px;padding:10px}
 #room .side.chat-open .chat-form input{flex:1;min-width:0}
