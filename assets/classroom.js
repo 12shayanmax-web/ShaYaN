@@ -6,6 +6,7 @@ if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudfl
 let socket=null,mediaRoom=null,roomId="",myId="",sessionKey="",myName="",isTeacher=false,canPublish=false,leaving=false;
 let micOn=false,cameraOn=false,screenOn=false,presentationVisible=true,chatCooldown=0,chatTimer=null,toastTimer=null,joinTimer=null,anonymousQuestionAt=0,currentPrompt=null,anonymousQuestionCount=0;
 let participants=new Map(),files=new Map(),activeFile=null,pdfDoc=null,pdfPage=1,zoom=1,activeTool="select",drawing=false,currentStroke=null,mediaObjectUrl=null,videoSyncLock=false;
+let docNaturalWidth=16,docNaturalHeight=9;
 const enc=new TextEncoder(),dec=new TextDecoder();
 function toast(message){const el=$("toast");el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000)}
 function setConnect(title,message,showCancel=false){$("connectTitle").textContent=title;$("connectMessage").textContent=message;$("connectSpinner").hidden=showCancel;$("cancelConnect").hidden=!showCancel;$("connectOverlay").hidden=false}
@@ -78,6 +79,7 @@ function updatePermissionUI(){
  const hasPrompt=!isTeacher&&!!currentPrompt;
  const canWrite=allowed("board_write");
 
+ // Main controls and message access are core features for every class member.
  show($("classMenuToggle"),true);
  show($("chatToggle"),true);
  show($("soundBtn"),true);
@@ -87,13 +89,23 @@ function updatePermissionUI(){
  show($("stageActions"),false);
  show($("sidePanel"),true);
 
+ // Optional publishing/upload controls appear only after explicit teacher permission.
  show($("micBtn"),allowed("microphone"));
  show($("cameraBtn"),allowed("camera"));
  show($("screenBtn"),allowed("screen_share"));
  show($("raiseHandBtn"),!isTeacher&&allowed("raise_hand"));
  show($("uploadBtn"),allowed("file_upload"));
 
- show($("boardToolsMenu"),canWrite);
+ // Viewing controls (select, hand-pan and zoom) remain available to everyone.
+ show($("boardToolsMenu"),true);
+ document.querySelectorAll("[data-board-tool]").forEach(button=>{
+  const tool=button.dataset.boardTool;
+  button.hidden=!canWrite&&!["select","hand"].includes(tool);
+ });
+ document.querySelectorAll("[data-board-action]").forEach(button=>{
+  const action=button.dataset.boardAction;
+  button.hidden=!isTeacher&&!["fit","export"].includes(action);
+ });
  show($("classInteractionMenu"),isTeacher||allowed("raise_hand")||hasPrompt);
  show($("teacherClassMenu"),isTeacher);
  show($("studentMenuActions"),!isTeacher);
@@ -103,10 +115,13 @@ function updatePermissionUI(){
  show($("fullScreenBtn"),isTeacher);
  show($("copyInvite"),isTeacher);
  show($("menuFilesBtn"),isTeacher||allowed("file_upload"));
- show($("menuZoomIn"),canWrite);
- show($("menuZoomOut"),canWrite);
- show($("menuZoomFit"),canWrite);
+ show($("menuPreviousPage"),isTeacher);
+ show($("menuNextPage"),isTeacher);
+ show($("menuZoomIn"),true);
+ show($("menuZoomOut"),true);
+ show($("menuZoomFit"),true);
 
+ // Chat remains reachable; roster and teacher-management panels remain private to the teacher.
  show(document.querySelector('.side-tabs [data-tab="chatPanel"]'),true);
  show(document.querySelector('.side-tabs [data-tab="peoplePanel"]'),isTeacher);
  show(document.querySelector('.side-tabs [data-tab="interactPanel"]'),isTeacher||(!isTeacher&&(allowed("raise_hand")||hasPrompt)));
@@ -410,6 +425,7 @@ function openClassMenu(){$("classMenuScrim").hidden=false;$("classMenuToggle").s
 function closeClassMenu(){$("classMenuScrim").hidden=true;$("classMenuToggle").setAttribute("aria-expanded","false");$("classMenuToggle").classList.remove("active")}
 $("classMenuToggle").onclick=()=>{$("classMenuScrim").hidden?openClassMenu():closeClassMenu()};
 $("closeClassMenu").onclick=closeClassMenu;
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeClassMenu();$("audioPanel").hidden=true;closeSidePanel()}});
 $("classMenuScrim").addEventListener("click",e=>{if(e.target===$("classMenuScrim"))closeClassMenu()});
 $("soundBtn").onclick=()=>{$("audioPanel").hidden=!$("audioPanel").hidden;closeClassMenu()};
 $("closeAudioPanel").onclick=()=>$("audioPanel").hidden=true;
