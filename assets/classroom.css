@@ -750,3 +750,45 @@ html.low-motion #room .side { box-shadow:none!important; }
  #room .workspace:has(#sidePanel.chat-open){grid-template-columns:minmax(0,1fr) minmax(330px,380px)}
  #room .class-menu{width:560px}
 }
+
+/* Compact board-first toolbar: frequent actions stay above the canvas. */
+#room .presentation{display:flex;flex-direction:column;min-height:0}
+#room .board-toolbar{position:relative;z-index:25;flex:0 0 auto;display:flex;align-items:center;justify-content:flex-start;padding:7px 10px;background:#f7fafc;border-bottom:1px solid #dce7ef;overflow:visible}
+#room .board-toolbar-main{width:100%;display:flex;align-items:center;gap:7px;min-width:0}
+#room .board-quick-tools,#room .board-page-tools{display:flex;align-items:center;gap:4px;padding:3px;background:#fff;border:1px solid #dce6ee;border-radius:10px}
+#room .board-toolbar button{min-width:34px;min-height:34px;padding:5px 9px;border:1px solid #dce6ee;border-radius:8px;color:#35546d;background:#fff;font-size:14px;font-weight:700}
+#room .board-toolbar button.active{color:#fff;background:#2f78a8;border-color:#2f78a8}
+#room .board-toolbar button:disabled{opacity:.42}
+#room .board-color{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #dce6ee;border-radius:8px;background:#fff}
+#room .board-color input{width:25px;height:25px;padding:0;border:0;background:transparent}
+#room .board-width{display:flex;align-items:center;gap:6px;min-width:94px;color:#60798e;font-size:9px}
+#room .board-width input{width:72px;min-width:40px}
+#room .board-page-tools span{min-width:36px;text-align:center;color:#60798e;font-size:9px}
+#room .board-more-toggle{margin-inline-start:auto;font-size:22px!important;line-height:1}
+#room .board-more-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:10px;width:min(330px,calc(100% - 20px));max-height:min(65dvh,460px);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #dce6ee;border-radius:13px;box-shadow:0 14px 36px rgba(20,45,68,.2)}
+#room .board-more-menu[hidden]{display:none!important}
+#room .board-more-heading{font-size:11px;font-weight:800;color:#35546d}
+#room .board-more-menu .board-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#room .board-more-menu .board-tool-grid button,#room .board-more-actions button{min-height:36px;font-size:10px}
+#room .board-more-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#room .presentation-tools{display:none!important}
+@media(max-width:900px){
+ #room .board-toolbar{padding:5px 6px}
+ #room .board-toolbar-main{gap:4px}
+ #room .board-toolbar button{min-width:30px;min-height:31px;padding:4px 6px}
+ #room .board-width{min-width:72px;gap:3px}
+ #room .board-width input{width:48px}
+ #room .board-page-tools{gap:2px}
+ #room .board-page-tools span{min-width:28px}
+}
+@media(max-width:430px){
+ #room .board-toolbar{padding:4px}
+ #room .board-toolbar-main{gap:3px}
+ #room .board-toolbar button{min-width:28px;min-height:29px;padding:3px 5px}
+ #room .board-color{width:29px;height:29px}
+ #room .board-color input{width:22px;height:22px}
+ #room .board-width{min-width:48px}
+ #room .board-width span{display:none}
+ #room .board-width input{width:45px}
+ #room .board-page-tools button:nth-of-type(1),#room .board-page-tools button:nth-of-type(2){display:none}
+}
