@@ -467,14 +467,8 @@ async def classroom_socket(
         if is_first:
             room["owner"] = client_id
 
-        # اختصاص حداکثر ۱۰ جایگاه انتشار
-        used_slots = sum(
-            1
-            for item in clients.values()
-            if item["can_publish"]
-        )
-
-        can_publish = used_slots < MAX_PUBLISHERS
+        # دانش‌آموز تا زمان اجازهٔ صریح مدرس امکان انتشار رسانه ندارد.
+        can_publish = role == "teacher"
 
         client = {
             "ws": websocket,
@@ -483,7 +477,7 @@ async def classroom_socket(
             "role": role,
             "can_publish": can_publish,
             "permissions": {
-                "microphone": True,
+                "microphone": role == "teacher",
                 "camera": role == "teacher",
                 "board_write": role == "teacher",
                 "file_upload": role == "teacher",
