@@ -91,33 +91,31 @@
     <div class="presentation-placeholder active" id="emptyState"><div><div class="empty-icon">▣</div><strong>فضای ارائه آماده است</strong><span>یک عکس، PDF یا ویدئو انتخاب کنید تا در همین قسمت برای همه نمایش داده شود.<br>می‌توانید روی عکس و صفحات PDF یادداشت بنویسید.</span></div></div>
     <div class="viewer-scroll" id="viewerScroll" hidden><div class="doc-wrap" id="docWrap"></div></div>
     <div class="slide-strip" id="slideStrip" hidden aria-label="اسلایدهای فایل PDF"><div class="slide-strip-track" id="slideStripTrack"></div></div>
-    <div class="board-toolbar" id="presentationTools" aria-label="ابزارهای تخته">
-    <div class="board-toolbar-main">
-     <div class="board-quick-tools" role="group" aria-label="ابزارهای پرکاربرد">
-      <button id="selectTool" class="active" title="انتخاب و جابه‌جایی" aria-label="انتخاب">↖</button><button id="penTool" title="قلم" aria-label="قلم">✎</button><button id="eraserTool" title="پاک‌کن" aria-label="پاک‌کن">⌫</button>
+    <div class="presentation-tools board-toolbar" id="presentationTools" hidden aria-label="ابزارهای تخته">
+      <div class="tools-group board-toolbar-main">
+       <button id="selectTool" class="active" title="انتخاب و جابه‌جایی">↖</button>
+       <button id="penTool" title="قلم">✎</button><button id="eraserTool" title="پاک‌کن">⌫</button>
+       <label class="tool-color" id="boardColorControl" title="رنگ قلم"><input id="penColor" type="color" value="#2878d0" aria-label="رنگ قلم"></label>
+       <label class="tool-size" id="boardWidthControl" title="ضخامت قلم"><span>ضخامت</span><input id="penWidth" type="range" min="1" max="18" value="3" aria-label="ضخامت قلم"></label>
+       <button id="prevPage" title="صفحه قبل">‹</button><span id="pageLabel" style="font-size:9px;min-width:38px;text-align:center">— / —</span><button id="nextPage" title="صفحه بعد">›</button>
+       <button id="zoomOut" title="کوچک‌نمایی">−</button><button id="zoomIn" title="بزرگ‌نمایی">＋</button>
+       <button type="button" class="board-more-toggle" id="boardMoreToggle" aria-expanded="false" aria-controls="boardMoreMenu" title="ابزارهای بیشتر">⋯</button>
+      </div>
+      <div class="board-more-menu" id="boardMoreMenu" hidden>
+       <div class="board-more-heading">ابزارهای بیشتر تخته</div>
+       <div class="board-tool-grid">
+        <button type="button" data-board-tool="hand">✋ <span>جابجایی صفحه</span></button><button type="button" id="markerTool" data-board-tool="marker">▰ <span>هایلایتر</span></button>
+        <button type="button" data-board-tool="line">╱ <span>خط</span></button><button type="button" data-board-tool="arrow">➜ <span>فلش</span></button>
+        <button type="button" data-board-tool="rect">▭ <span>مستطیل</span></button><button type="button" data-board-tool="ellipse">◯ <span>بیضی</span></button>
+        <button type="button" data-board-tool="text">T <span>متن</span></button><button type="button" data-board-tool="sticky">▤ <span>یادداشت</span></button>
+       </div>
+       <div class="board-style-controls">
+        <button type="button" id="toggleBoardGrid" aria-pressed="false">نمایش شبکه</button><button type="button" data-board-action="undo">↶ بازگشت</button>
+        <button type="button" data-board-action="redo">↷ انجام دوباره</button><button type="button" data-board-action="fit">نمایش کامل</button>
+        <button type="button" id="clearMarks">پاک‌کردن تخته</button><button type="button" data-board-action="export">دریافت تصویر</button>
+       </div>
+      </div>
      </div>
-     <label class="board-color" id="boardColorControl" title="رنگ قلم"><input id="penColor" type="color" value="#2878d0" aria-label="رنگ قلم"></label>
-     <label class="board-width" id="boardWidthControl" title="ضخامت قلم"><span>ضخامت</span><input id="penWidth" type="range" min="1" max="18" value="3" aria-label="ضخامت قلم"></label>
-     <div class="board-page-tools" role="group" aria-label="صفحه و بزرگ‌نمایی">
-      <button id="prevPage" title="صفحه قبل">‹</button><span id="pageLabel">— / —</span><button id="nextPage" title="صفحه بعد">›</button><button id="zoomOut" title="کوچک‌نمایی">−</button><button id="zoomIn" title="بزرگ‌نمایی">＋</button>
-     </div>
-     <button type="button" class="board-more-toggle" id="boardMoreToggle" aria-expanded="false" aria-controls="boardMoreMenu" title="ابزارهای بیشتر">⋯</button>
-    </div>
-    <div class="board-more-menu" id="boardMoreMenu" hidden>
-     <div class="board-more-heading">ابزارهای بیشتر تخته</div>
-     <div class="board-tool-grid">
-      <button type="button" data-board-tool="hand">✋ <span>جابجایی صفحه</span></button><button type="button" id="markerTool" data-board-tool="marker">▰ <span>هایلایتر</span></button>
-      <button type="button" data-board-tool="line">╱ <span>خط</span></button><button type="button" data-board-tool="arrow">➜ <span>فلش</span></button>
-      <button type="button" data-board-tool="rect">▭ <span>مستطیل</span></button><button type="button" data-board-tool="ellipse">◯ <span>بیضی</span></button>
-      <button type="button" data-board-tool="text">T <span>متن</span></button><button type="button" data-board-tool="sticky">▤ <span>یادداشت</span></button>
-     </div>
-     <div class="board-more-actions">
-      <button type="button" data-board-action="undo">↶ بازگشت</button><button type="button" data-board-action="redo">↷ انجام دوباره</button>
-      <button type="button" data-board-action="fit">نمایش کامل</button><button type="button" id="clearMarks">پاک‌کردن تخته</button>
-      <button type="button" data-board-action="export">دریافت تصویر</button><button type="button" id="toggleBoardGrid" aria-pressed="false">نمایش شبکه</button>
-     </div>
-    </div>
-   </div>
     <div class="media-player" id="mediaPlayer" hidden><button id="playPause">▶</button><span class="media-time" id="currentTime">00:00</span><input id="seekBar" type="range" min="0" max="1000" value="0"><span class="media-time" id="duration">00:00</span><button id="muteVideo">🔊</button></div>
    </section>
    <div class="stage-head"><div class="stage-title" id="contentTitle">هنوز محتوایی انتخاب نشده</div><div class="stage-actions"><span class="room-meta" id="contentHint">محتوای کلاس در این قسمت نمایش داده می‌شود</span></div></div>
@@ -176,7 +174,6 @@
      <button type="button" id="anonymousInboxToggle">✉ سؤال‌های ناشناس <span id="anonymousQuestionCount">۰</span></button>
     </div>
    </div>
-   </div>
    <div class="menu-section" id="screenShareMenu" hidden>
     <div class="menu-section-title"><strong>اشتراک صفحه</strong><span>ارسال نمایشگر به کلاس</span></div>
     <div class="menu-action-grid">
@@ -205,6 +202,6 @@
 <div id="filesModal" class="files-modal" hidden><section class="files-dialog"><div class="files-dialog-head"><strong>فایل‌های کلاس</strong><button class="small-btn" id="closeFilesPanel">بستن ✕</button></div><div class="file-list" id="fileList"></div></section></div>
 <div id="connectOverlay" hidden><div class="connect-card"><div class="spinner" id="connectSpinner"></div><strong id="connectTitle">در حال اتصال به کلاس...</strong><p id="connectMessage" style="font-size:11px;line-height:1.9;color:var(--muted)">لطفاً چند لحظه صبر کنید.</p><button class="btn secondary" id="cancelConnect" hidden>بازگشت</button></div></div>
 <div class="toast" id="toast" hidden></div>
-<script defer src="/assets/classroom.js?v=20261211-9"></script>
+<script defer src="/assets/classroom.js?v=20261211-10"></script>
 </body>
 </html>
