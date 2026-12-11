@@ -1028,10 +1028,10 @@ html.low-motion #lobby .quick-entry,html.low-motion #lobby .future-class-scene{b
 <footer class="lobby-footer">مدرسه مجازی · محیط تعاملی تدریس آنلاین</footer>
 </div>
 <div id="room" hidden>
- <header class="room-head"><div class="room-ident"><div class="brand-mark">م</div><div style="min-width:0"><div class="room-name" id="roomTitle">کلاس آنلاین</div><div class="room-meta" id="roleLabel">در حال اتصال...</div></div></div><div class="head-actions"><span class="room-code" id="roomCode">---</span><button class="small-btn" id="copyInvite">🔗 دعوت</button><button class="small-btn drawer-toggle" id="mobilePanelToggle" aria-label="باز کردن پنل‌ها">☰ پنل‌ها</button></div></header>
+ <header class="room-head"><div class="room-ident"><div class="brand-mark">م</div><div style="min-width:0"><div class="room-name" id="roomTitle">کلاس آنلاین</div><div class="room-meta" id="roleLabel">در حال اتصال...</div></div></div><div class="head-actions"><span class="room-code" id="roomCode">---</span><button class="small-btn" id="copyInvite" hidden>🔗 دعوت</button><button class="small-btn drawer-toggle" id="mobilePanelToggle" hidden aria-label="باز کردن پنل‌ها">☰ پنل‌ها</button></div></header>
  <div class="workspace">
   <main class="stage">
-   <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><div class="stage-actions"><button class="tool-btn" id="anonymousInboxToggle" hidden>سؤال‌های ناشناس <span id="anonymousQuestionCount">۰</span></button><button class="tool-btn" id="blankBoardBtn">▢ تخته سفید</button><button class="tool-btn" id="openFiles">＋ افزودن محتوا</button><button class="tool-btn" id="showFilesPanel">فایل‌های کلاس</button><button class="tool-btn" id="fullScreenBtn">⛶</button></div></div>
+   <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><div class="stage-actions" id="stageActions" hidden><button class="tool-btn" id="anonymousInboxToggle" hidden>سؤال‌های ناشناس <span id="anonymousQuestionCount">۰</span></button><button class="tool-btn" id="blankBoardBtn">▢ تخته سفید</button><button class="tool-btn" id="openFiles">＋ افزودن محتوا</button><button class="tool-btn" id="showFilesPanel">فایل‌های کلاس</button><button class="tool-btn" id="fullScreenBtn">⛶</button></div></div>
    <section class="presentation" id="presentation">
     <div class="presentation-placeholder active" id="emptyState"><div><div class="empty-icon">▣</div><strong>فضای ارائه آماده است</strong><span>یک عکس، PDF یا ویدئو انتخاب کنید تا در همین قسمت برای همه نمایش داده شود.<br>می‌توانید روی عکس و صفحات PDF یادداشت بنویسید.</span></div></div>
     <div class="viewer-scroll" id="viewerScroll" hidden><div class="doc-wrap" id="docWrap"></div></div>
@@ -1067,12 +1067,12 @@ html.low-motion #lobby .quick-entry,html.low-motion #lobby .future-class-scene{b
  </div>
  <div class="panel-scrim" id="panelScrim" hidden></div>
  <footer class="toolbar">
-  <button class="control" id="micBtn" disabled title="میکروفون"><span class="ico">🎙</span><span class="txt">میکروفون</span></button>
-  <button class="control" id="cameraBtn" disabled title="دوربین"><span class="ico">📷</span><span class="txt">دوربین</span></button>
-  <button class="control" id="screenBtn" disabled title="اشتراک صفحه"><span class="ico">▣</span><span class="txt">اشتراک صفحه</span></button>
-  <button class="control" id="raiseHandBtn" title="درخواست اجازه صحبت"><span class="ico">✋</span><span class="txt">دست بلند کردن</span></button>
-  <button class="control" id="chatToggle" title="پیام‌ها"><span class="ico">💬</span><span class="txt">چت</span></button>
-  <button class="control" id="uploadBtn" title="ارسال فایل"><span class="ico">📎</span><span class="txt">فایل</span></button>
+  <button class="control" hidden id="micBtn" disabled title="میکروفون"><span class="ico">🎙</span><span class="txt">میکروفون</span></button>
+  <button class="control" hidden id="cameraBtn" disabled title="دوربین"><span class="ico">📷</span><span class="txt">دوربین</span></button>
+  <button class="control" hidden id="screenBtn" disabled title="اشتراک صفحه"><span class="ico">▣</span><span class="txt">اشتراک صفحه</span></button>
+  <button class="control" hidden id="raiseHandBtn" title="درخواست اجازه صحبت"><span class="ico">✋</span><span class="txt">دست بلند کردن</span></button>
+  <button class="control" hidden id="chatToggle" title="پیام‌ها"><span class="ico">💬</span><span class="txt">چت</span></button>
+  <button class="control" hidden id="uploadBtn" title="ارسال فایل"><span class="ico">📎</span><span class="txt">فایل</span></button>
   <button class="control danger" id="leaveBtn" title="خروج"><span class="ico">☎</span><span class="txt">خروج</span></button>
   <input type="file" id="fileInput" accept="image/*,application/pdf,video/*,audio/*,.pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,.mov,.mp3,.wav" multiple>
  </footer>
@@ -1159,32 +1159,61 @@ function renderGallery(){const cameraBox=$("cameraList"),speakerBox=$("speakingL
 function updateCounts(){const n=participants.size;$("participantCount").textContent=n+" نفر حاضر";$("peopleCount").textContent=n+" نفر حاضر";renderPeople()}
 function updatePermissionUI(){
  const mine=participants.get(myId)?.permissions||{};
- const allowed=key=>isTeacher||!!mine[key];
- const hide=(el,visible)=>{if(el)el.classList.toggle("role-hidden",!visible)};
+ const allowed=key=>isTeacher||mine[key]===true;
+ const show=(el,visible)=>{if(!el)return;el.hidden=!visible;el.classList.toggle("role-hidden",!visible)};
  const hasPrompt=!isTeacher&&!!currentPrompt;
  const hasSide=isTeacher||allowed("chat")||allowed("raise_hand")||hasPrompt;
  $("room").classList.toggle("student-clean",!hasSide);
- hide($("blankBoardBtn"),isTeacher);
- hide($("copyInvite"),isTeacher);hide($("fullScreenBtn"),isTeacher);
- hide($("prevPage"),isTeacher);hide($("nextPage"),isTeacher);hide($("zoomIn"),isTeacher);hide($("zoomOut"),isTeacher);hide($("clearMarks"),isTeacher);
- hide($("micBtn"),allowed("microphone"));hide($("cameraBtn"),allowed("camera"));hide($("screenBtn"),allowed("screen_share"));
- hide($("uploadBtn"),allowed("file_upload"));hide($("openFiles"),allowed("file_upload"));hide($("showFilesPanel"),allowed("file_upload"));
- hide($("raiseHandBtn"),isTeacher||allowed("raise_hand"));hide($("chatToggle"),allowed("chat"));hide($("mobilePanelToggle"),hasSide);
- hide(document.querySelector(".side-tabs [data-tab=chatPanel]"),allowed("chat"));
- hide(document.querySelector(".side-tabs [data-tab=peoplePanel]"),isTeacher);
- hide(document.querySelector(".side-tabs [data-tab=interactPanel]"),isTeacher||allowed("raise_hand")||hasPrompt);
- hide($("chatPanel"),allowed("chat"));hide(document.querySelector(".people-global-actions"),isTeacher);hide($("attendanceSummary"),isTeacher);
- hide($("studentQuestionCard"),allowed("raise_hand"));hide($("studentReactionsCard"),allowed("raise_hand"));hide($("audioOutputCard"),isTeacher);
+
+ // Student header: no invitation controls; panel access appears only with a granted feature.
+ show($("copyInvite"),isTeacher);
+ show($("mobilePanelToggle"),hasSide);
+
+ // These workspace actions belong to the teacher.
+ show($("stageActions"),isTeacher);
+ show($("blankBoardBtn"),isTeacher);
+ show($("openFiles"),isTeacher);
+ show($("showFilesPanel"),isTeacher);
+ show($("fullScreenBtn"),isTeacher);
+ show($("anonymousInboxToggle"),isTeacher&&anonymousQuestionCount>0);
+
+ // Bottom toolbar: every control is permission-gated; leaving is always available.
+ show($("micBtn"),allowed("microphone"));
+ show($("cameraBtn"),allowed("camera"));
+ show($("screenBtn"),allowed("screen_share"));
+ show($("raiseHandBtn"),!isTeacher&&allowed("raise_hand"));
+ show($("chatToggle"),allowed("chat"));
+ show($("uploadBtn"),allowed("file_upload"));
+
+ // Only permitted student panels are available; the roster is teacher-only.
+ show(document.querySelector(".side-tabs [data-tab=chatPanel]"),allowed("chat"));
+ show(document.querySelector(".side-tabs [data-tab=peoplePanel]"),isTeacher);
+ show(document.querySelector(".side-tabs [data-tab=interactPanel]"),isTeacher||(!isTeacher&&(allowed("raise_hand")||hasPrompt)));
+ show($("chatPanel"),allowed("chat"));
+ show($("peoplePanel"),isTeacher);
+ show($("interactPanel"),isTeacher||(!isTeacher&&(allowed("raise_hand")||hasPrompt)));
+ show($("sidePanel"),hasSide);
+ show(document.querySelector(".people-global-actions"),isTeacher);
+ show($("attendanceSummary"),isTeacher);
+ show($("studentQuestionCard"),!isTeacher&&allowed("raise_hand"));
+ show($("studentReactionsCard"),!isTeacher&&allowed("raise_hand"));
+ show($("studentInteraction"),!isTeacher&&(allowed("raise_hand")||hasPrompt));
+ show($("teacherInteraction"),isTeacher);
+ show($("audioOutputCard"),false);
+
  const toolsVisible=allowed("board_write")&&!!activeFile&&["image","pdf","board"].includes(activeFile.kind);
- $("presentationTools").hidden=!toolsVisible||!presentationVisible;$("clearMarks").disabled=!isTeacher;
- $("micBtn").disabled=!allowed("microphone")||!canPublish;$("cameraBtn").disabled=!allowed("camera")||!canPublish;$("screenBtn").disabled=!allowed("screen_share")||!canPublish;
- $("teacherInteraction").hidden=!isTeacher;$("studentInteraction").hidden=isTeacher;$("anonymousInboxToggle").hidden=true;
+ $("presentationTools").hidden=!toolsVisible||!presentationVisible;
+ $("clearMarks").disabled=!isTeacher;
+ $("micBtn").disabled=!allowed("microphone")||!canPublish;
+ $("cameraBtn").disabled=!allowed("camera")||!canPublish;
+ $("screenBtn").disabled=!allowed("screen_share")||!canPublish;
+
  if(!allowed("chat")&&$("chatPanel").classList.contains("active")){
   const tab=document.querySelector(".side-tabs [data-tab=interactPanel]");
-  if(isTeacher||allowed("raise_hand")||hasPrompt){if(tab)tab.click()}else $("chatPanel").classList.remove("active");
+  if(isTeacher||allowed("raise_hand")||hasPrompt){if(tab)tab.click()}
+  else $("chatPanel").classList.remove("active");
  }
-}
-async function connectMedia(){if(!rtc||!myId||!sessionKey)return;try{const r=await fetch("/api/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room_id:roomId,client_id:myId,session_key:sessionKey})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||"توکن تماس دریافت نشد.");mediaRoom=new rtc.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},videoCaptureDefaults:{resolution:rtc.VideoPresets.h720.resolution,frameRate:24}});mediaRoom.on(rtc.RoomEvent.TrackSubscribed,onTrackSubscribed).on(rtc.RoomEvent.TrackUnsubscribed,onTrackUnsubscribed).on(rtc.RoomEvent.ParticipantConnected,p=>addParticipant({id:p.identity,name:p.name||p.identity})).on(rtc.RoomEvent.ParticipantDisconnected,p=>removeParticipant(p.identity)).on(rtc.RoomEvent.DataReceived,onDataReceived).on(rtc.RoomEvent.ActiveSpeakersChanged,onSpeakers);await mediaRoom.connect(data.url,data.token);mediaRoom.remoteParticipants.forEach(p=>{addParticipant({id:p.identity,name:p.name||p.identity});p.trackPublications.forEach(pub=>{if(pub.track)onTrackSubscribed(pub.track,pub,p)})});addParticipant({id:myId,name:myName,role:isTeacher?"teacher":"student",can_publish:canPublish});updateCounts()}catch(e){console.warn("LiveKit connection:",e);toast("کلاس و چت فعال‌اند، اما سرویس تماس صوتی/تصویری در دسترس نیست.")}}
+}async function connectMedia(){if(!rtc||!myId||!sessionKey)return;try{const r=await fetch("/api/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room_id:roomId,client_id:myId,session_key:sessionKey})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||"توکن تماس دریافت نشد.");mediaRoom=new rtc.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},videoCaptureDefaults:{resolution:rtc.VideoPresets.h720.resolution,frameRate:24}});mediaRoom.on(rtc.RoomEvent.TrackSubscribed,onTrackSubscribed).on(rtc.RoomEvent.TrackUnsubscribed,onTrackUnsubscribed).on(rtc.RoomEvent.ParticipantConnected,p=>addParticipant({id:p.identity,name:p.name||p.identity})).on(rtc.RoomEvent.ParticipantDisconnected,p=>removeParticipant(p.identity)).on(rtc.RoomEvent.DataReceived,onDataReceived).on(rtc.RoomEvent.ActiveSpeakersChanged,onSpeakers);await mediaRoom.connect(data.url,data.token);mediaRoom.remoteParticipants.forEach(p=>{addParticipant({id:p.identity,name:p.name||p.identity});p.trackPublications.forEach(pub=>{if(pub.track)onTrackSubscribed(pub.track,pub,p)})});addParticipant({id:myId,name:myName,role:isTeacher?"teacher":"student",can_publish:canPublish});updateCounts()}catch(e){console.warn("LiveKit connection:",e);toast("کلاس و چت فعال‌اند، اما سرویس تماس صوتی/تصویری در دسترس نیست.")}}
 async function reconnectMedia(){if(mediaRoom){try{await mediaRoom.disconnect()}catch(e){}mediaRoom=null}await connectMedia()}
 function mediaTile(participant){let p=participants.get(participant.identity);if(!p){addParticipant({id:participant.identity,name:participant.name||participant.identity});p=participants.get(participant.identity)}return p}
 function onTrackSubscribed(track,publication,participant){const p=mediaTile(participant);if(!p)return;const el=track.attach();el.autoplay=true;el.playsInline=true;el.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover";if(track.kind==="video"){p.videoEl=el;p.cameraOn=true;renderGallery()}else{el.style.display="none";$("room").append(el)}}
