@@ -1,5 +1,3 @@
-
-500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--bg:#080d19;--surface:#101a2b;--surface2:#17243a;--surface3:#202f49;--line:#ffffff16;--muted:#91a1bb;--text:#f4f7ff;--blue:#718cff;--cyan:#62e4dc;--green:#57d6a0;--red:#ff7187;--shadow:0 20px 70px #0007;--r:18px}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
@@ -807,7 +805,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #room.room-intro-active .toolbar .control:nth-child(5){animation:robotToolDrop .56s ease-out 1.88s both}
 #room.room-intro-active .toolbar .control:nth-child(6){animation:robotToolDrop .56s ease-out 1.96s both}
 #room.room-intro-active .toolbar .control:nth-child(7){animation:robotToolDrop .56s ease-out 2.04s both}
-#robotIntro .robot-intro-actions{left:8px;top:max(8px,env(safe-area-inset-top))}#robotIntro .robot-intro-actions button{padding:8px 10px;font-size:9px}#room.room-intro-active #sidePanel{animation:none!important}#room.room-intro-active .toolbar .control{animation-duration:.48s}}
+#robotIntro .robot-intro-actions{left:8px;top:max(8px,env(safe-area-inset-top))}#robotIntro .robot-intro-actions button{padding:8px 10px;font-size:9px}#room.room-intro-active #sidePanel{animation:none!important}#room.room-intro-active .toolbar .control{animation-duration:.48s}
 @media(prefers-reduced-motion:reduce){#robotIntro{display:none!important}#lobby,#lobby *{scroll-behavior:auto!important;transition:none!important}#lobby.home-intro-active .demo-top,#lobby.home-intro-active .demo-board,#lobby.home-intro-active .demo-side,#lobby.home-intro-active .demo-person,#lobby.home-intro-active .demo-chat,#lobby.home-intro-active .demo-bottom,#lobby.home-intro-active .floating-note,#lobby.home-intro-active .quick-card,#room.room-intro-active .room-head,#room.room-intro-active .stage-head,#room.room-intro-active .presentation,#room.room-intro-active #sidePanel,#room.room-intro-active .side-tabs,#room.room-intro-active .side-content,#room.room-intro-active .toolbar,#room.room-intro-active .toolbar .control{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 /* Home demo pieces enter from the upper edge, each on a slightly different flight path. */
 #lobby.home-intro-active .demo-top{--throw-x:22vw;--throw-y:-66vh;--throw-rotate:-16deg}
