@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/classroom-base.css?v=20261211-3" as="style">
 <link rel="stylesheet" href="/assets/classroom-base.css?v=20261211-3">
 <link rel="stylesheet" href="/assets/classroom.css?v=20261211-3">
-<link rel="stylesheet" href="/assets/classroom-layout.css?v=20261211-11"></head>
+<link rel="stylesheet" href="/assets/classroom-layout.css?v=20261211-12"></head>
 <body>
 <div id="schoolWelcome" class="school-welcome" role="dialog" aria-modal="true" aria-label="معرفی مدرسه مجازی">
  <div class="welcome-orbit" aria-hidden="true"></div>
@@ -89,9 +89,6 @@
   <main class="stage">
    <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><div class="stage-actions" id="stageActions" hidden></div></div>
    <section class="presentation" id="presentation">
-    <div class="presentation-placeholder active" id="emptyState"><div><div class="empty-icon">▣</div><strong>فضای ارائه آماده است</strong><span>یک عکس، PDF یا ویدئو انتخاب کنید تا در همین قسمت برای همه نمایش داده شود.<br>می‌توانید روی عکس و صفحات PDF یادداشت بنویسید.</span></div></div>
-    <div class="viewer-scroll" id="viewerScroll" hidden><div class="doc-wrap" id="docWrap"></div></div>
-    <div class="slide-strip" id="slideStrip" hidden aria-label="اسلایدهای فایل PDF"><div class="slide-strip-track" id="slideStripTrack"></div></div>
     <div class="presentation-tools board-toolbar" id="presentationTools" hidden aria-label="ابزارهای تخته">
       <div class="tools-group board-toolbar-main">
        <button id="selectTool" class="active" title="انتخاب و جابه‌جایی">↖</button>
@@ -117,6 +114,9 @@
        </div>
       </div>
      </div>
+    <div class="presentation-placeholder active" id="emptyState"><div><div class="empty-icon">▣</div><strong>فضای ارائه آماده است</strong><span>یک عکس، PDF یا ویدئو انتخاب کنید تا در همین قسمت برای همه نمایش داده شود.<br>می‌توانید روی عکس و صفحات PDF یادداشت بنویسید.</span></div></div>
+    <div class="viewer-scroll" id="viewerScroll" hidden><div class="doc-wrap" id="docWrap"></div></div>
+    <div class="slide-strip" id="slideStrip" hidden aria-label="اسلایدهای فایل PDF"><div class="slide-strip-track" id="slideStripTrack"></div></div>
     <div class="media-player" id="mediaPlayer" hidden><button id="playPause">▶</button><span class="media-time" id="currentTime">00:00</span><input id="seekBar" type="range" min="0" max="1000" value="0"><span class="media-time" id="duration">00:00</span><button id="muteVideo">🔊</button></div>
    </section>
    <div class="stage-head"><div class="stage-title" id="contentTitle">هنوز محتوایی انتخاب نشده</div><div class="stage-actions"><span class="room-meta" id="contentHint">محتوای کلاس در این قسمت نمایش داده می‌شود</span></div></div>
@@ -203,6 +203,6 @@
 <div id="filesModal" class="files-modal" hidden><section class="files-dialog"><div class="files-dialog-head"><strong>فایل‌های کلاس</strong><button class="small-btn" id="closeFilesPanel">بستن ✕</button></div><div class="file-list" id="fileList"></div></section></div>
 <div id="connectOverlay" hidden><div class="connect-card"><div class="spinner" id="connectSpinner"></div><strong id="connectTitle">در حال اتصال به کلاس...</strong><p id="connectMessage" style="font-size:11px;line-height:1.9;color:var(--muted)">لطفاً چند لحظه صبر کنید.</p><button class="btn secondary" id="cancelConnect" hidden>بازگشت</button></div></div>
 <div class="toast" id="toast" hidden></div>
-<script defer src="/assets/classroom.js?v=20261211-11"></script>
+<script defer src="/assets/classroom.js?v=20261211-12"></script>
 </body>
 </html>
