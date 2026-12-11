@@ -457,13 +457,47 @@ async function leaveRoom(){leaving=true;clearTimeout(joinTimer);clearInterval(ch
 $("leaveBtn").onclick=leaveRoom;
 function openClassMenu(){$("classMenuScrim").hidden=false;$("classMenuToggle").setAttribute("aria-expanded","true");$("classMenuToggle").classList.add("active")}
 function closeClassMenu(){$("classMenuScrim").hidden=true;$("classMenuToggle").setAttribute("aria-expanded","false");$("classMenuToggle").classList.remove("active")}
-function closeBoardMore(){$("boardMoreMenu").hidden=true;$("boardMoreToggle").setAttribute("aria-expanded","false");$("boardMoreToggle").classList.remove("active")}
+function closeBoardMore(){
+ const menu=$("boardMoreMenu"),toggle=$("boardMoreToggle");
+ menu.hidden=true;
+ menu.style.left="";menu.style.top="";menu.style.width="";menu.style.maxHeight="";
+ toggle.setAttribute("aria-expanded","false");
+ toggle.classList.remove("active");
+}
+function positionBoardMore(){
+ const menu=$("boardMoreMenu"),toggle=$("boardMoreToggle");
+ const rect=toggle.getBoundingClientRect();
+ const viewportHeight=window.visualViewport?.height||document.documentElement.clientHeight||window.innerHeight;
+ const viewportWidth=window.visualViewport?.width||document.documentElement.clientWidth||window.innerWidth;
+ const margin=12,width=Math.min(360,Math.max(260,viewportWidth-margin*2));
+ menu.style.width=width+"px";
+ menu.style.maxHeight=Math.max(180,viewportHeight-margin*2)+"px";
+ const box=menu.getBoundingClientRect();
+ const left=Math.max(margin,Math.min(viewportWidth-box.width-margin,rect.right-box.width));
+ let top=rect.bottom+8;
+ if(top+box.height>viewportHeight-margin)top=Math.max(margin,rect.top-box.height-8);
+ menu.style.left=Math.round(left)+"px";
+ menu.style.top=Math.round(top)+"px";
+}
 $("classMenuToggle").onclick=()=>{$("classMenuScrim").hidden?openClassMenu():closeClassMenu()};
 $("closeClassMenu").onclick=closeClassMenu;
-$("boardMoreToggle").onclick=()=>{const open=$("boardMoreMenu").hidden;closeClassMenu();$("boardMoreMenu").hidden=!open;$("boardMoreToggle").setAttribute("aria-expanded",String(open));$("boardMoreToggle").classList.toggle("active",open)};
+$("boardMoreToggle").onclick=()=>{
+ const menu=$("boardMoreMenu"),toggle=$("boardMoreToggle"),open=menu.hidden;
+ closeClassMenu();
+ if(open){
+  const room=$("room");
+  if(menu.parentElement!==room)room.append(menu);
+  menu.hidden=false;
+  toggle.setAttribute("aria-expanded","true");
+  toggle.classList.add("active");
+  requestAnimationFrame(positionBoardMore);
+ }else closeBoardMore();
+};
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeClassMenu();closeBoardMore();$("audioPanel").hidden=true;closeSidePanel()}});
 $("classMenuScrim").addEventListener("click",e=>{if(e.target===$("classMenuScrim"))closeClassMenu()});
-document.addEventListener("click",e=>{if(!$("presentationTools").contains(e.target))closeBoardMore()});
+document.addEventListener("click",e=>{const menu=$("boardMoreMenu"),toggle=$("boardMoreToggle");if(!menu.hidden&&!menu.contains(e.target)&&!toggle.contains(e.target))closeBoardMore()});
+window.addEventListener("resize",()=>{if(!$("boardMoreMenu").hidden)positionBoardMore()},{passive:true});
+window.visualViewport?.addEventListener("resize",()=>{if(!$("boardMoreMenu").hidden)positionBoardMore()},{passive:true});
 $("soundBtn").onclick=()=>{$("audioPanel").hidden=!$("audioPanel").hidden;closeClassMenu()};
 $("closeAudioPanel").onclick=()=>$("audioPanel").hidden=true;
 document.querySelectorAll("[data-board-tool]").forEach(btn=>btn.addEventListener("click",()=>{if(!boardCanWrite())return toast("معلم هنوز اجازهٔ نوشتن روی تخته را نداده است.");setTool(btn.dataset.boardTool);closeClassMenu();closeBoardMore()}));
