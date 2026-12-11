@@ -80,7 +80,7 @@ function updatePermissionUI(){
  const canWrite=allowed("board_write");
 
  // Main controls and message access are core features for every class member.
- show($("classMenuToggle"),true);
+ show($("classMenuToggle"),isTeacher);
  show($("chatToggle"),true);
  show($("soundBtn"),true);
  show($("leaveBtn"),true);
@@ -98,7 +98,7 @@ function updatePermissionUI(){
  show($("uploadBtn"),allowed("file_upload"));
 
  // Viewing controls (select, hand-pan and zoom) remain available to everyone.
- show($("boardToolsMenu"),true);
+ show($("presentationTools"),true);
  document.querySelectorAll("[data-board-tool]").forEach(button=>{
   const tool=button.dataset.boardTool;
   button.hidden=!canWrite&&!["select","hand"].includes(tool);
@@ -109,7 +109,7 @@ function updatePermissionUI(){
  });
  show($("classInteractionMenu"),isTeacher||allowed("raise_hand")||hasPrompt);
  show($("teacherClassMenu"),isTeacher);
- show($("studentMenuActions"),!isTeacher&&(allowed("raise_hand")||allowed("file_upload")));
+ show($("studentMenuActions"),false);
  show($("anonymousInboxToggle"),isTeacher&&anonymousQuestionCount>0);
  show($("blankBoardBtn"),isTeacher);
  show($("openFiles"),isTeacher||allowed("file_upload"));
@@ -273,7 +273,7 @@ function createBoardObject(kind,point){
  if(!promptText||!promptText.trim())return;
  const obj={id:currentContext()+"obj_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
   kind,text:promptText.trim().slice(0,500),x:point.x,y:point.y,
-  color:kind==="sticky"?"#fff1a8":($("menuPenColor")?.value||$("penColor").value||"#2878d0")};
+  color:kind==="sticky"?"#fff1a8":($("penColor")?.value||$("penColor").value||"#2878d0")};
  socketSend({type:"board_object_add",object:obj});
 }
 function endStroke(){
@@ -292,7 +292,7 @@ $("presentation").addEventListener("pointerdown",e=>{
  if(activeTool==="text"||activeTool==="sticky"){createBoardObject(activeTool,pt);return}
  drawing=true;shapeStartPoint=pt;
  const id=(currentContext()+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).slice(0,60);
- const color=$("menuPenColor")?.value||$("penColor").value||"#2878d0",width=Number($("menuPenWidth")?.value||$("penWidth").value||3);
+ const color=$("penColor")?.value||$("penColor").value||"#2878d0",width=Number($("penWidth")?.value||$("penWidth").value||3);
  currentStroke={id,color:activeTool==="marker"?"#f2dc55":color,
   width:activeTool==="marker"?Math.max(10,width*3):activeTool==="eraser"?Math.max(14,width*3):width,
   erase:activeTool==="eraser",tool:activeTool,points:[pt]};
@@ -424,17 +424,20 @@ async function leaveRoom(){leaving=true;clearTimeout(joinTimer);clearInterval(ch
 $("leaveBtn").onclick=leaveRoom;
 function openClassMenu(){$("classMenuScrim").hidden=false;$("classMenuToggle").setAttribute("aria-expanded","true");$("classMenuToggle").classList.add("active")}
 function closeClassMenu(){$("classMenuScrim").hidden=true;$("classMenuToggle").setAttribute("aria-expanded","false");$("classMenuToggle").classList.remove("active")}
+function closeBoardMore(){$("boardMoreMenu").hidden=true;$("boardMoreToggle").setAttribute("aria-expanded","false");$("boardMoreToggle").classList.remove("active")}
 $("classMenuToggle").onclick=()=>{$("classMenuScrim").hidden?openClassMenu():closeClassMenu()};
 $("closeClassMenu").onclick=closeClassMenu;
-document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeClassMenu();$("audioPanel").hidden=true;closeSidePanel()}});
+$("boardMoreToggle").onclick=()=>{const open=$("boardMoreMenu").hidden;closeClassMenu();$("boardMoreMenu").hidden=!open;$("boardMoreToggle").setAttribute("aria-expanded",String(open));$("boardMoreToggle").classList.toggle("active",open)};
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeClassMenu();closeBoardMore();$("audioPanel").hidden=true;closeSidePanel()}});
 $("classMenuScrim").addEventListener("click",e=>{if(e.target===$("classMenuScrim"))closeClassMenu()});
+document.addEventListener("click",e=>{if(!$("presentationTools").contains(e.target))closeBoardMore()});
 $("soundBtn").onclick=()=>{$("audioPanel").hidden=!$("audioPanel").hidden;closeClassMenu()};
 $("closeAudioPanel").onclick=()=>$("audioPanel").hidden=true;
-document.querySelectorAll("[data-board-tool]").forEach(btn=>btn.addEventListener("click",()=>{if(!boardCanWrite())return toast("معلم هنوز اجازهٔ نوشتن روی تخته را نداده است.");setTool(btn.dataset.boardTool);closeClassMenu()}));
-$("menuPenColor").addEventListener("input",e=>$("penColor").value=e.target.value);
-$("menuPenWidth").addEventListener("input",e=>$("penWidth").value=e.target.value);
+document.querySelectorAll("[data-board-tool]").forEach(btn=>btn.addEventListener("click",()=>{if(!boardCanWrite())return toast("معلم هنوز اجازهٔ نوشتن روی تخته را نداده است.");setTool(btn.dataset.boardTool);closeClassMenu();closeBoardMore()}));
+$("penColor").addEventListener("input",e=>$("penColor").value=e.target.value);
+$("penWidth").addEventListener("input",e=>$("penWidth").value=e.target.value);
 $("toggleBoardGrid").onclick=()=>{const surface=$("docWrap").querySelector(".board-surface");if(!surface)return toast("ابتدا تختهٔ سفید را باز کنید.");const on=surface.classList.toggle("grid-on");$("toggleBoardGrid").setAttribute("aria-pressed",String(on));$("toggleBoardGrid").textContent=on?"پنهان‌کردن شبکه":"نمایش شبکه"};
-document.querySelectorAll("[data-board-action]").forEach(btn=>btn.addEventListener("click",()=>{const action=btn.dataset.boardAction;if(action==="undo"||action==="redo"){if(!isTeacher)return toast("فقط معلم می‌تواند تاریخچهٔ تخته را تغییر دهد.");socketSend({type:action==="undo"?"board_undo":"board_redo"})}else if(action==="clear")$("clearMarks").click();else if(action==="fit")fitZoom();else if(action==="export")exportBoardImage();closeClassMenu()}));
+document.querySelectorAll("[data-board-action]").forEach(btn=>btn.addEventListener("click",()=>{const action=btn.dataset.boardAction;if(action==="undo"||action==="redo"){if(!isTeacher)return toast("فقط معلم می‌تواند تاریخچهٔ تخته را تغییر دهد.");socketSend({type:action==="undo"?"board_undo":"board_redo"})}else if(action==="clear")$("clearMarks").click();else if(action==="fit")fitZoom();else if(action==="export")exportBoardImage();closeClassMenu();closeBoardMore()}));
 document.querySelectorAll("[data-menu-action]").forEach(btn=>btn.addEventListener("click",()=>{const action=btn.dataset.menuAction;if(action==="files")$("showFilesPanel").click();else if(action==="prev-page")$("prevPage").click();else if(action==="next-page")$("nextPage").click();else if(action==="zoom-in")changeZoom(.2);else if(action==="zoom-out")changeZoom(-.2);else if(action==="zoom-fit")fitZoom();else if(action==="people"||action==="attendance")openSidePanel("peoplePanel");else if(["interactions","question","poll","anonymous"].includes(action))openSidePanel("interactPanel");else if(action==="close-question")$("closePrompt").click();else if(action==="screen-share")$("screenBtn").click();closeClassMenu()}));
 function exportBoardImage(){
  const wrap=$("docWrap"),annotation=$("annotationCanvas");
