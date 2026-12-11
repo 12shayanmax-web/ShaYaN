@@ -97,6 +97,7 @@ function updatePermissionUI(){
 
  // Viewing controls (select, hand-pan and zoom) remain available to everyone.
  show($("presentationTools"),true);
+ show($("penTool"),canWrite);show($("eraserTool"),canWrite);show($("boardColorControl"),canWrite);show($("boardWidthControl"),canWrite);
  document.querySelectorAll("[data-board-tool]").forEach(button=>{
   const tool=button.dataset.boardTool;
   button.hidden=!canWrite&&!["select","hand"].includes(tool);
