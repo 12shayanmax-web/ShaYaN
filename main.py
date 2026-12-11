@@ -22,6 +22,7 @@ from fastapi import (
 )
 
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from livekit import api
@@ -34,8 +35,12 @@ from livekit import api
 app = FastAPI(
     title="HAMMEET",
     description="Online Classroom Platform",
-    version="2.0.0"
+    version="2.1.0"
 )
+
+ASSET_DIR = Path(__file__).resolve().parent / "assets"
+ASSET_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/assets", StaticFiles(directory=str(ASSET_DIR)), name="assets")
 
 MAX_PARTICIPANTS = 50
 MAX_PUBLISHERS = 10
@@ -482,7 +487,7 @@ async def classroom_socket(
                 "board_write": role == "teacher",
                 "file_upload": role == "teacher",
                 "screen_share": role == "teacher",
-                "chat": role == "teacher",
+                "chat": True,
                 "raise_hand": role == "teacher"
             },
             "last_chat": 0
@@ -614,9 +619,7 @@ async def classroom_socket(
 
             elif kind == "chat":
 
-                if not (client["role"] == "teacher" or client.get("permissions", {}).get("chat", True)):
-                    await safe_send(websocket, {"type": "error", "message": "اجازه ارسال پیام ندارید."})
-                    continue
+                # پیام‌رسانی از امکانات پایهٔ همهٔ اعضای کلاس است.
                 text = str(
                     message.get("text", "")
                 ).strip()
@@ -711,7 +714,7 @@ async def classroom_socket(
                 target_id = str(message.get("target_id", ""))
                 permission = str(message.get("permission", ""))
                 allowed = bool(message.get("allowed"))
-                if permission not in {"microphone", "camera", "board_write", "file_upload", "screen_share", "chat", "raise_hand"}:
+                if permission not in {"microphone", "camera", "board_write", "file_upload", "screen_share", "raise_hand"}:
                     continue
                 target = room["clients"].get(target_id)
                 if not target or target.get("role") == "teacher":
@@ -1036,7 +1039,9 @@ async def classroom_socket(
                                     "type": "role_changed",
                                     "id": new_owner_id,
                                     "name": new_owner["name"],
-                                    "role": "teacher"
+                                    "role": "teacher",
+                                    "can_publish": new_owner["can_publish"],
+                                    "permissions": new_owner["permissions"]
                                 }
 
                             else:
