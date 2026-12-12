@@ -523,7 +523,7 @@ $("presentation").addEventListener("pointerup",event=>finishDrawingPointer(event
 $("presentation").addEventListener("pointercancel",event=>finishDrawingPointer(event,false));
 $("presentation").addEventListener("lostpointercapture",event=>finishDrawingPointer(event,false));
 
-let panState=null;
+
 const panPointers=new Map();
 const boardViewer=$("viewerScroll");
 function panCenter(){
