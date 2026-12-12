@@ -262,6 +262,23 @@
   gap:7px;
   padding:7px 8px;
   white-space:nowrap;
+  border:1px solid #d7e2eb;
+  border-radius:9px;
+  background:#fff;
+  color:#36536c;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+#room .board-more-menu .board-tool-grid button:hover{
+  background:#f0f6fb;
+  border-color:#a9c5dc;
+}
+#room .board-more-menu .board-tool-grid button.active,
+#room .board-more-menu .board-tool-grid button[aria-pressed="true"]{
+  background:#e5f1fb;
+  border-color:#6ea5d2;
+  color:#1d5e91;
+  box-shadow:inset 0 0 0 1px #6ea5d233;
 }
 #room .board-more-menu .board-style-controls{
   display:grid;
