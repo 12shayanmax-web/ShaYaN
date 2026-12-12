@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/classroom-base.css?v=20261211-3" as="style">
 <link rel="stylesheet" href="/assets/classroom-base.css?v=20261211-3">
 <link rel="stylesheet" href="/assets/classroom.css?v=20261211-3">
-<link rel="stylesheet" href="/assets/classroom-layout.css?v=20261211-14"></head>
+<link rel="stylesheet" href="/assets/classroom-layout.css?v=20261212-1"></head>
 <body>
 <div id="schoolWelcome" class="school-welcome" role="dialog" aria-modal="true" aria-label="معرفی مدرسه مجازی">
  <div class="welcome-orbit" aria-hidden="true"></div>
@@ -87,14 +87,14 @@
  <header class="room-head"><div class="room-ident"><div class="brand-mark">م</div><div style="min-width:0"><div class="room-name" id="roomTitle">کلاس آنلاین</div><div class="room-meta" id="roleLabel">در حال اتصال...</div></div></div><div class="head-actions"><span class="room-code" id="roomCode">---</span><button class="small-btn drawer-toggle" id="mobilePanelToggle" hidden aria-label="باز کردن پنل‌ها">☰ پنل‌ها</button></div></header>
  <div class="workspace">
   <main class="stage">
-   <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><div class="stage-actions" id="stageActions" hidden></div></div>
+   <div class="stage-head"><div class="stage-title">فضای تدریس <span class="live-pill" id="participantCount">در حال اتصال</span></div><button type="button" class="stage-board-toggle" id="activateBoardBtn" hidden>✎ فعال‌کردن تخته</button><div class="stage-actions" id="stageActions" hidden></div></div>
    <section class="presentation" id="presentation">
     <div class="presentation-tools board-toolbar" id="presentationTools" hidden aria-label="ابزارهای تخته">
       <div class="tools-group board-toolbar-main">
        <button id="selectTool" class="active" title="انتخاب و جابه‌جایی">↖</button>
        <button id="penTool" title="قلم">✎</button><button id="eraserTool" title="پاک‌کن">⌫</button>
        <label class="tool-color" id="boardColorControl" title="رنگ قلم"><input id="penColor" type="color" value="#2878d0" aria-label="رنگ قلم"></label>
-       <label class="tool-size" id="boardWidthControl" title="ضخامت قلم"><span>ضخامت</span><input id="penWidth" type="range" min="1" max="18" value="3" aria-label="ضخامت قلم"></label>
+       <label class="tool-size" id="boardWidthControl" title="ضخامت قلم"><span>ضخامت</span><input id="penWidth" type="range" min="1" max="18" value="6" aria-label="ضخامت قلم"></label>
        <button id="prevPage" title="صفحه قبل">‹</button><span id="pageLabel" style="font-size:9px;min-width:38px;text-align:center">— / —</span><button id="nextPage" title="صفحه بعد">›</button>
        <button id="zoomOut" title="کوچک‌نمایی">−</button><button id="zoomIn" title="بزرگ‌نمایی">＋</button>
        <button type="button" class="board-more-toggle" id="boardMoreToggle" aria-expanded="false" aria-controls="boardMoreMenu" title="ابزارهای بیشتر">⋯</button>
@@ -203,6 +203,6 @@
 <div id="filesModal" class="files-modal" hidden><section class="files-dialog"><div class="files-dialog-head"><strong>فایل‌های کلاس</strong><button class="small-btn" id="closeFilesPanel">بستن ✕</button></div><div class="file-list" id="fileList"></div></section></div>
 <div id="connectOverlay" hidden><div class="connect-card"><div class="spinner" id="connectSpinner"></div><strong id="connectTitle">در حال اتصال به کلاس...</strong><p id="connectMessage" style="font-size:11px;line-height:1.9;color:var(--muted)">لطفاً چند لحظه صبر کنید.</p><button class="btn secondary" id="cancelConnect" hidden>بازگشت</button></div></div>
 <div class="toast" id="toast" hidden></div>
-<script defer src="/assets/classroom.js?v=20261211-14"></script>
+<script defer src="/assets/classroom.js?v=20261212-1"></script>
 </body>
 </html>
