@@ -25,12 +25,40 @@
   <p class="welcome-description">اینجا یادگیری فقط شنیدن نیست؛ جایی‌ست برای پرسیدن، ساختن و کنار هم پیش رفتن. به کلاسِ آینده خوش آمدید.</p>
   <div class="welcome-rule"></div>
   <div class="welcome-creators" aria-label="سازندگان">
-   <span>Shayan ZP</span><i>✦</i><span>Sajad V</span><i>✦</i><span>Alireza B</span>
+   <span>Shayan ZP</span><i>✦</i><span>Sajad V</span>
   </div>
   <button type="button" class="welcome-enter" id="enterSchool">ورود به مدرسه <span aria-hidden="true">←</span></button>
   <div class="welcome-hint">MADE WITH IDEAS · BUILT TO CONNECT</div>
  </div>
 </div>
+<script>
+/* The welcome screen must never depend on the main classroom bundle to dismiss. */
+(function(){
+ const panel=document.getElementById("schoolWelcome");
+ const button=document.getElementById("enterSchool");
+ if(!panel)return;
+ let dismissed=false;
+ const onKey=e=>{
+  if(e.key==="Escape"||e.key==="Enter")dismiss();
+ };
+ const dismiss=()=>{
+  if(dismissed)return;
+  dismissed=true;
+  document.removeEventListener("keydown",onKey);
+  panel.style.transition="opacity .42s ease, visibility .42s ease";
+  panel.style.opacity="0";
+  panel.style.visibility="hidden";
+  panel.style.pointerEvents="none";
+  window.setTimeout(()=>{
+   panel.hidden=true;
+   panel.remove();
+  },440);
+ };
+ button?.addEventListener("click",dismiss,{once:true});
+ document.addEventListener("keydown",onKey);
+ window.setTimeout(dismiss,3600);
+})();
+</script>
 <div id="pageScanOverlay" class="page-scan-overlay" aria-hidden="true"></div>
 <div id="lobby">
  <header class="topbar"><a class="brand" href="#" onclick="document.getElementById('lobby').scrollTo({top:0,behavior:'smooth'});return false"><div class="brand-mark">م</div><div>مدرسه مجازی<small>یادگیری، ارتباط، پیشرفت</small></div></a><nav class="landing-nav"><a href="#landing-features">امکانات</a><a href="#landing-how">نحوه شروع</a><a href="#landing-faq">پرسش‌ها</a></nav><div class="topbar-actions"><span class="status" id="lobbyStatus">آمادهٔ شروع</span><button class="theme-switch" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته"><span class="theme-icon">☼</span><span class="theme-label">حالت روشن</span></button><button class="btn secondary" id="openProfileLogin">ورود به حساب</button></div></header>
@@ -203,6 +231,6 @@
 <div id="filesModal" class="files-modal" hidden><section class="files-dialog"><div class="files-dialog-head"><strong>فایل‌های کلاس</strong><button class="small-btn" id="closeFilesPanel">بستن ✕</button></div><div class="file-list" id="fileList"></div></section></div>
 <div id="connectOverlay" hidden><div class="connect-card"><div class="spinner" id="connectSpinner"></div><strong id="connectTitle">در حال اتصال به کلاس...</strong><p id="connectMessage" style="font-size:11px;line-height:1.9;color:var(--muted)">لطفاً چند لحظه صبر کنید.</p><button class="btn secondary" id="cancelConnect" hidden>بازگشت</button></div></div>
 <div class="toast" id="toast" hidden></div>
-<script defer src="/assets/classroom.js?v=20261212-1"></script>
+<script defer src="/assets/classroom.js?v=20261212-2"></script>
 </body>
 </html>
