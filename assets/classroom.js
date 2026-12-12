@@ -713,12 +713,3 @@ $("disableRobotIntro").onclick=()=>finishRobotIntro(true);
 const lowMotion=document.documentElement.classList.contains("low-motion");
 if(!lowMotion)initMagneticControls();
 setTool("select");
-(function(){
- const welcome=$("schoolWelcome"),enter=$("enterSchool");
- if(!welcome||!enter){startRobotIntro("home");return}
- let closed=false,timer=null;
- const close=()=>{if(closed)return;closed=true;if(timer)clearTimeout(timer);if(lowMotion){welcome.hidden=true;welcome.remove();return}welcome.classList.add("welcome-closing");welcome.style.transition="opacity .55s ease,visibility .55s ease";welcome.style.opacity="0";welcome.style.visibility="hidden";setTimeout(()=>{welcome.hidden=true;welcome.remove();startRobotIntro("home")},560)};
- enter.addEventListener("click",close);
- timer=setTimeout(close,lowMotion?2200:6500);
- document.addEventListener("keydown",function onKey(e){if(e.key==="Enter"||e.key==="Escape"){document.removeEventListener("keydown",onKey);close()}});
-})();
