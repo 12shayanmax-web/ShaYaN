@@ -472,3 +472,12 @@
 @media(max-width:520px){
  #room .stage-board-toggle{min-height:30px;padding:5px 8px;font-size:10px}
 }
+
+/* Whiteboard drawing layer: predictable stacking and input routing. */
+#room .doc-wrap{isolation:isolate}
+#room .doc-wrap>.board-surface{position:absolute;inset:0;z-index:0;pointer-events:none}
+#room #annotationCanvas{
+ position:absolute!important;inset:0!important;display:block;z-index:3;
+ max-width:none!important;max-height:none!important;touch-action:none;
+}
+#room .board-object-layer{z-index:4;pointer-events:none}
