@@ -27,8 +27,9 @@ function normalizeRoomCode(value){
   const parsed=new URL(raw,location.origin);
   const queryRoom=parsed.searchParams.get("room");
   if(queryRoom)return queryRoom.trim();
-  const pathMatch=parsed.pathname.match(/\\/ws\\/([^/]+)/);
-  if(pathMatch)return decodeURIComponent(pathMatch[1]).trim();
+  const marker="/ws/";
+  const markerIndex=parsed.pathname.indexOf(marker);
+  if(markerIndex>=0){const roomPart=parsed.pathname.slice(markerIndex+marker.length).split("/")[0];if(roomPart)return decodeURIComponent(roomPart).trim();}
  }catch(error){}
  return raw.replace(/^[#?]room=/i,"").trim();
 }
