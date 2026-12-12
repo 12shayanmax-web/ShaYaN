@@ -86,7 +86,7 @@ function updatePermissionUI(){
  show($("leaveBtn"),true);
  show($("showFilesPanel"),isTeacher||allowed("file_upload"));
  show($("mobilePanelToggle"),false);
- show($("stageActions"),false);
+ show($("stageActions"),false);show($("activateBoardBtn"),isTeacher);
  show($("sidePanel"),true);
 
  // Optional publishing/upload controls appear only after explicit teacher permission.
@@ -177,16 +177,27 @@ function setBoardSize(){
  const wrap=$("docWrap"),viewer=$("viewerScroll");
  if(!wrap||!viewer)return;
  const style=getComputedStyle(viewer);
- const maxW=Math.max(1,viewer.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0));
- const maxH=Math.max(1,viewer.clientHeight-(parseFloat(style.paddingTop)||0)-(parseFloat(style.paddingBottom)||0));
+ const paddingX=(parseFloat(style.paddingLeft)||0)+(parseFloat(style.paddingRight)||0);
+ const paddingY=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
+ const availableWidth=Math.max(1,viewer.clientWidth-paddingX);
+ const availableHeight=Math.max(1,viewer.clientHeight-paddingY);
+ const fitSide=Math.max(1,Math.floor(Math.min(availableWidth,availableHeight)));
+ const side=Math.max(1,Math.round(fitSide*zoom));
  wrap.classList.add("board-canvas-wrap");
- wrap.style.aspectRatio="auto";
- wrap.style.width=Math.max(1,Math.round(maxW*zoom))+"px";
- wrap.style.height=Math.max(1,Math.round(maxH*zoom))+"px";
- wrap.style.maxWidth="none";wrap.style.maxHeight="none";
- wrap.style.margin="auto";wrap.style.background="#fff";
+ wrap.style.aspectRatio="1 / 1";
+ wrap.style.width=side+"px";
+ wrap.style.height=side+"px";
+ wrap.style.maxWidth="none";
+ wrap.style.maxHeight="none";
+ wrap.style.margin="auto";
+ wrap.style.background="#fff";
+ wrap.style.setProperty("--board-scale",String(side/1200));
  const surface=wrap.querySelector(".board-surface");
- if(surface){surface.style.width="100%";surface.style.height="100%";surface.style.minHeight="0"}
+ if(surface){
+  surface.style.width="100%";
+  surface.style.height="100%";
+  surface.style.minHeight="0";
+ }
  requestAnimationFrame(()=>{setupAnnotationCanvas();renderBoardObjects()});
 }
 function updateSlideStrip(){const track=$("slideStripTrack");if(!track||!pdfDoc)return;track.querySelectorAll(".slide-thumb").forEach((b,i)=>b.classList.toggle("active",i+1===pdfPage));const active=track.querySelector(".slide-thumb.active");if(active)active.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}
@@ -215,7 +226,23 @@ function currentContext(){return(activeFile?.kind==="board"?"board":(activeFile?
 function visibleStrokes(){return boardStrokes.filter(s=>s.id.startsWith(currentContext()))}
 let boardStrokes=[],boardObjects=[];
 function loadStrokes(items){boardStrokes=Array.isArray(items)?items:[];redrawAnnotations();renderBoardObjects()}
-function drawStroke(ctx,stroke,w,h){if(!stroke.points?.length)return;ctx.save();ctx.globalCompositeOperation=stroke.erase?"destination-out":"source-over";ctx.strokeStyle=stroke.color||"#e44d72";ctx.lineWidth=stroke.width||3;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(stroke.points[0].x*w,stroke.points[0].y*h);for(let i=1;i<stroke.points.length;i++)ctx.lineTo(stroke.points[i].x*w,stroke.points[i].y*h);if(stroke.points.length===1)ctx.lineTo(stroke.points[0].x*w+.1,stroke.points[0].y*h+.1);ctx.stroke();ctx.restore()}
+function drawStroke(ctx,stroke,w,h){
+ if(!stroke.points?.length)return;
+ const boardScale=activeFile?.kind==="board"?Math.min(w,h)/1200:1;
+ const logicalWidth=Number(stroke.width)||6;
+ ctx.save();
+ ctx.globalCompositeOperation=stroke.erase?"destination-out":"source-over";
+ ctx.strokeStyle=stroke.color||"#2878d0";
+ ctx.lineWidth=Math.max(.65,logicalWidth*boardScale);
+ ctx.lineCap="round";
+ ctx.lineJoin="round";
+ ctx.beginPath();
+ ctx.moveTo(stroke.points[0].x*w,stroke.points[0].y*h);
+ for(let i=1;i<stroke.points.length;i++)ctx.lineTo(stroke.points[i].x*w,stroke.points[i].y*h);
+ if(stroke.points.length===1)ctx.lineTo(stroke.points[0].x*w+.1,stroke.points[0].y*h+.1);
+ ctx.stroke();
+ ctx.restore();
+}
 function redrawAnnotations(){const canvas=$("annotationCanvas");if(!canvas)return;const rect=canvas.getBoundingClientRect(),c=canvas.getContext("2d"),dpr=window.devicePixelRatio||1;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,rect.width,rect.height);visibleStrokes().forEach(s=>drawStroke(c,s,rect.width,rect.height))}
 function handleBoardMessage(m){
  if(m.type==="board_clear"){boardStrokes=[];boardObjects=[];redrawAnnotations();renderBoardObjects();return}
@@ -232,7 +259,7 @@ function setTool(tool){
  const canvas=$("annotationCanvas");
  if(canvas)canvas.style.pointerEvents=(tool==="select"||tool==="hand")?"none":(boardCanWrite()?"auto":"none");
  $("viewerScroll").classList.toggle("pan-mode",tool==="hand");
- $("viewerScroll").style.touchAction=tool==="hand"?"none":"pan-x pan-y";
+ $("viewerScroll").style.touchAction=(tool==="hand"||spacePanDown)?"none":"pan-x pan-y";
 }
 $("selectTool").onclick=()=>setTool("select");
 /* Homepage theme preference and scroll-triggered typography */
@@ -289,9 +316,10 @@ function createShapePoints(kind,a,b){
 function createBoardObject(kind,point){
  const promptText=window.prompt(kind==="sticky"?"متن یادداشت را بنویسید:":"متن را وارد کنید:");
  if(!promptText||!promptText.trim())return;
+ const penColor=$("penColor")?.value||"#2878d0";
  const obj={id:currentContext()+"obj_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
   kind,text:promptText.trim().slice(0,500),x:point.x,y:point.y,
-  color:kind==="sticky"?"#fff1a8":($("penColor")?.value||$("penColor").value||"#2878d0")};
+  color:kind==="sticky"?"#fff1a8":penColor};
  socketSend({type:"board_object_add",object:obj});
 }
 function endStroke(){
@@ -304,11 +332,12 @@ function endStroke(){
  currentStroke=null;shapeStartPoint=null;
 }
 $("presentation").addEventListener("pointerdown",e=>{
+ if(spacePanDown||!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0))return;
  if(!boardCanWrite()||activeTool==="select"||activeTool==="hand"||!activeFile||!["image","pdf","board"].includes(activeFile.kind))return;
  const canvas=$("annotationCanvas");if(!canvas||!canvas.contains(e.target))return;
  e.preventDefault();const pt=annotationPoint(e);
  if(activeTool==="text"||activeTool==="sticky"){createBoardObject(activeTool,pt);return}
- drawing=true;shapeStartPoint=pt;
+ drawing=true;drawingPointerId=e.pointerId;shapeStartPoint=pt;
  const id=(currentContext()+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).slice(0,60);
  const color=$("penColor")?.value||$("penColor").value||"#2878d0",width=Number($("penWidth")?.value||$("penWidth").value||3);
  currentStroke={id,color:activeTool==="marker"?"#f2dc55":color,
@@ -321,7 +350,7 @@ $("presentation").addEventListener("pointerdown",e=>{
  canvas.setPointerCapture(e.pointerId);
 });
 $("presentation").addEventListener("pointermove",e=>{
- if(!drawing||!currentStroke)return;
+ if(!drawing||!currentStroke||e.pointerId!==drawingPointerId)return;
  const p=annotationPoint(e);
  if(["line","arrow","rect","ellipse"].includes(currentStroke.tool)){shapeStartPoint=p;return}
  const prev=currentStroke.points[currentStroke.points.length-1];currentStroke.points.push(p);
@@ -329,24 +358,90 @@ $("presentation").addEventListener("pointermove",e=>{
  drawStroke(ctx,{...currentStroke,points:[prev,p]},r.width,r.height);
  socketSend({type:"board_point",id:currentStroke.id,x:p.x,y:p.y});
 });
-$("presentation").addEventListener("pointerup",endStroke);
-$("presentation").addEventListener("pointercancel",endStroke);
+const finishDrawingPointer=e=>{
+ if(e.pointerId!==drawingPointerId)return;
+ endStroke();
+ drawingPointerId=null;
+};
+$("presentation").addEventListener("pointerup",finishDrawingPointer);
+$("presentation").addEventListener("pointercancel",finishDrawingPointer);
 
-let panState=null;
-$("viewerScroll").addEventListener("pointerdown",e=>{
- if(activeTool!=="hand"||!activeFile)return;
- panState={x:e.clientX,y:e.clientY,left:$("viewerScroll").scrollLeft,top:$("viewerScroll").scrollTop};
- $("viewerScroll").setPointerCapture(e.pointerId);
+let panState=null,spacePanDown=false,drawingPointerId=null;
+const panPointers=new Map();
+const boardViewer=$("viewerScroll");
+function panCenter(){
+ const points=[...panPointers.values()];
+ if(!points.length)return null;
+ return{
+  x:points.reduce((sum,p)=>sum+p.x,0)/points.length,
+  y:points.reduce((sum,p)=>sum+p.y,0)/points.length
+ };
+}
+function setPanAnchor(){
+ const center=panCenter();
+ if(!center||!boardViewer)return;
+ panState={x:center.x,y:center.y,left:boardViewer.scrollLeft,top:boardViewer.scrollTop};
+}
+function finishPanPointer(e){
+ if(!panPointers.has(e.pointerId))return;
+ panPointers.delete(e.pointerId);
+ if(panPointers.size){
+  setPanAnchor();
+ }else{
+  panState=null;
+  boardViewer?.classList.remove("pan-dragging");
+ }
+}
+boardViewer.addEventListener("pointerdown",e=>{
+ const mousePan=e.pointerType==="mouse"&&(e.button===1||(spacePanDown&&e.button===0));
+ const touchOrPenPan=e.pointerType!=="mouse"&&activeTool==="hand"&&e.button===0;
+ const handMousePan=e.pointerType==="mouse"&&activeTool==="hand"&&(e.button===0||e.button===1);
+ if(!activeFile||(!mousePan&&!touchOrPenPan&&!handMousePan))return;
+ e.preventDefault();
+ try{boardViewer.setPointerCapture(e.pointerId)}catch(error){}
+ panPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ setPanAnchor();
+ boardViewer.classList.add("pan-dragging");
 });
-$("viewerScroll").addEventListener("pointermove",e=>{
- if(!panState)return;
- $("viewerScroll").scrollLeft=panState.left-(e.clientX-panState.x);
- $("viewerScroll").scrollTop=panState.top-(e.clientY-panState.y);
+boardViewer.addEventListener("pointermove",e=>{
+ if(!panPointers.has(e.pointerId)||!panState)return;
+ panPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const center=panCenter();
+ if(!center)return;
+ boardViewer.scrollLeft=panState.left-(center.x-panState.x);
+ boardViewer.scrollTop=panState.top-(center.y-panState.y);
 });
-function endPan(){panState=null}
-$("viewerScroll").addEventListener("pointerup",endPan);
-$("viewerScroll").addEventListener("pointercancel",endPan);
+boardViewer.addEventListener("pointerup",finishPanPointer);
+boardViewer.addEventListener("pointercancel",finishPanPointer);
+boardViewer.addEventListener("lostpointercapture",finishPanPointer);
+boardViewer.addEventListener("contextmenu",e=>{if(activeFile)e.preventDefault()});
 
+function isBoardEditingTarget(target){
+ return !!target?.closest?.('input,textarea,select,button,[contenteditable="true"]');
+}
+function setSpacePan(active){
+ spacePanDown=active;
+ if(!boardViewer)return;
+ boardViewer.classList.toggle("space-pan-mode",active);
+ boardViewer.style.touchAction=(active||activeTool==="hand")?"none":"pan-x pan-y";
+}
+document.addEventListener("keydown",e=>{
+ if(!activeFile||isBoardEditingTarget(e.target))return;
+ if((e.code==="Space"||e.key===" ")&&!e.repeat){
+  e.preventDefault();
+  setSpacePan(true);
+  return;
+ }
+ if(!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=="z")return;
+ if(activeFile.kind!=="board")return;
+ e.preventDefault();
+ if(!isTeacher)return toast("بازگردانی تغییرات تخته فقط در اختیار معلم است.");
+ socketSend({type:e.shiftKey?"board_redo":"board_undo"});
+});
+document.addEventListener("keyup",e=>{
+ if(e.code==="Space"||e.key===" ")setSpacePan(false);
+});
+window.addEventListener("blur",()=>setSpacePan(false));
 function renderBoardObjects(){
  const wrap=$("docWrap");if(!wrap)return;
  let layer=wrap.querySelector("#boardObjectLayer");
@@ -363,7 +458,20 @@ function renderBoardObjects(){
 }
 function addBoardObject(obj){if(!obj||!obj.id)return;boardObjects=boardObjects.filter(x=>x.id!==obj.id);boardObjects.push(obj);renderBoardObjects()}
 $("clearMarks").onclick=()=>{if(!isTeacher)return;socketSend({type:"board_clear"});boardStrokes=[];boardObjects=[];redrawAnnotations();renderBoardObjects();toast("تخته پاک شد.")};
-function updateBoardToggleLabel(){const button=$("blankBoardBtn");if(button)button.textContent=activeFile?.kind==="board"?(presentationVisible?"▢ پنهان‌کردن تخته":"▢ نمایش تخته"):"▢ تخته سفید"}
+function updateBoardToggleLabel(){
+ const isBoard=activeFile?.kind==="board";
+ const label=isBoard?(presentationVisible?"پنهان‌کردن تخته":"نمایش تخته"):"فعال‌کردن تخته سفید";
+ const menuButton=$("blankBoardBtn");
+ const stageButton=$("activateBoardBtn");
+ if(menuButton){
+  menuButton.textContent="▢ "+label;
+  menuButton.setAttribute("aria-pressed",String(isBoard&&presentationVisible));
+ }
+ if(stageButton){
+  stageButton.textContent="✎ "+label;
+  stageButton.setAttribute("aria-pressed",String(isBoard&&presentationVisible));
+ }
+}
 function setPresentationVisible(visible,broadcast=true){
  if(broadcast&&!isTeacher)return toast("فقط مدرس می‌تواند نمایش محتوا را برای کلاس تغییر دهد.");
  presentationVisible=!!visible;
@@ -399,11 +507,17 @@ function showBlankBoard(broadcast=true){
  setPresentationVisible(true,false);setupAnnotationCanvas();updatePermissionUI();
  if(broadcast&&isTeacher)liveSend({type:"show-board"});
 }
-$("blankBoardBtn").addEventListener("click",()=>{if(activeFile?.kind==="board")setPresentationVisible(!presentationVisible,true);else showBlankBoard(true)});
+function toggleBoardPresentation(){
+ if(!isTeacher)return toast("فقط مدرس می‌تواند تخته را فعال کند.");
+ if(activeFile?.kind==="board")setPresentationVisible(!presentationVisible,true);
+ else showBlankBoard(true);
+}
+$("blankBoardBtn").addEventListener("click",toggleBoardPresentation);
+$("activateBoardBtn").addEventListener("click",toggleBoardPresentation);
 $("prevPage").onclick=()=>renderPdfPage(pdfPage-1,true);
 $("nextPage").onclick=()=>renderPdfPage(pdfPage+1,true);
 function applyZoom(){if(!activeFile)return;if(activeFile.kind==="pdf")renderPdfPage(pdfPage,false);else if(activeFile.kind==="image")setDocSize(docNaturalWidth,docNaturalHeight);else if(activeFile.kind==="board")setBoardSize();if($("zoomValue"))$("zoomValue").textContent=Math.round(zoom*100)+"٪"}
-function changeZoom(delta){zoom=Math.max(.5,Math.min(3,Number((zoom+delta).toFixed(2))));applyZoom()}
+function changeZoom(delta){const minZoom=activeFile?.kind==="board"?1:.5;zoom=Math.max(minZoom,Math.min(3,Number((zoom+delta).toFixed(2))));applyZoom()}
 function fitZoom(){zoom=1;applyZoom()}
 $("zoomIn").onclick=()=>changeZoom(.2);$("zoomOut").onclick=()=>changeZoom(-.2);
 function refreshViewerLayout(){if(!activeFile)return;if(activeFile.kind==="pdf")renderPdfPage(pdfPage,false);else if(activeFile.kind==="image")setDocSize(docNaturalWidth,docNaturalHeight);else if(activeFile.kind==="board")setBoardSize()}
