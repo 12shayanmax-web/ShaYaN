@@ -20,7 +20,39 @@ function liveSend(payload){if(!isTeacher)return;if(payload.type==="show-board")s
 function formatBytes(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
 function formatTime(n){if(!Number.isFinite(n))return"00:00";return Math.floor(n/60).toString().padStart(2,"0")+":"+Math.floor(n%60).toString().padStart(2,"0")}
 function cleanText(s){return String(s||"").replace(/[<>]/g,"")}
-async function createClass(){myName=$("nameInput").value.trim();if(!myName){toast("اول نام نمایشی خود را وارد کنید.");$("nameInput").focus();return}const b=$("createBtn");b.disabled=true;b.textContent="در حال ساخت...";$("lobbyStatus").textContent="در حال ساخت کلاس";try{const r=await fetch("/api/rooms",{method:"POST",headers:{"Accept":"application/json"}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||"سرور ساخت کلاس را نپذیرفت.");if(!data.room_id||!data.teacher_token)throw new Error("سرور اطلاعات امن مدیریت کلاس را برنگرداند.");try{sessionStorage.setItem("class-teacher:"+data.room_id,data.teacher_token)}catch(storageError){console.warn("Teacher session storage unavailable:",storageError)}await enterRoom(data.room_id,data.teacher_token)}catch(e){$("lobbyStatus").textContent="آمادهٔ شروع";toast(e.message||"ساخت کلاس انجام نشد.");console.error(e)}finally{b.disabled=false;b.textContent="＋ ساخت کلاس جدید"}}
+let creatingClass=false;
+async function createClass(){
+ if(creatingClass)return;
+ myName=$("nameInput").value.trim();
+ if(!myName){
+  toast("اول نام نمایشی خود را وارد کنید.");
+  $("nameInput").focus();
+  return;
+ }
+ creatingClass=true;
+ const button=$("createBtn");
+ const originalLabel="＋ ساخت کلاس جدید";
+ button.disabled=true;
+ button.textContent="در حال ساخت...";
+ $("lobbyStatus").textContent="در حال ساخت کلاس";
+ try{
+  const response=await fetch("/api/rooms",{method:"POST",headers:{"Accept":"application/json"}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.detail||"سرور ساخت کلاس را نپذیرفت.");
+  if(!data.room_id||!data.teacher_token)throw new Error("سرور اطلاعات امن مدیریت کلاس را برنگرداند.");
+  try{sessionStorage.setItem("class-teacher:"+data.room_id,data.teacher_token)}
+  catch(storageError){console.warn("Teacher session storage unavailable:",storageError)}
+  await enterRoom(data.room_id,data.teacher_token);
+ }catch(error){
+  $("lobbyStatus").textContent="آمادهٔ شروع";
+  toast(error.message||"ساخت کلاس انجام نشد.");
+  console.error("Create class failed:",error);
+ }finally{
+  creatingClass=false;
+  button.disabled=false;
+  button.textContent=originalLabel;
+ }
+}
 function normalizeRoomCode(value){
  const raw=String(value||"").trim();
  if(!raw)return "";
