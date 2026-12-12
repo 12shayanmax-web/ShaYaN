@@ -7,7 +7,7 @@ let socket=null,mediaRoom=null,roomId="",myId="",sessionKey="",myName="",isTeach
 let micOn=false,cameraOn=false,screenOn=false,presentationVisible=true,chatCooldown=0,chatTimer=null,toastTimer=null,joinTimer=null,anonymousQuestionAt=0,currentPrompt=null,anonymousQuestionCount=0;
 let participants=new Map(),files=new Map(),activeFile=null,pdfDoc=null,pdfPage=1,zoom=1,activeTool="select",drawing=false,currentStroke=null,mediaObjectUrl=null,videoSyncLock=false;
 let docNaturalWidth=16,docNaturalHeight=9;
-let panState=null,spacePanDown=false;
+let panState=null,spacePanDown=false,drawingPointerId=null;
 const enc=new TextEncoder(),dec=new TextDecoder();
 function toast(message){const el=$("toast");el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000)}
 function setConnect(title,message,showCancel=false){$("connectTitle").textContent=title;$("connectMessage").textContent=message;$("connectSpinner").hidden=showCancel;$("cancelConnect").hidden=!showCancel;$("connectOverlay").hidden=false}
@@ -208,6 +208,7 @@ function updatePermissionUI(){
  $("screenBtn").disabled=!allowed("screen_share")||(!isTeacher&&!canPublish);
  if(activeFile?.kind==="board"&&presentationVisible)requestAnimationFrame(setBoardSize);
  else if(activeFile&&["image","pdf"].includes(activeFile.kind))setupAnnotationCanvas();
+  syncCanvasInteraction();
 }async function connectMedia(){if(!rtc||!myId||!sessionKey)return;try{const r=await fetch("/api/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room_id:roomId,client_id:myId,session_key:sessionKey})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||"توکن تماس دریافت نشد.");mediaRoom=new rtc.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},videoCaptureDefaults:{resolution:rtc.VideoPresets.h720.resolution,frameRate:24}});mediaRoom.on(rtc.RoomEvent.TrackSubscribed,onTrackSubscribed).on(rtc.RoomEvent.TrackUnsubscribed,onTrackUnsubscribed).on(rtc.RoomEvent.ParticipantConnected,p=>addParticipant({id:p.identity,name:p.name||p.identity})).on(rtc.RoomEvent.ParticipantDisconnected,p=>removeParticipant(p.identity)).on(rtc.RoomEvent.DataReceived,onDataReceived).on(rtc.RoomEvent.ActiveSpeakersChanged,onSpeakers);await mediaRoom.connect(data.url,data.token);mediaRoom.remoteParticipants.forEach(p=>{addParticipant({id:p.identity,name:p.name||p.identity});p.trackPublications.forEach(pub=>{if(pub.track)onTrackSubscribed(pub.track,pub,p)})});addParticipant({id:myId,name:myName,role:isTeacher?"teacher":"student",can_publish:canPublish});updateCounts()}catch(e){console.warn("LiveKit connection:",e);toast("کلاس و چت فعال‌اند، اما سرویس تماس صوتی/تصویری در دسترس نیست.")}}
 async function reconnectMedia(){if(mediaRoom){try{await mediaRoom.disconnect()}catch(e){}mediaRoom=null}await connectMedia()}
 function mediaTile(participant){let p=participants.get(participant.identity);if(!p){addParticipant({id:participant.identity,name:participant.name||participant.identity});p=participants.get(participant.identity)}return p}
@@ -288,40 +289,111 @@ async function renderPdfPage(page,broadcast=true){
  if(broadcast&&isTeacher)liveSend({type:"page",page:pdfPage});
 }
 let annotationResizeObserver=null,annotationResizeFrame=0;function observeAnnotationSize(){const wrap=$("docWrap");if(!wrap||typeof ResizeObserver==="undefined")return;if(!annotationResizeObserver){annotationResizeObserver=new ResizeObserver(()=>{if(annotationResizeFrame)return;annotationResizeFrame=requestAnimationFrame(()=>{annotationResizeFrame=0;if(activeFile&&["image","pdf","board"].includes(activeFile.kind))setupAnnotationCanvas()})})}annotationResizeObserver.observe(wrap)}
-function setupAnnotationCanvas(){if(!activeFile||!["image","pdf","board"].includes(activeFile.kind))return;let canvas=$("annotationCanvas");if(!canvas){canvas=document.createElement("canvas");canvas.id="annotationCanvas";$("docWrap").append(canvas)}const rect=$("docWrap").getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=window.devicePixelRatio||1;const width=Math.round(rect.width*dpr),height=Math.round(rect.height*dpr);canvas.style.width=rect.width+"px";canvas.style.height=rect.height+"px";if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}canvas.style.pointerEvents=(!(isTeacher||participants.get(myId)?.permissions?.board_write)||activeTool==="select"||activeTool==="hand")?"none":"auto";const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);redrawAnnotations();observeAnnotationSize()}
+function syncCanvasInteraction(){
+ const canvas=$("annotationCanvas");
+ const viewer=$("viewerScroll");
+ const hasCanvasContent=!!(activeFile&&["image","pdf","board"].includes(activeFile.kind)&&presentationVisible);
+ const canDraw=hasCanvasContent&&boardCanWrite()&&!["select","hand"].includes(activeTool);
+ if(canvas){
+  canvas.style.pointerEvents=canDraw?"auto":"none";
+  canvas.style.cursor=activeTool==="hand"?"grab":activeTool==="select"?"default":"crosshair";
+  canvas.style.touchAction=canDraw?"none":"pan-x pan-y";
+ }
+ if(viewer){
+  viewer.classList.toggle("pan-mode",activeTool==="hand");
+  viewer.style.touchAction=(activeTool==="hand"||spacePanDown)?"none":"pan-x pan-y";
+ }
+}
+function setupAnnotationCanvas(){
+ if(!activeFile||!["image","pdf","board"].includes(activeFile.kind))return null;
+ const wrap=$("docWrap");
+ if(!wrap)return null;
+ let canvas=wrap.querySelector("#annotationCanvas");
+ if(!canvas){
+  canvas=document.createElement("canvas");
+  canvas.id="annotationCanvas";
+  canvas.setAttribute("aria-label","لایه نوشتن روی تخته");
+  canvas.setAttribute("role","img");
+  wrap.append(canvas);
+ }
+ const rect=wrap.getBoundingClientRect();
+ canvas.style.position="absolute";
+ canvas.style.inset="0";
+ canvas.style.display="block";
+ canvas.style.width=Math.max(0,rect.width)+"px";
+ canvas.style.height=Math.max(0,rect.height)+"px";
+ canvas.style.maxWidth="none";
+ canvas.style.maxHeight="none";
+ canvas.style.zIndex="3";
+ if(rect.width<1||rect.height<1){
+  syncCanvasInteraction();
+  observeAnnotationSize();
+  return canvas;
+ }
+ const dpr=Math.max(1,Math.min(window.devicePixelRatio||1,2));
+ const pixelWidth=Math.max(1,Math.round(rect.width*dpr));
+ const pixelHeight=Math.max(1,Math.round(rect.height*dpr));
+ if(canvas.width!==pixelWidth)canvas.width=pixelWidth;
+ if(canvas.height!==pixelHeight)canvas.height=pixelHeight;
+ const context=canvas.getContext("2d");
+ if(!context)return canvas;
+ context.setTransform(dpr,0,0,dpr,0,0);
+ syncCanvasInteraction();
+ redrawAnnotations();
+ observeAnnotationSize();
+ return canvas;
+}
 function currentContext(){return(activeFile?.kind==="board"?"board":(activeFile?.file_id||"board"))+"_"+(activeFile?.kind==="pdf"?pdfPage:1)+"_"}
 function visibleStrokes(){return boardStrokes.filter(s=>s.id.startsWith(currentContext()))}
 let boardStrokes=[],boardObjects=[];
 function loadStrokes(items){boardStrokes=Array.isArray(items)?items:[];redrawAnnotations();renderBoardObjects()}
 function drawStroke(ctx,stroke,w,h){
- if(!stroke.points?.length)return;
+ if(!ctx||!Array.isArray(stroke?.points)||!stroke.points.length||w<=0||h<=0)return;
+ const points=stroke.points.filter(point=>Number.isFinite(Number(point?.x))&&Number.isFinite(Number(point?.y)));
+ if(!points.length)return;
  const boardScale=activeFile?.kind==="board"?Math.min(w,h)/1200:1;
- const logicalWidth=Number(stroke.width)||6;
+ const logicalWidth=Math.max(1,Math.min(30,Number(stroke.width)||6));
+ const lineWidth=Math.max(.65,logicalWidth*boardScale);
+ const color=stroke.color||"#2878d0";
  ctx.save();
  ctx.globalCompositeOperation=stroke.erase?"destination-out":"source-over";
- ctx.strokeStyle=stroke.color||"#2878d0";
- ctx.lineWidth=Math.max(.65,logicalWidth*boardScale);
+ ctx.strokeStyle=color;
+ ctx.fillStyle=color;
+ ctx.lineWidth=lineWidth;
  ctx.lineCap="round";
  ctx.lineJoin="round";
  ctx.beginPath();
- ctx.moveTo(stroke.points[0].x*w,stroke.points[0].y*h);
- for(let i=1;i<stroke.points.length;i++)ctx.lineTo(stroke.points[i].x*w,stroke.points[i].y*h);
- if(stroke.points.length===1)ctx.lineTo(stroke.points[0].x*w+.1,stroke.points[0].y*h+.1);
- ctx.stroke();
+ if(points.length===1){
+  ctx.arc(points[0].x*w,points[0].y*h,Math.max(.5,lineWidth/2),0,Math.PI*2);
+  ctx.fill();
+ }else{
+  ctx.moveTo(points[0].x*w,points[0].y*h);
+  for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x*w,points[i].y*h);
+  ctx.stroke();
+ }
  ctx.restore();
 }
-function redrawAnnotations(){const canvas=$("annotationCanvas");if(!canvas)return;const rect=canvas.getBoundingClientRect(),c=canvas.getContext("2d"),dpr=window.devicePixelRatio||1;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,rect.width,rect.height);visibleStrokes().forEach(s=>drawStroke(c,s,rect.width,rect.height))}
+function redrawAnnotations(){
+ const canvas=$("annotationCanvas");
+ if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();
+ const context=canvas.getContext("2d");
+ if(!context)return;
+ const dpr=Math.max(1,Math.min(window.devicePixelRatio||1,2));
+ context.setTransform(dpr,0,0,dpr,0,0);
+ context.clearRect(0,0,rect.width,rect.height);
+ visibleStrokes().forEach(stroke=>drawStroke(context,stroke,rect.width,rect.height));
+}
 function handleBoardMessage(m){
  if(m.type==="board_clear"){boardStrokes=[];boardObjects=[];redrawAnnotations();renderBoardObjects();return}
  if(m.type==="board_state"){boardStrokes=Array.isArray(m.board)?m.board:[];boardObjects=Array.isArray(m.board_objects)?m.board_objects:[];redrawAnnotations();renderBoardObjects();return}
  if(m.type==="board_object_add"){addBoardObject(m.object);return}
- if(m.type==="board_begin"){if(m.stroke){boardStrokes.push(m.stroke);redrawAnnotations()}return}
+ if(m.type==="board_begin"){if(m.stroke&&m.stroke.id&&!boardStrokes.some(stroke=>stroke.id===m.stroke.id)){boardStrokes.push(m.stroke);redrawAnnotations()}return}
  if(m.type==="board_point"){const s=boardStrokes.find(x=>x.id===m.id);if(s){s.points.push({x:m.x,y:m.y});redrawAnnotations()}}
 }
 function setTool(tool){
  const allowedTools=["select","pen","marker","eraser","hand","line","arrow","rect","ellipse","text","sticky"];
  if(!allowedTools.includes(tool))return;
-
  activeTool=tool;
  const primaryTools={select:"selectTool",pen:"penTool",marker:"markerTool",eraser:"eraserTool"};
  Object.entries(primaryTools).forEach(([name,id])=>{
@@ -336,16 +408,7 @@ function setTool(tool){
   button.classList.toggle("active",selected);
   button.setAttribute("aria-pressed",String(selected));
  });
-
- const canvas=$("annotationCanvas");
- if(canvas){
-  const canDraw=boardCanWrite()&&tool!=="select"&&tool!=="hand";
-  canvas.style.pointerEvents=canDraw?"auto":"none";
-  canvas.style.cursor=tool==="select"?"default":tool==="hand"?"grab":"crosshair";
- }
- const viewer=$("viewerScroll");
- viewer.classList.toggle("pan-mode",tool==="hand");
- viewer.style.touchAction=(tool==="hand"||spacePanDown)?"none":"pan-x pan-y";
+ syncCanvasInteraction();
 }
 $("selectTool").onclick=()=>setTool("select");
 /* Homepage theme preference and scroll-triggered typography */
@@ -372,9 +435,13 @@ $("selectTool").onclick=()=>setTool("select");
 })();
 
 setTool("select");$("penTool").onclick=()=>setTool("pen");$("markerTool").onclick=()=>setTool("marker");$("eraserTool").onclick=()=>setTool("eraser");
-function annotationPoint(e){
- const r=$("annotationCanvas").getBoundingClientRect();
- return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/Math.max(1,r.width))),y:Math.max(0,Math.min(1,(e.clientY-r.top)/Math.max(1,r.height)))};
+function annotationPoint(event,canvas=$("annotationCanvas")){
+ if(!canvas)return null;
+ const rect=canvas.getBoundingClientRect();
+ return{
+  x:Math.max(0,Math.min(1,(event.clientX-rect.left)/Math.max(1,rect.width))),
+  y:Math.max(0,Math.min(1,(event.clientY-rect.top)/Math.max(1,rect.height)))
+ };
 }
 const shapeTools=new Set(["line","arrow","rect","ellipse"]);
 function isShapeTool(tool){return shapeTools.has(tool)}
@@ -382,13 +449,21 @@ function boardCanWrite(){
  return isTeacher||participants.get(myId)?.permissions?.board_write===true;
 }
 function sendBoardStroke(stroke){
- boardStrokes.push(stroke);
- socketSend({type:"board_begin",stroke:{...stroke,points:[stroke.points[0]]}});
- for(const point of stroke.points.slice(1)){
-  socketSend({type:"board_point",id:stroke.id,x:point.x,y:point.y});
- }
- socketSend({type:"board_end",id:stroke.id});
+ const points=Array.isArray(stroke.points)?stroke.points:[];
+ if(!points.length)return false;
+ const localStroke={...stroke,points:points.map(point=>({x:point.x,y:point.y}))};
+ boardStrokes.push(localStroke);
  redrawAnnotations();
+ const started=socketSend({type:"board_begin",stroke:{...localStroke,points:[localStroke.points[0]]}});
+ if(!started){
+  toast("ارتباط کلاس قطع است؛ این نوشته فقط روی همین دستگاه دیده می‌شود.");
+  return false;
+ }
+ for(const point of localStroke.points.slice(1)){
+  socketSend({type:"board_point",id:localStroke.id,x:point.x,y:point.y});
+ }
+ socketSend({type:"board_end",id:localStroke.id});
+ return true;
 }
 function createShapePoints(kind,start,end){
  const dx=end.x-start.x,dy=end.y-start.y;
@@ -405,23 +480,14 @@ function createShapePoints(kind,start,end){
   ];
  }
  if(kind==="rect"){
-  return[
-   start,
-   {x:end.x,y:start.y},
-   end,
-   {x:start.x,y:end.y},
-   start
-  ];
+  return[start,{x:end.x,y:start.y},end,{x:start.x,y:end.y},start];
  }
  if(kind==="ellipse"){
   const centerX=(start.x+end.x)/2,centerY=(start.y+end.y)/2;
   const radiusX=Math.abs(dx)/2,radiusY=Math.abs(dy)/2,points=[];
   for(let i=0;i<=48;i++){
    const angle=i/48*Math.PI*2;
-   points.push({
-    x:centerX+Math.cos(angle)*radiusX,
-    y:centerY+Math.sin(angle)*radiusY
-   });
+   points.push({x:centerX+Math.cos(angle)*radiusX,y:centerY+Math.sin(angle)*radiusY});
   }
   return points;
  }
@@ -439,7 +505,9 @@ function createBoardObject(kind,point){
   y:point.y,
   color:kind==="sticky"?"#fff1a8":penColor
  };
- socketSend({type:"board_object_add",object});
+ if(!socketSend({type:"board_object_add",object})){
+  toast("ارتباط کلاس قطع است؛ یادداشت ارسال نشد.");
+ }
 }
 let shapeEndPoint=null;
 function renderShapePreview(){
@@ -458,90 +526,97 @@ function renderShapePreview(){
 function endStroke(finalPoint=null){
  if(!drawing||!currentStroke)return;
  if(isShapeTool(currentStroke.tool)&&finalPoint)shapeEndPoint=finalPoint;
+ const finished={...currentStroke,points:[...currentStroke.points]};
  drawing=false;
-
- if(isShapeTool(currentStroke.tool)){
-  const points=createShapePoints(
-   currentStroke.tool,
-   currentStroke.points[0],
-   shapeEndPoint||currentStroke.points[0]
-  );
-  const stroke={...currentStroke,points};
-  delete stroke.tool;
-  sendBoardStroke(stroke);
+ if(isShapeTool(finished.tool)){
+  finished.points=createShapePoints(finished.tool,finished.points[0],shapeEndPoint||finished.points[0]);
+  delete finished.tool;
+  sendBoardStroke(finished);
  }else{
-  socketSend({type:"board_end",id:currentStroke.id});
+  socketSend({type:"board_end",id:finished.id});
  }
  currentStroke=null;
  shapeEndPoint=null;
+ drawingPointerId=null;
+ redrawAnnotations();
 }
-$("presentation").addEventListener("pointerdown",event=>{
- if(spacePanDown||!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;
- if(!boardCanWrite()||activeTool==="select"||activeTool==="hand"||!activeFile||!["image","pdf","board"].includes(activeFile.kind))return;
-
+function beginDrawingPointer(event){
  const canvas=$("annotationCanvas");
- if(!canvas||!canvas.contains(event.target))return;
-
+ if(!canvas||event.target!==canvas)return;
+ if(spacePanDown||event.isPrimary===false||(event.pointerType==="mouse"&&event.button!==0))return;
+ if(!boardCanWrite()||!activeFile||!["image","pdf","board"].includes(activeFile.kind)||!presentationVisible)return;
+ if(activeTool==="select"||activeTool==="hand")return;
+ const point=annotationPoint(event,canvas);
+ if(!point)return;
  event.preventDefault();
- const point=annotationPoint(event);
  if(activeTool==="text"||activeTool==="sticky"){
   createBoardObject(activeTool,point);
   return;
  }
-
+ if(drawing)return;
  drawing=true;
  drawingPointerId=event.pointerId;
  shapeEndPoint=point;
  const id=(currentContext()+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).slice(0,60);
- const color=$("penColor")?.value||"#2878d0";
- const width=Number($("penWidth")?.value||3);
+ const selectedWidth=Math.max(1,Math.min(18,Number($("penWidth")?.value||6)));
  currentStroke={
   id,
-  color:activeTool==="marker"?"#f2dc55":color,
-  width:activeTool==="marker"?Math.max(10,width*3):activeTool==="eraser"?Math.max(14,width*3):width,
+  color:activeTool==="marker"?"#f2dc55":($("penColor")?.value||"#2878d0"),
+  width:activeTool==="marker"?Math.min(30,Math.max(10,selectedWidth*3)):activeTool==="eraser"?Math.min(30,Math.max(14,selectedWidth*3)):selectedWidth,
   erase:activeTool==="eraser",
   tool:activeTool,
   points:[point]
  };
-
  if(isShapeTool(activeTool)){
   renderShapePreview();
  }else{
   boardStrokes.push(currentStroke);
-  socketSend({type:"board_begin",stroke:{...currentStroke,points:[point]}});
+  if(!socketSend({type:"board_begin",stroke:{...currentStroke,points:[point]}})){
+   toast("ارتباط کلاس قطع است؛ این نوشته فقط روی همین دستگاه دیده می‌شود.");
+  }
   const rect=canvas.getBoundingClientRect();
   drawStroke(canvas.getContext("2d"),currentStroke,rect.width,rect.height);
  }
-
- try{event.currentTarget.setPointerCapture(event.pointerId)}catch(error){
+ try{canvas.setPointerCapture(event.pointerId)}catch(error){
   console.warn("Could not capture drawing pointer:",error);
  }
-});
-$("presentation").addEventListener("pointermove",event=>{
+}
+function moveDrawingPointer(event){
  if(!drawing||!currentStroke||event.pointerId!==drawingPointerId)return;
- const point=annotationPoint(event);
-
+ const canvas=$("annotationCanvas");
+ if(!canvas)return;
+ let samples=[event];
+ if(typeof event.getCoalescedEvents==="function"){
+  try{
+   const coalesced=event.getCoalescedEvents();
+   if(coalesced&&coalesced.length)samples=coalesced;
+  }catch(error){}
+ }
  if(isShapeTool(currentStroke.tool)){
-  shapeEndPoint=point;
-  renderShapePreview();
+  const point=annotationPoint(samples[samples.length-1],canvas);
+  if(point){shapeEndPoint=point;renderShapePreview()}
   return;
  }
-
- const previous=currentStroke.points[currentStroke.points.length-1];
- currentStroke.points.push(point);
- const canvas=$("annotationCanvas"),rect=canvas.getBoundingClientRect();
- drawStroke(canvas.getContext("2d"),{...currentStroke,points:[previous,point]},rect.width,rect.height);
- socketSend({type:"board_point",id:currentStroke.id,x:point.x,y:point.y});
-});
-const finishDrawingPointer=(event,useEventPosition=false)=>{
- if(event.pointerId!==drawingPointerId)return;
+ const rect=canvas.getBoundingClientRect();
+ const context=canvas.getContext("2d");
+ for(const sample of samples){
+  const point=annotationPoint(sample,canvas);
+  if(!point)continue;
+  const previous=currentStroke.points[currentStroke.points.length-1];
+  if(Math.hypot(point.x-previous.x,point.y-previous.y)<.00015)continue;
+  currentStroke.points.push(point);
+  drawStroke(context,{...currentStroke,points:[previous,point]},rect.width,rect.height);
+  socketSend({type:"board_point",id:currentStroke.id,x:point.x,y:point.y});
+ }
+}
+function finishDrawingPointer(event,useEventPosition=false){
+ if(drawingPointerId===null||event.pointerId!==drawingPointerId)return;
  const canvas=$("annotationCanvas");
- const finalPoint=useEventPosition&&canvas?annotationPoint(event):null;
-
+ let finalPoint=null;
+ if(useEventPosition&&canvas)finalPoint=annotationPoint(event,canvas);
  if(currentStroke&&!isShapeTool(currentStroke.tool)&&finalPoint){
   const previous=currentStroke.points[currentStroke.points.length-1];
-  const distance=Math.hypot(finalPoint.x-previous.x,finalPoint.y-previous.y);
-  if(distance>.0005){
+  if(Math.hypot(finalPoint.x-previous.x,finalPoint.y-previous.y)>.00015){
    currentStroke.points.push(finalPoint);
    const rect=canvas.getBoundingClientRect();
    drawStroke(canvas.getContext("2d"),{...currentStroke,points:[previous,finalPoint]},rect.width,rect.height);
@@ -549,13 +624,15 @@ const finishDrawingPointer=(event,useEventPosition=false)=>{
   }
  }
  endStroke(finalPoint);
- drawingPointerId=null;
-};
-$("presentation").addEventListener("pointerup",event=>finishDrawingPointer(event,true));
-$("presentation").addEventListener("pointercancel",event=>finishDrawingPointer(event,false));
+ try{
+  if(canvas?.hasPointerCapture?.(event.pointerId))canvas.releasePointerCapture(event.pointerId);
+ }catch(error){}
+}
+$("presentation").addEventListener("pointerdown",beginDrawingPointer,{passive:false});
+window.addEventListener("pointermove",moveDrawingPointer,{passive:false});
+window.addEventListener("pointerup",event=>finishDrawingPointer(event,true),{passive:false});
+window.addEventListener("pointercancel",event=>finishDrawingPointer(event,false),{passive:false});
 $("presentation").addEventListener("lostpointercapture",event=>finishDrawingPointer(event,false));
-
-
 const panPointers=new Map();
 const boardViewer=$("viewerScroll");
 function panCenter(){
@@ -803,7 +880,7 @@ window.addEventListener("resize",()=>{if(!$("boardMoreMenu").hidden)positionBoar
 window.visualViewport?.addEventListener("resize",()=>{if(!$("boardMoreMenu").hidden)positionBoardMore()},{passive:true});
 $("soundBtn").onclick=()=>{$("audioPanel").hidden=!$("audioPanel").hidden;closeClassMenu()};
 $("closeAudioPanel").onclick=()=>$("audioPanel").hidden=true;
-document.querySelectorAll("[data-board-tool]").forEach(btn=>btn.addEventListener("click",()=>{if(!boardCanWrite())return toast("معلم هنوز اجازهٔ نوشتن روی تخته را نداده است.");setTool(btn.dataset.boardTool);closeClassMenu();closeBoardMore()}));
+document.querySelectorAll("[data-board-tool]").forEach(btn=>btn.addEventListener("click",()=>{const tool=btn.dataset.boardTool;if(!["select","hand"].includes(tool)&&!boardCanWrite())return toast("معلم هنوز اجازهٔ نوشتن روی تخته را نداده است.");setTool(tool);closeClassMenu();closeBoardMore()}));
 $("penColor").addEventListener("input",e=>$("penColor").value=e.target.value);
 $("penWidth").addEventListener("input",e=>$("penWidth").value=e.target.value);
 $("toggleBoardGrid").onclick=()=>{const surface=$("docWrap").querySelector(".board-surface");if(!surface)return toast("ابتدا تختهٔ سفید را باز کنید.");const on=surface.classList.toggle("grid-on");$("toggleBoardGrid").setAttribute("aria-pressed",String(on));$("toggleBoardGrid").textContent=on?"پنهان‌کردن شبکه":"نمایش شبکه"};
