@@ -231,7 +231,7 @@
 <div id="filesModal" class="files-modal" hidden><section class="files-dialog"><div class="files-dialog-head"><strong>فایل‌های کلاس</strong><button class="small-btn" id="closeFilesPanel">بستن ✕</button></div><div class="file-list" id="fileList"></div></section></div>
 <div id="connectOverlay" hidden><div class="connect-card"><div class="spinner" id="connectSpinner"></div><strong id="connectTitle">در حال اتصال به کلاس...</strong><p id="connectMessage" style="font-size:11px;line-height:1.9;color:var(--muted)">لطفاً چند لحظه صبر کنید.</p><button class="btn secondary" id="cancelConnect" hidden>بازگشت</button></div></div>
 <div class="toast" id="toast" hidden></div>
-<script defer src="/assets/classroom.js?v=20261212-6"></script>
+<script defer src="/assets/classroom.js?v=20261212-7"></script>
 
 <script>
 /* Independent homepage/class-entry click bridge: keeps navigation responsive even if a later classroom initializer fails. */
@@ -249,9 +249,11 @@
   lobby.scrollTo({top:0,behavior:"smooth"});
  }
  document.addEventListener("click",function(event){
-  const nav=event.target.closest("#heroEnterClass,#openClassAccess,#howStartClass");
+  const target=event.target;
+  if(!target||typeof target.closest!=="function")return;
+  const nav=target.closest("#heroEnterClass,#openClassAccess,#howStartClass");
   if(nav){event.preventDefault();event.stopImmediatePropagation();openClassAccess();return;}
-  const action=event.target.closest("#createBtn,#joinBtn");
+  const action=target.closest("#createBtn,#joinBtn");
   if(!action)return;
   event.preventDefault();event.stopImmediatePropagation();
   const handler=action.id==="createBtn"?window.createClass:window.joinClass;
