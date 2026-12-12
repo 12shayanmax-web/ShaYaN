@@ -252,14 +252,33 @@ function handleBoardMessage(m){
  if(m.type==="board_point"){const s=boardStrokes.find(x=>x.id===m.id);if(s){s.points.push({x:m.x,y:m.y});redrawAnnotations()}}
 }
 function setTool(tool){
+ const allowedTools=["select","pen","marker","eraser","hand","line","arrow","rect","ellipse","text","sticky"];
+ if(!allowedTools.includes(tool))return;
+
  activeTool=tool;
- const map={select:"selectTool",pen:"penTool",marker:"markerTool",eraser:"eraserTool"};
- ["selectTool","penTool","markerTool","eraserTool"].forEach(id=>{const el=$(id);if(el)el.classList.toggle("active",id===map[tool])});
- document.querySelectorAll("[data-board-tool]").forEach(el=>el.classList.toggle("active",el.dataset.boardTool===tool));
+ const primaryTools={select:"selectTool",pen:"penTool",marker:"markerTool",eraser:"eraserTool"};
+ Object.entries(primaryTools).forEach(([name,id])=>{
+  const button=$(id);
+  if(!button)return;
+  const selected=name===tool;
+  button.classList.toggle("active",selected);
+  button.setAttribute("aria-pressed",String(selected));
+ });
+ document.querySelectorAll("[data-board-tool]").forEach(button=>{
+  const selected=button.dataset.boardTool===tool;
+  button.classList.toggle("active",selected);
+  button.setAttribute("aria-pressed",String(selected));
+ });
+
  const canvas=$("annotationCanvas");
- if(canvas)canvas.style.pointerEvents=(tool==="select"||tool==="hand")?"none":(boardCanWrite()?"auto":"none");
- $("viewerScroll").classList.toggle("pan-mode",tool==="hand");
- $("viewerScroll").style.touchAction=(tool==="hand"||spacePanDown)?"none":"pan-x pan-y";
+ if(canvas){
+  const canDraw=boardCanWrite()&&tool!=="select"&&tool!=="hand";
+  canvas.style.pointerEvents=canDraw?"auto":"none";
+  canvas.style.cursor=tool==="select"?"default":tool==="hand"?"grab":"crosshair";
+ }
+ const viewer=$("viewerScroll");
+ viewer.classList.toggle("pan-mode",tool==="hand");
+ viewer.style.touchAction=(tool==="hand"||spacePanDown)?"none":"pan-x pan-y";
 }
 $("selectTool").onclick=()=>setTool("select");
 /* Homepage theme preference and scroll-triggered typography */
@@ -290,83 +309,186 @@ function annotationPoint(e){
  const r=$("annotationCanvas").getBoundingClientRect();
  return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/Math.max(1,r.width))),y:Math.max(0,Math.min(1,(e.clientY-r.top)/Math.max(1,r.height)))};
 }
-let shapeStartPoint=null;
-function boardCanWrite(){return isTeacher||participants.get(myId)?.permissions?.board_write===true}
+const shapeTools=new Set(["line","arrow","rect","ellipse"]);
+function isShapeTool(tool){return shapeTools.has(tool)}
+function boardCanWrite(){
+ return isTeacher||participants.get(myId)?.permissions?.board_write===true;
+}
 function sendBoardStroke(stroke){
  boardStrokes.push(stroke);
  socketSend({type:"board_begin",stroke:{...stroke,points:[stroke.points[0]]}});
- stroke.points.slice(1).forEach(point=>socketSend({type:"board_point",id:stroke.id,x:point.x,y:point.y}));
- socketSend({type:"board_end",id:stroke.id});redrawAnnotations();
-}
-function createShapePoints(kind,a,b){
- const dx=b.x-a.x,dy=b.y-a.y;
- if(kind==="line")return[a,b];
- if(kind==="arrow"){
-  const angle=Math.atan2(dy,dx),len=Math.max(.012,Math.min(.045,Math.hypot(dx,dy)*.28));
-  return[a,b,{x:b.x-len*Math.cos(angle-.48),y:b.y-len*Math.sin(angle-.48)},b,{x:b.x-len*Math.cos(angle+.48),y:b.y-len*Math.sin(angle+.48)}];
+ for(const point of stroke.points.slice(1)){
+  socketSend({type:"board_point",id:stroke.id,x:point.x,y:point.y});
  }
- if(kind==="rect")return[a,{x:b.x,y:a.y},b,{x:a.x,y:b.y},a];
+ socketSend({type:"board_end",id:stroke.id});
+ redrawAnnotations();
+}
+function createShapePoints(kind,start,end){
+ const dx=end.x-start.x,dy=end.y-start.y;
+ if(kind==="line")return[start,end];
+ if(kind==="arrow"){
+  const angle=Math.atan2(dy,dx);
+  const length=Math.max(.012,Math.min(.045,Math.hypot(dx,dy)*.28));
+  return[
+   start,
+   end,
+   {x:end.x-length*Math.cos(angle-.48),y:end.y-length*Math.sin(angle-.48)},
+   end,
+   {x:end.x-length*Math.cos(angle+.48),y:end.y-length*Math.sin(angle+.48)}
+  ];
+ }
+ if(kind==="rect"){
+  return[
+   start,
+   {x:end.x,y:start.y},
+   end,
+   {x:start.x,y:end.y},
+   start
+  ];
+ }
  if(kind==="ellipse"){
-  const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,rx=Math.abs(dx)/2,ry=Math.abs(dy)/2,points=[];
-  for(let i=0;i<=48;i++){const t=i/48*Math.PI*2;points.push({x:cx+Math.cos(t)*rx,y:cy+Math.sin(t)*ry})}
+  const centerX=(start.x+end.x)/2,centerY=(start.y+end.y)/2;
+  const radiusX=Math.abs(dx)/2,radiusY=Math.abs(dy)/2,points=[];
+  for(let i=0;i<=48;i++){
+   const angle=i/48*Math.PI*2;
+   points.push({
+    x:centerX+Math.cos(angle)*radiusX,
+    y:centerY+Math.sin(angle)*radiusY
+   });
+  }
   return points;
  }
- return[a,b];
+ return[start,end];
 }
 function createBoardObject(kind,point){
  const promptText=window.prompt(kind==="sticky"?"متن یادداشت را بنویسید:":"متن را وارد کنید:");
  if(!promptText||!promptText.trim())return;
  const penColor=$("penColor")?.value||"#2878d0";
- const obj={id:currentContext()+"obj_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
-  kind,text:promptText.trim().slice(0,500),x:point.x,y:point.y,
-  color:kind==="sticky"?"#fff1a8":penColor};
- socketSend({type:"board_object_add",object:obj});
+ const object={
+  id:currentContext()+"obj_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+  kind,
+  text:promptText.trim().slice(0,500),
+  x:point.x,
+  y:point.y,
+  color:kind==="sticky"?"#fff1a8":penColor
+ };
+ socketSend({type:"board_object_add",object});
 }
-function endStroke(){
+let shapeEndPoint=null;
+function renderShapePreview(){
+ if(!drawing||!currentStroke||!isShapeTool(currentStroke.tool))return;
+ const canvas=$("annotationCanvas");
+ if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();
+ redrawAnnotations();
+ drawStroke(
+  canvas.getContext("2d"),
+  {...currentStroke,points:createShapePoints(currentStroke.tool,currentStroke.points[0],shapeEndPoint||currentStroke.points[0])},
+  rect.width,
+  rect.height
+ );
+}
+function endStroke(finalPoint=null){
  if(!drawing||!currentStroke)return;
+ if(isShapeTool(currentStroke.tool)&&finalPoint)shapeEndPoint=finalPoint;
  drawing=false;
- if(["line","arrow","rect","ellipse"].includes(currentStroke.tool)){
-  const stroke={...currentStroke,points:createShapePoints(currentStroke.tool,currentStroke.points[0],shapeStartPoint||currentStroke.points[0])};
-  delete stroke.tool;sendBoardStroke(stroke);
- }else socketSend({type:"board_end",id:currentStroke.id});
- currentStroke=null;shapeStartPoint=null;
-}
-$("presentation").addEventListener("pointerdown",e=>{
- if(spacePanDown||!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0))return;
- if(!boardCanWrite()||activeTool==="select"||activeTool==="hand"||!activeFile||!["image","pdf","board"].includes(activeFile.kind))return;
- const canvas=$("annotationCanvas");if(!canvas||!canvas.contains(e.target))return;
- e.preventDefault();const pt=annotationPoint(e);
- if(activeTool==="text"||activeTool==="sticky"){createBoardObject(activeTool,pt);return}
- drawing=true;drawingPointerId=e.pointerId;shapeStartPoint=pt;
- const id=(currentContext()+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).slice(0,60);
- const color=$("penColor")?.value||$("penColor").value||"#2878d0",width=Number($("penWidth")?.value||$("penWidth").value||3);
- currentStroke={id,color:activeTool==="marker"?"#f2dc55":color,
-  width:activeTool==="marker"?Math.max(10,width*3):activeTool==="eraser"?Math.max(14,width*3):width,
-  erase:activeTool==="eraser",tool:activeTool,points:[pt]};
- if(!["line","arrow","rect","ellipse"].includes(activeTool)){
-  boardStrokes.push(currentStroke);socketSend({type:"board_begin",stroke:{...currentStroke,points:[pt]}});
-  const r=canvas.getBoundingClientRect();drawStroke(canvas.getContext("2d"),currentStroke,r.width,r.height);
+
+ if(isShapeTool(currentStroke.tool)){
+  const points=createShapePoints(
+   currentStroke.tool,
+   currentStroke.points[0],
+   shapeEndPoint||currentStroke.points[0]
+  );
+  const stroke={...currentStroke,points};
+  delete stroke.tool;
+  sendBoardStroke(stroke);
+ }else{
+  socketSend({type:"board_end",id:currentStroke.id});
  }
- canvas.setPointerCapture(e.pointerId);
+ currentStroke=null;
+ shapeEndPoint=null;
+}
+$("presentation").addEventListener("pointerdown",event=>{
+ if(spacePanDown||!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;
+ if(!boardCanWrite()||activeTool==="select"||activeTool==="hand"||!activeFile||!["image","pdf","board"].includes(activeFile.kind))return;
+
+ const canvas=$("annotationCanvas");
+ if(!canvas||!canvas.contains(event.target))return;
+
+ event.preventDefault();
+ const point=annotationPoint(event);
+ if(activeTool==="text"||activeTool==="sticky"){
+  createBoardObject(activeTool,point);
+  return;
+ }
+
+ drawing=true;
+ drawingPointerId=event.pointerId;
+ shapeEndPoint=point;
+ const id=(currentContext()+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).slice(0,60);
+ const color=$("penColor")?.value||"#2878d0";
+ const width=Number($("penWidth")?.value||3);
+ currentStroke={
+  id,
+  color:activeTool==="marker"?"#f2dc55":color,
+  width:activeTool==="marker"?Math.max(10,width*3):activeTool==="eraser"?Math.max(14,width*3):width,
+  erase:activeTool==="eraser",
+  tool:activeTool,
+  points:[point]
+ };
+
+ if(isShapeTool(activeTool)){
+  renderShapePreview();
+ }else{
+  boardStrokes.push(currentStroke);
+  socketSend({type:"board_begin",stroke:{...currentStroke,points:[point]}});
+  const rect=canvas.getBoundingClientRect();
+  drawStroke(canvas.getContext("2d"),currentStroke,rect.width,rect.height);
+ }
+
+ try{event.currentTarget.setPointerCapture(event.pointerId)}catch(error){
+  console.warn("Could not capture drawing pointer:",error);
+ }
 });
-$("presentation").addEventListener("pointermove",e=>{
- if(!drawing||!currentStroke||e.pointerId!==drawingPointerId)return;
- const p=annotationPoint(e);
- if(["line","arrow","rect","ellipse"].includes(currentStroke.tool)){shapeStartPoint=p;return}
- const prev=currentStroke.points[currentStroke.points.length-1];currentStroke.points.push(p);
- const canvas=$("annotationCanvas"),ctx=canvas.getContext("2d"),r=canvas.getBoundingClientRect();
- drawStroke(ctx,{...currentStroke,points:[prev,p]},r.width,r.height);
- socketSend({type:"board_point",id:currentStroke.id,x:p.x,y:p.y});
+$("presentation").addEventListener("pointermove",event=>{
+ if(!drawing||!currentStroke||event.pointerId!==drawingPointerId)return;
+ const point=annotationPoint(event);
+
+ if(isShapeTool(currentStroke.tool)){
+  shapeEndPoint=point;
+  renderShapePreview();
+  return;
+ }
+
+ const previous=currentStroke.points[currentStroke.points.length-1];
+ currentStroke.points.push(point);
+ const canvas=$("annotationCanvas"),rect=canvas.getBoundingClientRect();
+ drawStroke(canvas.getContext("2d"),{...currentStroke,points:[previous,point]},rect.width,rect.height);
+ socketSend({type:"board_point",id:currentStroke.id,x:point.x,y:point.y});
 });
-const finishDrawingPointer=e=>{
- if(e.pointerId!==drawingPointerId)return;
- endStroke();
+const finishDrawingPointer=event=>{
+ if(event.pointerId!==drawingPointerId)return;
+ const canvas=$("annotationCanvas");
+ const finalPoint=canvas?annotationPoint(event):null;
+
+ if(currentStroke&&!isShapeTool(currentStroke.tool)&&finalPoint){
+  const previous=currentStroke.points[currentStroke.points.length-1];
+  const distance=Math.hypot(finalPoint.x-previous.x,finalPoint.y-previous.y);
+  if(distance>.0005){
+   currentStroke.points.push(finalPoint);
+   const rect=canvas.getBoundingClientRect();
+   drawStroke(canvas.getContext("2d"),{...currentStroke,points:[previous,finalPoint]},rect.width,rect.height);
+   socketSend({type:"board_point",id:currentStroke.id,x:finalPoint.x,y:finalPoint.y});
+  }
+ }
+ endStroke(finalPoint);
  drawingPointerId=null;
 };
 $("presentation").addEventListener("pointerup",finishDrawingPointer);
 $("presentation").addEventListener("pointercancel",finishDrawingPointer);
+$("presentation").addEventListener("lostpointercapture",finishDrawingPointer);
 
-let panState=null,spacePanDown=false,drawingPointerId=null;
+let panState=null,spacePanDown=false;
 const panPointers=new Map();
 const boardViewer=$("viewerScroll");
 function panCenter(){
