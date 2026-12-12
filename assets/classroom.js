@@ -466,10 +466,10 @@ $("presentation").addEventListener("pointermove",event=>{
  drawStroke(canvas.getContext("2d"),{...currentStroke,points:[previous,point]},rect.width,rect.height);
  socketSend({type:"board_point",id:currentStroke.id,x:point.x,y:point.y});
 });
-const finishDrawingPointer=event=>{
+const finishDrawingPointer=(event,useEventPosition=false)=>{
  if(event.pointerId!==drawingPointerId)return;
  const canvas=$("annotationCanvas");
- const finalPoint=canvas?annotationPoint(event):null;
+ const finalPoint=useEventPosition&&canvas?annotationPoint(event):null;
 
  if(currentStroke&&!isShapeTool(currentStroke.tool)&&finalPoint){
   const previous=currentStroke.points[currentStroke.points.length-1];
@@ -484,9 +484,9 @@ const finishDrawingPointer=event=>{
  endStroke(finalPoint);
  drawingPointerId=null;
 };
-$("presentation").addEventListener("pointerup",finishDrawingPointer);
-$("presentation").addEventListener("pointercancel",finishDrawingPointer);
-$("presentation").addEventListener("lostpointercapture",finishDrawingPointer);
+$("presentation").addEventListener("pointerup",event=>finishDrawingPointer(event,true));
+$("presentation").addEventListener("pointercancel",event=>finishDrawingPointer(event,false));
+$("presentation").addEventListener("lostpointercapture",event=>finishDrawingPointer(event,false));
 
 let panState=null,spacePanDown=false;
 const panPointers=new Map();
