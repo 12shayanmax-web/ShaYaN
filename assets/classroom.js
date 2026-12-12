@@ -7,6 +7,7 @@ let socket=null,mediaRoom=null,roomId="",myId="",sessionKey="",myName="",isTeach
 let micOn=false,cameraOn=false,screenOn=false,presentationVisible=true,chatCooldown=0,chatTimer=null,toastTimer=null,joinTimer=null,anonymousQuestionAt=0,currentPrompt=null,anonymousQuestionCount=0;
 let participants=new Map(),files=new Map(),activeFile=null,pdfDoc=null,pdfPage=1,zoom=1,activeTool="select",drawing=false,currentStroke=null,mediaObjectUrl=null,videoSyncLock=false;
 let docNaturalWidth=16,docNaturalHeight=9;
+let panState=null,spacePanDown=false;
 const enc=new TextEncoder(),dec=new TextDecoder();
 function toast(message){const el=$("toast");el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000)}
 function setConnect(title,message,showCancel=false){$("connectTitle").textContent=title;$("connectMessage").textContent=message;$("connectSpinner").hidden=showCancel;$("cancelConnect").hidden=!showCancel;$("connectOverlay").hidden=false}
@@ -522,7 +523,7 @@ $("presentation").addEventListener("pointerup",event=>finishDrawingPointer(event
 $("presentation").addEventListener("pointercancel",event=>finishDrawingPointer(event,false));
 $("presentation").addEventListener("lostpointercapture",event=>finishDrawingPointer(event,false));
 
-let panState=null,spacePanDown=false;
+let panState=null;
 const panPointers=new Map();
 const boardViewer=$("viewerScroll");
 function panCenter(){
